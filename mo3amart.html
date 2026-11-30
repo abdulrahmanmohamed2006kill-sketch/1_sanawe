@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مغامرات ياسمين مع سي بلس بلس 🎀</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Mada:wght@400;600;800&display=swap">
+<style>
+:root{--paper:#fff0f7;--ink:#6b3b6e;--card:#fffafd;--a:#ff6fb0;--b:#a98bf0;--ok:#9be8c8;--no:#ff9db0;--hl:#ffe3f1;--grid:rgba(255,111,176,.16);--term:#3d2744;--termtx:#ffd6ec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#2a1c33;--ink:#f6d9ef;--card:#3a2847;--a:#ff8cc3;--b:#bda4ff;--ok:#7fd9b5;--no:#ff8fa6;--hl:#55355f;--grid:rgba(255,140,195,.1);--term:#1c1222;--termtx:#ffd6ec}}
+:root[data-theme="dark"]{--paper:#2a1c33;--ink:#f6d9ef;--card:#3a2847;--a:#ff8cc3;--b:#bda4ff;--ok:#7fd9b5;--no:#ff8fa6;--hl:#55355f;--grid:rgba(255,140,195,.1);--term:#1c1222;--termtx:#ffd6ec}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Mada','Segoe UI',Tahoma,sans-serif;font-size:17px;line-height:1.8;
+background-image:radial-gradient(var(--grid) 2px,transparent 2.5px);background-size:24px 24px}
+h1,h2,h3{font-family:'Lalezar','Mada',sans-serif;font-weight:400;margin:.2em 0;line-height:1.3}
+h1{font-size:clamp(2rem,6vw,3.1rem)}h2{font-size:1.8rem}h3{font-size:1.25rem}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 60px}
+.sk{background:var(--card);border:3px solid var(--ink);border-radius:255px 22px 225px 22px/22px 225px 22px 255px;box-shadow:5px 6px 0 var(--a);padding:18px 24px;position:relative}
+.sk2{border-radius:22px 225px 22px 255px/225px 22px 255px 22px;box-shadow:5px 6px 0 var(--b)}
+.hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:10px 0 18px;transform:rotate(-.6deg)}
+.hero svg{flex:0 0 120px;width:120px}
+.hero::after{content:"✨";position:absolute;top:-16px;inset-inline-start:14px;font-size:1.8rem}
+.hero::before{content:"💖";position:absolute;bottom:-14px;inset-inline-end:20px;font-size:1.6rem}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.tab{font-family:'Lalezar',sans-serif;font-size:1.1rem;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:30px;padding:6px 18px;cursor:pointer;box-shadow:3px 4px 0 var(--b)}
+.tab[aria-selected="true"]{background:var(--a);color:#fff;transform:translateY(2px);box-shadow:1px 2px 0 var(--b)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px dashed var(--b);outline-offset:3px}
+section[hidden]{display:none}
+.story{margin:20px 0}
+.story::before{content:"";position:absolute;top:-12px;inset-inline-start:40px;width:80px;height:22px;background:repeating-linear-gradient(45deg,var(--b) 0 8px,var(--hl) 8px 16px);opacity:.85;transform:rotate(-4deg);border-radius:3px}
+.tip{background:var(--hl);border:2.5px dashed var(--a);border-radius:20px;padding:8px 16px;margin:14px 0}
+.row{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}
+.ctl{flex:1 1 240px;text-align:center}
+.ctl label{font-family:'Lalezar',sans-serif;font-size:1.2rem}
+.ctl input[type=range]{width:100%;accent-color:var(--a)}
+.num{display:inline-block;min-width:3ch;font-family:'Lalezar',sans-serif;font-size:2.2rem}
+input[type=number]{font:inherit;font-size:1.3rem;width:110px;text-align:center;border:3px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);padding:2px 6px;direction:ltr}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.op{padding:12px 16px;text-align:center}
+.sym{font-family:'Lalezar',monospace;direction:ltr;font-size:2rem;color:var(--a)}
+code{direction:ltr;unicode-bidi:plaintext;display:block;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;background:var(--hl);border:2px dashed var(--b);border-radius:12px;padding:4px 10px;margin:6px 0;overflow-x:auto;white-space:pre}
+.ans{display:inline-block;font-family:'Lalezar',sans-serif;font-size:1.5rem;padding:0 18px;border:3px solid var(--ink);border-radius:50% 40% 55% 45%;color:#4a2a4d}
+.ans.t{background:var(--ok)}.ans.f{background:var(--no)}
+.scale{display:block;margin:auto;max-width:360px;width:100%}
+.beam{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:180px 70px}
+button.sw{font-family:'Lalezar',sans-serif;font-size:1.2rem;color:#4a2a4d;background:var(--hl);border:3px solid var(--ink);border-radius:30px;padding:5px 22px;cursor:pointer;box-shadow:3px 4px 0 var(--b)}
+button.sw[aria-pressed="true"]{background:var(--ok)}button.sw[aria-pressed="false"]{background:var(--no)}
+button.sw:active{transform:translateY(2px);box-shadow:1px 2px 0 var(--b)}
+.lamp{width:70px;height:70px}
+svg text{font-family:'Lalezar','Mada',sans-serif}
+.lab{margin:26px 0;border-color:var(--b);box-shadow:5px 6px 0 var(--a)}
+.lab textarea{width:100%;min-height:190px;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;line-height:1.6;background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:10px;resize:vertical;tab-size:4}
+.lab .bar{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.out{direction:ltr;text-align:left;margin:0;min-height:70px;background:var(--term);color:var(--termtx);border:3px solid var(--ink);border-radius:16px;padding:10px 14px;font-family:ui-monospace,Consolas,monospace;font-size:.95rem;white-space:pre-wrap}
+.out .err{color:#ff9db0}
+footer{text-align:center;margin-top:30px}
+@media (prefers-reduced-motion:reduce){.beam{transition:none}}
+:root{--c1:#ffd0e6;--c2:#e0d4ff;--c3:#bff3de;--c4:#fff0a8;--c5:#c9e8ff;--c6:#ffd9c2;--hl2:rgba(255,210,63,.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c1:#5a2b4a;--c2:#40336b;--c3:#1f5a47;--c4:#645019;--c5:#244a69;--c6:#66402f;--hl2:rgba(255,210,63,.35)}}
+:root[data-theme="dark"]{--c1:#5a2b4a;--c2:#40336b;--c3:#1f5a47;--c4:#645019;--c5:#244a69;--c6:#66402f;--hl2:rgba(255,210,63,.35)}
+body{background-image:radial-gradient(circle at 6% 4%,var(--c2) 0,transparent 30%),radial-gradient(circle at 96% 20%,var(--c3) 0,transparent 28%),radial-gradient(circle at 4% 68%,var(--c4) 0,transparent 26%),radial-gradient(circle at 94% 92%,var(--c1) 0,transparent 32%),radial-gradient(var(--grid) 2px,transparent 2.5px);background-size:auto,auto,auto,auto,24px 24px;background-attachment:fixed,fixed,fixed,fixed,scroll}
+.sk{border:none;background-color:var(--c1);background-image:repeating-linear-gradient(125deg,rgba(255,255,255,.3) 0 4px,transparent 4px 10px)}
+.sk:not(.hero){box-shadow:4px 5px 0 var(--a),8px 10px 0 var(--b)}
+.sk2:not(.hero){box-shadow:4px 5px 0 var(--b),8px 10px 0 var(--a)}
+.hero{border:3px solid var(--ink);background-color:var(--c6);box-shadow:6px 7px 0 var(--b),11px 13px 0 var(--a)}
+.sk:not(.hero)::after{content:"";position:absolute;inset:0;border:3px solid var(--ink);border-radius:inherit;filter:url(#rough);pointer-events:none}
+.art{filter:url(#rough)}
+.grid>.sk:nth-child(6n+1){background-color:var(--c1)}.grid>.sk:nth-child(6n+2){background-color:var(--c2)}.grid>.sk:nth-child(6n+3){background-color:var(--c3)}.grid>.sk:nth-child(6n+4){background-color:var(--c4)}.grid>.sk:nth-child(6n+5){background-color:var(--c5)}.grid>.sk:nth-child(6n){background-color:var(--c6)}
+.grid>.sk:nth-child(3n+2) .sym{color:var(--b)}.grid>.sk:nth-child(3n) .sym{color:#27b585}
+.row>.sk:nth-child(1){background-color:var(--c1)}.row>.sk:nth-child(2){background-color:var(--c2)}
+.sk.story{background-color:var(--c4)}.sk.lab{background-color:var(--c5)}
+.sk.scene{background-color:#fff8fc;padding:6px;background-image:none}.scene svg{width:100%;height:auto;display:block}
+h2{display:inline-block;padding:0 12px;background:linear-gradient(transparent 52%,var(--hl2) 52% 92%,transparent 92%);transform:rotate(-1.2deg)}
+.tab:nth-child(1){background:var(--c1)}.tab:nth-child(2){background:var(--c3)}.tab:nth-child(3){background:var(--c4)}
+.tab[aria-selected="true"]{background:var(--a);color:#fff}
+.tip{background:var(--c4);border-color:var(--a)}
+code{background:var(--card)}
+.doodle{display:block;width:100%;margin:-8px 0 8px}
+</style>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></defs></svg>
+<div class="wrap">
+
+<header class="sk hero">
+<svg viewBox="0 0 120 120" aria-hidden="true">
+<path d="M14 60C8 20 40 6 60 6s52 14 46 54c0 30 8 40 8 50-14 0-22-10-26-22H32c-4 12-12 22-26 22 0-10 8-20 8-50z" fill="#6b3b6e"/>
+<circle cx="60" cy="62" r="38" fill="#ffd9c4" stroke="#6b3b6e" stroke-width="3"/>
+<path d="M24 52c12-26 60-26 72 0-18-14-54-14-72 0z" fill="#6b3b6e"/>
+<circle cx="46" cy="64" r="4.5" fill="#4a2a4d"/><circle cx="74" cy="64" r="4.5" fill="#4a2a4d"/>
+<circle cx="38" cy="76" r="6" fill="#ff9db0" opacity=".7"/><circle cx="82" cy="76" r="6" fill="#ff9db0" opacity=".7"/>
+<path d="M50 80q10 9 20 0" fill="none" stroke="#4a2a4d" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M60 14l-22-10v22zM60 14l22-10v22z" fill="#ff6fb0" stroke="#6b3b6e" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="14" r="6" fill="#ff8cc3" stroke="#6b3b6e" stroke-width="3"/>
+</svg>
+<div>
+<h1>مغامرات «ياسمين» مع سي بلس بلس 🎀</h1>
+<p>ياسمين طالبة جديدة في البرمجة، وكل يوم بتقابل حكاية جديدة في الكود. تعالي نمشي معاها في ٣ دروس: <b>المقارنة</b> و<b>العوامل المنطقية</b> و<b>مكتبة الرياضيات</b>. وكل درس فيه «معمل كود» تكتبي فيه وتشغّلي بنفسك! 💕</p>
+</div>
+</header>
+
+<nav class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-t="l24">الدرس ٢٤ – المقارنة</button>
+<button class="tab" role="tab" aria-selected="false" data-t="l25">الدرس ٢٥ – المنطقية</button>
+<button class="tab" role="tab" aria-selected="false" data-t="l26">الدرس ٢٦ – الرياضيات</button>
+</nav>
+
+<svg class="doodle art" viewBox="0 0 700 44" aria-hidden="true"><path d="M10 24q15-20 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" fill="none" stroke="#ff6fb0" stroke-width="4" stroke-linecap="round" opacity=".7"/><text x="60" y="34" font-size="30" fill="#ffc400">★</text><text x="190" y="34" font-size="30" fill="#ff4f9a">♥</text><text x="320" y="34" font-size="30" fill="#8a6ad8">✿</text><text x="450" y="34" font-size="30" fill="#27b585">✦</text><text x="580" y="34" font-size="30" fill="#3fa7ff">♥</text></svg>
+<section id="l24">
+<h2>ميزان الفلوس ⚖️ (Relational Operators)</h2>
+<div class="sk story">
+<p>ياسمين وصاحبتها بسمة قاعدين في الكافيه 🧁. ياسمين معاها <b>A</b> جنيه وبسمة معاها <b>B</b> جنيه. ياسمين فضولية وبتسأل أسئلة بسيطة: «إنتي معاكي زيي؟ أكتر؟ أقل؟». والإجابة في C++ دايمًا <b>1</b> يعني «أيوه صح» أو <b>0</b> يعني «لأ غلط».</p>
+<code>int A = 10 , B = 20;</code>
+</div>
+<div class="row">
+<div class="sk ctl"><label for="ra">فلوس ياسمين (A)</label><br><span class="num" id="va" style="color:var(--a)">10</span><input id="ra" type="range" min="0" max="30" value="10"></div>
+<div class="sk sk2 ctl"><label for="rb">فلوس بسمة (B)</label><br><span class="num" id="vb" style="color:var(--b)">20</span><input id="rb" type="range" min="0" max="30" value="20"></div>
+</div>
+<div class="sk scene"><svg id="sc24" class="art" viewBox="0 0 700 270" role="img" aria-label="ياسمين وبسمة والفلوس على الترابيزة"></svg></div><br>
+<svg class="scale art" viewBox="0 0 360 200" role="img" aria-label="ميزان بيقارن A و B">
+<path d="M170 70h20v100h-20z" fill="#ffc2dd" stroke="currentColor" stroke-width="3" style="color:var(--ink)"/>
+<path d="M120 180h120" stroke="currentColor" stroke-width="6" stroke-linecap="round" style="color:var(--ink)"/>
+<g class="beam" id="beam">
+<path d="M30 70L330 70" stroke="currentColor" stroke-width="6" stroke-linecap="round" style="color:var(--ink)"/>
+<g id="panL"><path d="M30 70L10 120M30 70L50 120" stroke="currentColor" stroke-width="2.5" style="color:var(--ink)"/><path d="M0 120h60q-6 22-30 22t-30-22z" fill="var(--a)" stroke="currentColor" stroke-width="3" style="color:var(--ink)"/><text id="tA" x="30" y="136" text-anchor="middle" font-size="22" fill="#fff">A</text></g>
+<g id="panR"><path d="M330 70L310 120M330 70L350 120" stroke="currentColor" stroke-width="2.5" style="color:var(--ink)"/><path d="M300 120h60q-6 22-30 22t-30-22z" fill="var(--b)" stroke="currentColor" stroke-width="3" style="color:var(--ink)"/><text id="tB" x="330" y="136" text-anchor="middle" font-size="22" fill="#fff">B</text></g>
+</g>
+</svg>
+<p class="tip" id="balMsg" style="text-align:center"></p>
+<div class="grid" id="relGrid"></div>
+<p class="tip">💡 خدي بالك: <code style="display:inline">=</code> معناها «حطّي قيمة»، لكن <code style="display:inline">==</code> معناها «قارني». دي أشهر غلطة للمبتدئين!</p>
+<div id="lab24"></div>
+</section>
+
+<section id="l25" hidden>
+<h2>حارس النادي 🚪 (Logical Operators)</h2>
+<div class="sk story">
+<p>ياسمين عايزة تدخل حفلة صاحبتها 🎉، والحارس «عم منطق» واقف على الباب. ممكن يطلب <b>مفتاحين مع بعض</b>، أو <b>أي مفتاح من الاتنين</b>، أو يعمل عكس اللي قدامه خالص. المفتاح لو معاكي = <b>true (1)</b>، ولو لأ = <b>false (0)</b>.</p>
+<code>bool A = 1 (true) , B = 0 (false);</code>
+</div>
+<div class="row">
+<div class="sk ctl"><label>مفتاح A (الكارنيه)</label><br><br><button class="sw" id="sA" aria-pressed="true"></button></div>
+<div class="sk sk2 ctl"><label>مفتاح B (الدعوة)</label><br><br><button class="sw" id="sB" aria-pressed="false"></button></div>
+</div>
+<div style="text-align:center;margin:10px 0"><button class="sw" id="rAnd" aria-pressed="true">الحارس بيقول: AND</button> <button class="sw" id="rOr" aria-pressed="false">الحارس بيقول: OR</button></div><div class="sk scene"><svg id="sc25" class="art" viewBox="0 0 700 270" role="img" aria-label="حارس الباب والمفاتيح"></svg></div><br>
+<div class="grid" id="logGrid"></div>
+<p class="tip">💡 الأقواس مهمة: <code style="display:inline">!(A && B)</code> معناها «اعملي AND الأول وبعدين اعكسي النتيجة كلها».</p>
+<div id="lab25"></div>
+</section>
+
+<section id="l26" hidden>
+<h2>شنطة الأدوات السحرية 👜 (Math Functions)</h2>
+<div class="sk story">
+<p>ياسمين زهقت من كتابة أسطر كتير عشان تحسب جذر أو أس 😩. فجه عمها المبرمج وقالها: «في شنطة جاهزة اسمها <b>cmath</b>، افتحيها وخدي الأداة في سطر واحد!»</p>
+<code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+int main() { ... }</code>
+</div>
+<div class="row">
+<div class="sk ctl"><label for="mx">الرقم x</label><br><input id="mx" type="number" step="0.1" value="2.7"></div>
+<div class="sk sk2 ctl"><label for="my">الأس (للـ pow)</label><br><input id="my" type="number" step="1" value="3"></div>
+</div>
+<div class="sk scene"><svg id="ld" class="art" viewBox="0 0 700 300" role="img" aria-label="ياسمين بين السقف والأرض"></svg></div><br>
+<div class="sk" style="padding:10px"><svg id="nl" class="art" viewBox="0 0 700 150" style="width:100%" role="img" aria-label="خط الأعداد"></svg>
+<p style="text-align:center;margin:0;font-size:.95rem">البنوتة على خط الأعداد 👧 — <b>ceil</b> بيطلعها للسقف و<b>floor</b> بينزلها للأرض</p></div>
+<br>
+<div class="grid" id="mathGrid"></div>
+<div class="sk story" style="margin-top:24px">
+<h3>حكاية التقريب 🪜</h3>
+<p><b>round</b>: عادلة وبتحب الهدوء. من ٥ وأعلى بتطلع، ومن ٤ وأقل بتنزل. مثال: ٣٫٥ ← ٤ | ٣٫٤ ← ٣.</p>
+<p><b>ceil</b> (السقف): طموحة، دايمًا بتطلع لأعلى رقم صحيح. مثال: ٢٫١ ← ٣ | -٦٫٤ ← -٦.</p>
+<p><b>floor</b> (الأرض): متواضعة، دايمًا بتنزل لأقل رقم صحيح. مثال: ٢٫٩ ← ٢ | -٦٫٨ ← -٧.</p>
+</div>
+<div id="lab26"></div>
+</section>
+
+<footer>اتعلمتي؟ غيّري الأرقام وجرّبي تاني — التكرار هو أحسن مدرس 🌸</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));
+['l24','l25','l26'].forEach(i=>$('#'+i).hidden=i!==b.dataset.t);});
+
+/* ---------- mini C++ runner ---------- */
+const M={sqrt:Math.sqrt,pow:Math.pow,ceil:Math.ceil,floor:Math.floor,abs:Math.abs,round:x=>x<0?-Math.round(-x):Math.round(x)};
+function splitTop(s,sep){const out=[];let cur='',d=0,q=null;
+for(let i=0;i<s.length;i++){const c=s[i];
+if(q){cur+=c;if(c==='\\')cur+=s[++i]||'';else if(c===q)q=null;continue}
+if(c==='"'||c==="'"){q=c;cur+=c;continue}
+if('([{'.includes(c))d++;if(')]}'.includes(c))d--;
+if(!d&&s.startsWith(sep,i)){out.push(cur);cur='';i+=sep.length-1;continue}
+cur+=c}out.push(cur);return out}
+function fmt(v){if(typeof v==='boolean')return v?'1':'0';if(typeof v==='number'){if(Number.isNaN(v))return'nan';if(!isFinite(v))return v>0?'inf':'-inf';return Number.isInteger(v)?String(v):String(+v.toPrecision(6))}return String(v)}
+function runCpp(code){
+code=code.replace(/\/\/.*$/gm,'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/^\s*#.*$/gm,'').replace(/^\s*using\s+namespace.*$/gm,'');
+const mi=code.search(/main\s*\(/);
+if(mi>=0){const s=code.indexOf('{',mi),e=code.lastIndexOf('}');if(s<0||e<s)throw new Error('الأقواس { } في main ناقصة');code=code.slice(s+1,e)}
+const env={};let out='';
+const ev=x=>{const js=x.replace(/\bendl\b/g,'"\\n"').replace(/\b(sqrt|pow|ceil|floor|abs|round)\s*\(/g,'M.$1(');
+return new Function('env','M','with(env){return ('+js+')}')(env,M)};
+for(let st of splitTop(code,';')){st=st.trim();if(!st||/^return\b/.test(st))continue;
+let m;
+if(/^cout\b/.test(st)){splitTop(st.replace(/^cout\s*/,''),'<<').map(p=>p.trim()).filter(Boolean).forEach(p=>out+=fmt(ev(p)));continue}
+if(m=st.match(/^(int|double|float|bool|long|short)\s+([\s\S]+)$/)){
+splitTop(m[2],',').forEach(d=>{const [n,...r]=splitTop(d,'=');const name=n.trim();
+if(!/^[A-Za-z_]\w*$/.test(name))throw new Error('اسم المتغير غير صحيح: '+name);
+let v=r.length?ev(r.join('=')):0;
+if(m[1]==='int'||m[1]==='long'||m[1]==='short')v=Math.trunc(+v);else if(m[1]==='bool')v=!!v;
+env[name]=v});continue}
+if(m=st.match(/^([A-Za-z_]\w*)\s*(\+\+|--)$/)){env[m[1]]+=m[2]==='++'?1:-1;continue}
+if(m=st.match(/^([A-Za-z_]\w*)\s*(=|\+=|-=|\*=|\/=)([^=][\s\S]*)$/)){const v=ev(m[3]);const o=m[2];
+env[m[1]]=o==='='?v:o==='+='?env[m[1]]+v:o==='-='?env[m[1]]-v:o==='*='?env[m[1]]*v:env[m[1]]/v;continue}
+throw new Error('المحاكي مش فاهم السطر ده: '+st)}
+return out}
+
+function lab(id,code){
+const el=$('#'+id);
+el.innerHTML=`<div class="sk lab"><h3>🧪 معمل الكود – جرّبي بنفسك</h3><p style="margin:0 0 8px">اكتبي أو عدّلي الكود وبعدين دوسي «شغّلي». غيّري الأرقام وشوفي إيه اللي بيحصل!</p><textarea spellcheck="false" aria-label="محرر الكود"></textarea><div class="bar"><button class="sw run">شغّلي ▶</button><button class="sw rst">رجّعي الأصل ↺</button></div><pre class="out" aria-live="polite"></pre></div>`;
+const ta=el.querySelector('textarea'),out=el.querySelector('.out');ta.value=code;
+const go=()=>{try{out.textContent=runCpp(ta.value)||'(مفيش مخرجات – استخدمي cout)'}catch(e){out.innerHTML='<span class="err">⚠️ في غلطة: '+String(e.message).replace(/</g,'&lt;')+'</span>'}};
+el.querySelector('.run').onclick=go;el.querySelector('.rst').onclick=()=>{ta.value=code;go()};
+ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('    ',s,ta.selectionEnd,'end')}});
+go()}
+lab('lab24',`#include <iostream>
+using namespace std;
+int main()
+{
+    int A = 10, B = 20;
+    cout << (A == B) << endl;
+    cout << (A != B) << endl;
+    cout << (A < B) << endl;
+    cout << (A > B) << endl;
+    cout << (A <= B) << endl;
+    cout << (A >= B) << endl;
+    cout << "A + B = " << A + B << endl;
+    return 0;
+}`);
+lab('lab25',`#include <iostream>
+using namespace std;
+int main()
+{
+    bool A = 1, B = 0;
+    cout << (A && B) << endl;
+    cout << (A || B) << endl;
+    cout << !(A && B) << endl;
+    cout << !A << endl;
+    return 0;
+}`);
+lab('lab26',`#include <iostream>
+#include <cmath>
+using namespace std;
+int main()
+{
+    cout << sqrt(9) << endl;
+    cout << round(3.7) << endl;
+    cout << pow(2, 3) << endl;
+    cout << ceil(2.1) << endl;
+    cout << floor(2.9) << endl;
+    cout << abs(-10) << endl;
+    cout << ceil(-6.4) << " " << floor(-6.8) << endl;
+    return 0;
+}`);
+
+/* ---------- lesson 24 ---------- */
+const res=v=>`<span class="ans ${v?'t':'f'}">${v?1:0}</span>`;
+const rel=[['==','هل متساويين؟',(a,b)=>a==b],['!=','هل مختلفين؟',(a,b)=>a!=b],['<','هل A أصغر من B؟',(a,b)=>a<b],['>','هل A أكبر من B؟',(a,b)=>a>b],['<=','هل A أصغر من B أو يساويه؟',(a,b)=>a<=b],['>=','هل A أكبر من B أو يساويه؟',(a,b)=>a>=b]];
+$('#relGrid').innerHTML=rel.map((r,i)=>`<div class="sk op ${i%2?'sk2':''}"><div class="sym">${r[0].replace('<','&lt;')}</div><div>${r[1]}</div><code>cout &lt;&lt; ( A ${r[0].replace('<','&lt;')} B ) &lt;&lt; endl;</code><div id="r${i}"></div></div>`).join('');
+function upd24(){const a=+$('#ra').value,b=+$('#rb').value;
+$('#va').textContent=a;$('#vb').textContent=b;$('#tA').textContent=a;$('#tB').textContent=b;
+rel.forEach((r,i)=>$('#r'+i).innerHTML=res(r[2](a,b)));
+const d=Math.max(-18,Math.min(18,(a-b)*2));
+$('#beam').style.transform=`rotate(${d}deg)`;
+$('#panL').style.transformOrigin='30px 70px';$('#panR').style.transformOrigin='330px 70px';
+$('#panL').style.transform=$('#panR').style.transform=`rotate(${-d}deg)`;
+$('#balMsg').textContent=a==b?'متساويين! الميزان واقف مظبوط 😎':a>b?'ياسمين معاها أكتر 😄 (A أكبر)':'بسمة معاها أكتر 😅 (B أكبر)'}
+$('#ra').oninput=$('#rb').oninput=upd24;upd24();
+
+/* ---------- lesson 25 ---------- */
+let A=true,B=false;
+const lg=[['A && B','&&','AND – لازم الاتنين مع بعض','الكارنيه <b>و</b> الدعوة',()=>A&&B],['A || B','||','OR – واحد منهم يكفي','الكارنيه <b>أو</b> الدعوة',()=>A||B],['!A','!','NOT – بيعكس','عكس الكارنيه',()=>!A],['!(A && B)','!( )','NOT على AND','عكس «الاتنين مع بعض»',()=>!(A&&B)]];
+$('#logGrid').innerHTML=lg.map((r,i)=>`<div class="sk op ${i%2?'sk2':''}"><div class="sym">${r[1].replace(/&/g,'&amp;')}</div><div><b>${r[2]}</b><br>${r[3]}</div><code>cout &lt;&lt; ${r[0].replace(/&/g,'&amp;')};</code><svg class="lamp" id="lp${i}" viewBox="0 0 70 70"><circle cx="35" cy="30" r="22" stroke="currentColor" stroke-width="3" style="color:var(--ink)"/><path d="M25 52h20v12H25z" fill="#d9b8d6" stroke="currentColor" stroke-width="3" style="color:var(--ink)"/></svg><div id="lr${i}"></div></div>`).join('');
+function upd25(){
+$('#sA').setAttribute('aria-pressed',A);$('#sA').textContent=A?'true = 1':'false = 0';
+$('#sB').setAttribute('aria-pressed',B);$('#sB').textContent=B?'true = 1':'false = 0';
+lg.forEach((r,i)=>{const v=r[4]();$('#lr'+i).innerHTML=res(v);$('#lp'+i+' circle').setAttribute('fill',v?'#ffe066':'#c9a8c8')})}
+$('#sA').onclick=()=>{A=!A;upd25()};$('#sB').onclick=()=>{B=!B;upd25()};upd25();
+
+/* ---------- lesson 26 ---------- */
+const mf=[['sqrt','Square Root – الجذر','🌱',x=>M.sqrt(x)],['round','Rounding – التقريب','🎀',x=>M.round(x)],['pow','Power – الأس','🚀',(x,y)=>M.pow(x,y)],['ceil','Ceil – السقف','⬆️',x=>M.ceil(x)],['floor','Floor – الأرض','⬇️',x=>M.floor(x)],['abs','Absolute – القيمة المطلقة','🧲',x=>M.abs(x)]];
+$('#mathGrid').innerHTML=mf.map((m,i)=>`<div class="sk op ${i%2?'sk2':''}"><div class="sym">${m[2]}</div><h3>${m[0]}</h3><div>${m[1]}</div><code id="mc${i}"></code><div class="ans t" id="mr${i}" style="min-width:80px"></div></div>`).join('');
+function upd26(){const x=+$('#mx').value,y=+$('#my').value;
+mf.forEach((m,i)=>{$('#mc'+i).textContent=m[0]=='pow'?`cout << pow(${x},${y});`:`cout << ${m[0]}(${x});`;$('#mr'+i).textContent=fmt(m[3](x,y))});
+const lo=Math.floor(x)-2,hi=Math.ceil(x)+2,W=700,sx=v=>40+(v-lo)/(hi-lo)*(W-80);
+let s=`<line x1="20" y1="100" x2="${W-20}" y2="100" stroke="currentColor" stroke-width="4" stroke-linecap="round" style="color:var(--ink)"/>`;
+for(let v=lo;v<=hi;v++)s+=`<line x1="${sx(v)}" y1="90" x2="${sx(v)}" y2="110" stroke="currentColor" stroke-width="3" style="color:var(--ink)"/><text x="${sx(v)}" y="135" text-anchor="middle" font-size="18" fill="currentColor" style="color:var(--ink)">${v}</text>`;
+const c=Math.ceil(x),f=Math.floor(x);
+s+=`<text x="${sx(c)}" y="75" text-anchor="middle" font-size="16" fill="#ff6fb0">ceil ⬆</text><text x="${sx(f)}" y="75" text-anchor="middle" font-size="16" fill="#a98bf0">⬇ floor</text>`;
+const px=sx(Math.max(lo,Math.min(hi,x)));
+s+=`<g transform="translate(${px},0)"><circle cx="0" cy="30" r="12" fill="#ffd9c4" stroke="currentColor" stroke-width="3" style="color:var(--ink)"/><path d="M-12 24q12-16 24 0" fill="#ff6fb0"/><path d="M0 42v30M0 52l-12 12M0 52l12 12M0 72l-9 18M0 72l9 18" stroke="currentColor" stroke-width="3" fill="none" style="color:var(--ink)"/><circle cx="0" cy="100" r="6" fill="#ff6fb0"/></g>`;
+$('#nl').innerHTML=s}
+$('#mx').oninput=$('#my').oninput=upd26;upd26();
+/* ---------- illustrated scenes ---------- */
+const INK='#4a2a4d';
+const bub=(x,y,w,t)=>`<g><rect x="${x-w/2}" y="${y}" width="${w}" height="34" rx="17" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M${x-8} ${y+33}l8 14l8-14" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><rect x="${x-9}" y="${y+31}" width="18" height="5" fill="#fff"/><text x="${x}" y="${y+24}" text-anchor="middle" font-size="17" fill="${INK}">${t}</text></g>`;
+const MO={happy:'M-14 108q14 14 28 0',sad:'M-14 116q14 -12 28 0',flat:'M-12 112h24'};
+const girl=(cx,hair,dress,acc,mouth)=>`<g transform="translate(${cx},0)"><ellipse cx="0" cy="100" rx="54" ry="62" fill="${hair}" stroke="${INK}" stroke-width="3"/><path d="M-50 250L-34 138Q0 152 34 138L50 250Z" fill="${dress}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="92" r="38" fill="#ffd9c4" stroke="${INK}" stroke-width="3"/><path d="M-38 88Q-30 52 0 52Q30 52 38 88Q20 64 0 70Q-20 64 -38 88Z" fill="${hair}" stroke="${INK}" stroke-width="3"/><circle cx="-14" cy="92" r="4.5" fill="${INK}"/><circle cx="14" cy="92" r="4.5" fill="${INK}"/><circle cx="-26" cy="104" r="6" fill="#ff9db0" opacity=".8"/><circle cx="26" cy="104" r="6" fill="#ff9db0" opacity=".8"/><path d="${MO[mouth]}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>${acc}</g>`;
+const BOW=`<path d="M0 52l-20-12v24zM0 52l20-12v24z" fill="#ff6fb0" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="52" r="6" fill="#ff8cc3" stroke="${INK}" stroke-width="2.5"/>`;
+const PIG=`<circle cx="-56" cy="112" r="13" fill="#8a6ad8" stroke="${INK}" stroke-width="3"/><circle cx="56" cy="112" r="13" fill="#8a6ad8" stroke="${INK}" stroke-width="3"/><circle cx="24" cy="56" r="9" fill="#ffd23f" stroke="${INK}" stroke-width="2.5"/>`;
+function scene24(){const a=+$('#ra').value,b=+$('#rb').value;
+const coins=(x,n,c,l)=>{const k=Math.ceil(n/3);let s='';for(let i=0;i<k;i++)s+=`<ellipse cx="${x}" cy="${222-i*9}" rx="28" ry="8" fill="${c}" stroke="${INK}" stroke-width="2.5"/>`;return s+`<text x="${x}" y="${206-k*9}" text-anchor="middle" font-size="24" fill="${INK}">${n}</text><text x="${x}" y="262" text-anchor="middle" font-size="18" fill="${INK}">${l}</text>`};
+const w=a>b,l=a<b;
+$('#sc24').innerHTML=girl(120,'#6b3b6e','#ff6fb0',BOW,w?'happy':l?'sad':'flat')+girl(580,'#8a6ad8','#a98bf0',PIG,l?'happy':w?'sad':'flat')
++`<rect x="190" y="228" width="320" height="14" rx="7" fill="#ffc9a6" stroke="${INK}" stroke-width="3"/><path d="M230 242v22M470 242v22" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`
++coins(285,a,'#ffd23f','A')+coins(415,b,'#6fd8c0','B')
++bub(120,2,170,w?'أنا معايا أكتر! 😎':l?'يا خسارة 🥺':'زي بعض بالظبط 🤝')+bub(580,2,170,l?'أنا معايا أكتر! 😎':w?'يا خسارة 🥺':'زي بعض بالظبط 🤝')
++`<text x="350" y="110" text-anchor="middle" font-size="46" fill="#ff4f9a">${a==b?'=':w?'&gt;':'&lt;'}</text>`}
+let rule='and';
+const key=(x,y,c,on,l)=>`<g opacity="${on?1:.3}"><circle cx="${x}" cy="${y}" r="22" fill="${c}" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="7" fill="#fffafd" stroke="${INK}" stroke-width="2"/><path d="M${x+22} ${y}h80M${x+80} ${y}v18M${x+98} ${y}v14" stroke="${INK}" stroke-width="6" stroke-linecap="round" fill="none"/></g><text x="${x+50}" y="${y-30}" text-anchor="middle" font-size="18" fill="${INK}">${l}</text>`+(on?'':`<path d="M${x-14} ${y-14}l28 28M${x+14} ${y-14}l-28 28" stroke="#e5446d" stroke-width="5" stroke-linecap="round"/>`);
+function scene25(){const open=rule==='and'?(A&&B):(A||B);
+$('#rAnd').setAttribute('aria-pressed',rule==='and');$('#rOr').setAttribute('aria-pressed',rule==='or');
+const door=`<path d="M465 250V115a65 65 0 0 1 130 0V250Z" fill="${open?'#fff3b0':'#ff9db0'}" stroke="${INK}" stroke-width="4"/>`+(open?`<path d="M465 250L425 236V96L465 122Z" fill="#ff9db0" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><text x="505" y="170" font-size="40">✨</text><text x="545" y="225" font-size="34">🎉</text>`:`<path d="M485 150h90M485 195h90" stroke="${INK}" stroke-width="3" opacity=".5"/><circle cx="575" cy="180" r="7" fill="#ffd23f" stroke="${INK}" stroke-width="2.5"/>`)+`<text x="530" y="40" text-anchor="middle" font-size="26" fill="#ff4f9a">VIP ♡</text>`;
+const bo=`<path d="M240 250V165Q240 132 300 132Q360 132 360 165V250Z" fill="#5b4b8a" stroke="${INK}" stroke-width="3"/><path d="M290 134l10 40l10-40Z" fill="#ff6fb0" stroke="${INK}" stroke-width="2.5"/><path d="M252 172L348 196M348 172L252 196" stroke="#4a3c78" stroke-width="16" stroke-linecap="round"/><circle cx="300" cy="98" r="36" fill="#f2c9a0" stroke="${INK}" stroke-width="3"/><path d="M262 86Q300 40 338 86Z" fill="#3a2f63" stroke="${INK}" stroke-width="3"/><path d="M262 86h-14" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><rect x="268" y="92" width="28" height="15" rx="5" fill="#222"/><rect x="304" y="92" width="28" height="15" rx="5" fill="#222"/><path d="M296 98h8" stroke="#222" stroke-width="3"/><path d="${open?'M286 118q14 12 28 0':'M286 126q14 -12 28 0'}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`;
+$('#sc25').innerHTML=key(30,80,'#ff6fb0',A,'A الكارنيه')+key(30,180,'#a98bf0',B,'B الدعوة')+bo+door+bub(300,2,200,open?'اتفضلي يا قمر! 🎉':'ممنوع الدخول! ✋')}
+function scene26(){const x=+$('#mx').value,f=Math.floor(x),c=Math.ceil(x),fr=x-f,r=M.round(x),fy=255-fr*120;
+let s='';for(let i=-1;i<24;i++)s+=`<path d="M${i*30} 34l34-34" stroke="#ff9fc7" stroke-width="3"/>`;
+s=`<rect x="0" y="0" width="700" height="34" fill="#ffd6e8"/>${s}<path d="M0 34h700" stroke="${INK}" stroke-width="4"/><text x="350" y="26" text-anchor="middle" font-size="20" fill="${INK}">السقف ceil = ${c}</text><rect x="0" y="262" width="700" height="38" fill="#bff3de"/><path d="M0 262h700" stroke="${INK}" stroke-width="4"/><text x="350" y="290" text-anchor="middle" font-size="20" fill="${INK}">الأرض floor = ${f}</text>`;
+const ar=(x0,y1,y2,col,t)=>{const d=y2>y1?1:-1;return `<path d="M${x0} ${y1}V${y2-d*8}" stroke="${col}" stroke-width="6" stroke-linecap="round"/><path d="M${x0-12} ${y2-d*18}L${x0} ${y2}L${x0+12} ${y2-d*18}Z" fill="${col}"/><text x="${x0}" y="${(y1+y2)/2}" text-anchor="middle" font-size="18" fill="${INK}" stroke="#fff8fc" stroke-width="5" paint-order="stroke">${t}</text>`};
+if(c!==f){s+=ar(190,fy-60,48,'#ff6fb0','ceil ← '+c)+ar(510,fy-30,250,'#a98bf0','floor ← '+f)}
+const up=fr>=.5;
+s+=`<g transform="translate(350,${fy})"><ellipse cx="0" cy="6" rx="46" ry="11" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M-9 -22v22M9 -22v22" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><ellipse cx="0" cy="-68" rx="23" ry="24" fill="#6b3b6e" stroke="${INK}" stroke-width="3"/><path d="M-24 -20L-14 -52H14L24 -20Z" fill="#ff6fb0" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="${up?'M-14 -48L-36 -72M14 -48L36 -72':'M-14 -48L-30 -28M14 -48L30 -28'}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="-66" r="18" fill="#ffd9c4" stroke="${INK}" stroke-width="3"/><circle cx="-6" cy="-68" r="2.5" fill="${INK}"/><circle cx="6" cy="-68" r="2.5" fill="${INK}"/><path d="${up?'M-6 -59q6 7 12 0':'M-6 -58h12'}" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/><path d="M0 -88l-9-6v12zM0 -88l9-6v12z" fill="#ff6fb0" stroke="${INK}" stroke-width="2"/></g>`;
+s+=bub(600,110,170,c===f?'رقم صحيح! 😄':'round ← '+r);
+$('#ld').innerHTML=s}
+$('#ra').addEventListener('input',scene24);$('#rb').addEventListener('input',scene24);
+$('#sA').addEventListener('click',scene25);$('#sB').addEventListener('click',scene25);
+$('#rAnd').onclick=()=>{rule='and';scene25()};$('#rOr').onclick=()=>{rule='or';scene25()};
+$('#mx').addEventListener('input',scene26);
+scene24();scene25();scene26();
+</script>
+</body>
+</html>
