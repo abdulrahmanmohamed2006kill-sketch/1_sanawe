@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رقمنة الصور – درس تفاعلي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6e9;--ink:#2b2a33;--card:#fffdf6;--soft:#f1e8cd;--mut:#6b6a73;--a:#ff6b6b;--b:#3b82f6;--c:#22a06b;--y:#ffd23f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b22;--ink:#f1ecdc;--card:#26252e;--soft:#34323d;--mut:#a9a7b3}}
+:root[data-theme="dark"]{--bg:#1c1b22;--ink:#f1ecdc;--card:#26252e;--soft:#34323d;--mut:#a9a7b3}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.8;background-image:radial-gradient(var(--soft) 1.5px,transparent 1.5px);background-size:22px 22px}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:'Lalezar','Cairo',sans-serif;font-weight:400;margin:.2em 0}
+h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.2}
+h2{font-size:1.9rem}h3{font-size:1.25rem}
+.hero{text-align:center;padding:28px 8px 8px}
+.tag{display:inline-block;background:var(--y);color:#2b2a33;padding:2px 16px;border-radius:30px 8px 30px 8px;font-weight:700;transform:rotate(-2deg)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}
+.nav a{color:var(--ink);text-decoration:none;padding:4px 14px;border:2px dashed var(--ink);border-radius:20px 6px 20px 6px;font-weight:700;font-size:.95rem}
+.nav a:hover{background:var(--y);color:#2b2a33}
+.card{position:relative;background:var(--card);padding:22px 20px;margin:26px 0;border-radius:18px}
+.card::before{content:"";position:absolute;inset:0;border:2.5px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;filter:url(#wob);pointer-events:none}
+.badge{display:inline-grid;place-items:center;width:46px;height:46px;background:var(--a);color:#fff;font-family:Lalezar;font-size:1.6rem;border-radius:50% 45% 55% 40%;transform:rotate(-8deg);margin-inline-end:10px;vertical-align:middle}
+.def{background:var(--soft);padding:10px 14px;border-radius:14px 4px 14px 4px;border-inline-start:6px solid var(--b);margin:10px 0}
+.note{background:var(--y);color:#2b2a33;padding:8px 14px;border-radius:4px 14px 4px 14px;font-weight:700;transform:rotate(-.6deg);margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;justify-content:center;margin:12px 0}
+.col{flex:1 1 280px;min-width:0}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+canvas{max-width:100%;border:2px solid var(--ink);border-radius:8px;background:#fff}
+input[type=range]{width:100%;accent-color:var(--a)}
+label{font-weight:700}
+.btn{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--ink);padding:2px 14px;border-radius:16px 4px 16px 4px;cursor:pointer}
+.btn:hover{background:var(--y);color:#2b2a33}
+.big{font-family:Lalezar;font-size:1.5rem;color:var(--a)}
+.steps{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:14px 0}
+.st{flex:1 1 180px;background:var(--soft);border:2px dashed var(--ink);border-radius:16px;padding:8px 12px;text-align:center}
+.ar{font-size:2rem;color:var(--a)}
+.g4{display:grid;grid-template-columns:repeat(4,52px);gap:3px;direction:ltr;justify-content:center}
+.g4 button,.g4 div{height:52px;display:grid;place-items:center;font:700 1.05rem monospace;border:1.5px solid var(--ink);border-radius:4px}
+.g4 button{cursor:pointer}
+.g4 div{background:var(--card);color:var(--ink);font-size:.95rem}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+td,th{border:2px solid var(--ink);padding:4px 10px;text-align:center}
+th{background:var(--soft)}
+.box{position:relative;width:220px;height:220px;overflow:hidden;border:2px solid var(--ink);border-radius:8px;background:#fff;margin:0 auto}
+.box>*{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.box canvas{image-rendering:pixelated;border:0;max-width:none;border-radius:0}
+.venn{position:relative;width:250px;height:240px;margin:0 auto;border:2px solid var(--ink);border-radius:12px;overflow:hidden;isolation:isolate}
+.venn i{position:absolute;width:140px;height:140px;border-radius:50%;transition:opacity .3s}
+.sw{height:90px;border:2px solid var(--ink);border-radius:14px 4px 14px 4px;margin:8px 0}
+.bits{font-family:monospace;font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block;letter-spacing:2px}
+.pt{display:grid;grid-template-columns:repeat(7,16px);gap:2px;direction:ltr;justify-content:center;margin:8px auto}
+.pt b{width:16px;height:16px;background:transparent}.pt b.o{background:var(--a)}
+footer{text-align:center;color:var(--mut);padding:20px 0 40px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+<main>
+<header class="hero">
+<span class="tag">الصف الأول الثانوي – الوحدة السادسة – الدرس 6</span>
+<h1>رقمنة الصور ✏️</h1>
+<div class="pt" id="heart"></div>
+<p>جرّب بإيدك: حرّك الأشرطة واضغط على المربعات وشوف الصورة وهي بتتحول لأرقام!</p>
+<nav class="nav"><a href="#s1">1 أخذ العينات</a><a href="#s2">2 التقدير الرقمي</a><a href="#s3">3 الترميز</a><a href="#s4">4 حجم البيانات</a><a href="#s5">5 نقطي ومتجهات</a><a href="#s6">6 الألوان</a></nav>
+</header>
+
+<section class="card" id="s1">
+<h2><span class="badge">1</span>أخذ العينات (Sampling)</h2>
+<div class="def"><b>رقمنة الصور:</b> تحويل الصور العادية إلى صور رقمية يمكن للكمبيوتر تخزينها ومعالجتها وعرضها. <b>البكسل (Pixel)</b> هو أصغر وحدة تكوّن الصورة الرقمية، ويُستخرج لكل بكسل مستوى السطوع.</div>
+<div class="steps"><div class="st">📷 الصورة الأصلية</div><span class="ar">←</span><div class="st"><b>1) أخذ العينات</b><br>تقسيم لبكسلات</div><span class="ar">←</span><div class="st"><b>2) التقدير الرقمي</b><br>سطوع ← أرقام</div><span class="ar">←</span><div class="st"><b>3) الترميز</b><br>أرقام ← 0 و 1</div></div>
+<div class="row">
+<div class="col" style="text-align:center"><canvas id="pc" width="256" height="256"></canvas></div>
+<div class="col">
+<label for="pn">الدقة (Resolution): <span class="big ltr" id="pt1"></span></label>
+<input type="range" id="pn" min="2" max="7" value="3">
+<p>عدد البكسلات الكلي: <b class="ltr" id="pt2"></b></p>
+<div class="def">الدقة = درجة وضوح البكسلات. وحدتها <b>dpi</b> (نقطة لكل بوصة). مثال: <span class="ltr">600 × 800 Pixel</span> أو <span class="ltr">dpi 1200</span>.</div>
+<div class="note">كلما زادت الدقة ← زاد وضوح الصورة ← وزاد حجم الملف.</div>
+</div></div>
+</section>
+
+<section class="card" id="s2">
+<h2><span class="badge">2</span>التقدير الرقمي (Quantization)</h2>
+<div class="def"><b>التدرج (Gradation):</b> قيمة المستوى التي تمثل كثافة اللون لكل بكسل، ويتحدد بعدد الـ Bits المخصصة للبكسل.</div>
+<div class="row">
+<div class="col" style="text-align:center"><canvas id="qc" width="256" height="256"></canvas><br><canvas id="qs" width="256" height="24" style="margin-top:6px"></canvas></div>
+<div class="col">
+<label for="qb">عدد الـ Bits لكل بكسل: <span class="big ltr" id="qt1"></span></label>
+<input type="range" id="qb" min="1" max="8" value="3">
+<p>عدد مستويات التدرج = <b class="ltr" id="qt2"></b></p>
+<table><tr><th>عدد الـ Bits</th><th>مستويات التدرج</th></tr><tr><td>1 Bit</td><td>2</td></tr><tr><td>2 Bits</td><td>4</td></tr><tr><td>4 Bits</td><td>16</td></tr><tr><td>8 Bits</td><td>256 (من 0 إلى 255)</td></tr></table>
+</div></div>
+</section>
+
+<section class="card" id="s3">
+<h2><span class="badge">3</span>الترميز (Encoding)</h2>
+<div class="def">التعبير عن القيم الناتجة من التقدير الرقمي باستخدام الأرقام الثنائية (0 و 1) حتى يخزنها الكمبيوتر ويعالجها.</div>
+<p><b>اضغط على أي مربع</b> لتغيير مستوى سطوعه (0 إلى 7) وشاهد الترميز بـ 3 bits:</p>
+<div class="row">
+<div class="col"><h3 style="text-align:center">المعاينة والتقدير الرقمي</h3><div class="g4" id="g1"></div></div>
+<div class="col"><h3 style="text-align:center">الترميز (3 bits)</h3><div class="g4" id="g2"></div></div>
+</div>
+<p style="text-align:center">الصورة كلها = 16 بكسل × 3 bits = <b class="ltr">48 bit</b></p>
+<p class="bits" id="allbits" style="display:block;word-break:break-all;text-align:center;font-size:.85rem"></p>
+</section>
+
+<section class="card" id="s4">
+<h2><span class="badge">4</span>الرقمنة وحجم البيانات</h2>
+<div class="def"><b>حجم الصورة (bit)</b> = (Pixels رأسي × Pixels أفقي) × عدد Bits لمعلومات اللون</div>
+<div class="row">
+<div class="col">
+<label>العرض (Pixels) <input type="number" id="w" value="800" min="1" style="width:100px"></label><br>
+<label>الارتفاع (Pixels) <input type="number" id="h" value="600" min="1" style="width:100px"></label><br>
+<label>عمق اللون (Bits) <input type="number" id="d" value="8" min="1" style="width:100px"></label>
+<p><button class="btn" data-p="800,600,8">مثال 1: 600×800 – 8 bits</button> <button class="btn" data-p="1920,1080,24">مثال 2: 1080×1920 – 24 bits</button></p>
+</div>
+<div class="col">
+<div class="def" id="calc" style="direction:ltr;text-align:left;font-family:monospace"></div>
+<svg id="bar" viewBox="0 0 300 40" width="100%"><rect x="2" y="8" width="296" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><rect id="barf" x="4" y="10" height="20" rx="4" fill="#ff6b6b"/></svg>
+</div></div>
+<div class="note">زيادة الدقة أو التدرج ← صورة أوضح وأنعم ← لكن حجم بيانات أكبر.</div>
+</section>
+
+<section class="card" id="s5">
+<h2><span class="badge">5</span>التنسيق النقطي والمتجهات</h2>
+<p>كبّر الصورة بالشريط وقارن بين النوعين:</p>
+<label for="zm">التكبير: <span class="big ltr" id="zt"></span></label>
+<input type="range" id="zm" min="1" max="10" step=".5" value="1">
+<div class="row">
+<div class="col"><h3 style="text-align:center">نقطي (Bitmap)</h3><div class="box"><canvas id="bm" width="30" height="30"></canvas></div>
+<div class="def">شبكة من البكسلات، عند التكبير تظهر <b>التعرجات (Jaggies)</b>. مناسب للصور الفوتوغرافية. برنامج: Adobe Photoshop.</div></div>
+<div class="col"><h3 style="text-align:center">متجهات (Vector)</h3><div class="box"><svg id="vc" viewBox="0 0 100 100" width="200" height="200"><polygon points="50,6 62,36 94,38 69,59 78,91 50,73 22,91 31,59 6,38 38,36" fill="#ffd23f" stroke="#e0533d" stroke-width="3" stroke-linejoin="round"/></svg></div>
+<div class="def">معادلات رياضية: إحداثيات نقاط وزوايا وسمك خطوط. لا تفقد جودتها مهما كبّرت. مناسب للشعارات والرسوم. برنامج: Adobe Illustrator.</div></div>
+</div>
+</section>
+
+<section class="card" id="s6">
+<h2><span class="badge">6</span>تمثيل اللون</h2>
+<div class="row">
+<div class="col"><h3 style="text-align:center">ألوان الضوء RGB (جمعي)</h3>
+<div class="venn" style="background:#000"><i data-k="r" style="background:#f00;mix-blend-mode:screen;left:20px;top:10px"></i><i data-k="g" style="background:#0f0;mix-blend-mode:screen;left:90px;top:10px"></i><i data-k="b" style="background:#00f;mix-blend-mode:screen;left:55px;top:80px"></i></div>
+<p style="text-align:center"><label><input type="checkbox" class="tg" data-t="r" checked> أحمر</label> <label><input type="checkbox" class="tg" data-t="g" checked> أخضر</label> <label><input type="checkbox" class="tg" data-t="b" checked> أزرق</label></p>
+<div class="def">أحمر+أخضر = أصفر · أحمر+أزرق = أرجواني · أخضر+أزرق = سماوي · الثلاثة = <b>أبيض</b>. يُستخدم في التلفزيون والشاشات والهواتف. إضافة الضوء ← الاقتراب من الأبيض.</div></div>
+<div class="col"><h3 style="text-align:center">ألوان الصبغة CMY (طرحي)</h3>
+<div class="venn" style="background:#fff"><i data-k="c" style="background:#0ff;mix-blend-mode:multiply;left:20px;top:10px"></i><i data-k="m" style="background:#f0f;mix-blend-mode:multiply;left:90px;top:10px"></i><i data-k="y" style="background:#ff0;mix-blend-mode:multiply;left:55px;top:80px"></i></div>
+<p style="text-align:center"><label><input type="checkbox" class="tg" data-t="c" checked> سماوي</label> <label><input type="checkbox" class="tg" data-t="m" checked> أرجواني</label> <label><input type="checkbox" class="tg" data-t="y" checked> أصفر</label></p>
+<div class="def">عند المزج يقل انعكاس الضوء فتقترب الألوان من <b>الأسود</b>. يُستخدم في الطابعات والطباعة الورقية.</div></div>
+</div>
+<h3>الألوان الكاملة (24-bit)</h3>
+<div class="row">
+<div class="col">
+<label>R أحمر <input type="range" id="R" min="0" max="255" value="255" style="accent-color:#f00"></label>
+<label>G أخضر <input type="range" id="G" min="0" max="255" value="200" style="accent-color:#0a0"></label>
+<label>B أزرق <input type="range" id="B" min="0" max="255" value="60" style="accent-color:#00f"></label>
+<div class="sw" id="sw"></div></div>
+<div class="col"><div class="def" style="line-height:2.2">R = <span class="bits" id="rb"></span><br>G = <span class="bits" id="gb"></span><br>B = <span class="bits" id="bb"></span><br><b class="ltr">24 bit = 3 × 8 bit</b><br>كل لون 256 مستوى (0–255) ← <b class="ltr">256³ = 16,777,216</b> لون</div></div>
+</div>
+</section>
+<footer>✏️ ملخص: أخذ العينات ← التقدير الرقمي ← الترميز</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),f=n=>n.toLocaleString('en-US');
+['heart'].forEach(()=>{const m=['0110110','1111111','1111111','0111110','0011100','0001000'];$('#heart').innerHTML=m.join('').split('').map(c=>'<b'+(c==1?' class="o"':'')+'></b>').join('')});
+const src=document.createElement('canvas');src.width=src.height=256;
+(()=>{const c=src.getContext('2d');let g=c.createLinearGradient(0,0,0,256);g.addColorStop(0,'#4aa8ff');g.addColorStop(1,'#e4f5ff');c.fillStyle=g;c.fillRect(0,0,256,256);
+c.fillStyle='#ffd23f';c.beginPath();c.arc(195,55,32,0,7);c.fill();
+c.fillStyle='#6b7a8f';c.beginPath();c.moveTo(0,205);c.lineTo(85,85);c.lineTo(175,205);c.fill();
+c.fillStyle='#3fae5a';c.beginPath();c.moveTo(0,256);c.lineTo(0,205);c.quadraticCurveTo(128,145,256,215);c.lineTo(256,256);c.fill();
+c.fillStyle='#e0533d';c.fillRect(100,188,52,40);c.fillStyle='#7a2e22';c.beginPath();c.moveTo(92,190);c.lineTo(126,160);c.lineTo(160,190);c.fill();})();
+function pix(){const n=2**$('#pn').value,t=document.createElement('canvas');t.width=t.height=n;t.getContext('2d').drawImage(src,0,0,n,n);
+const x=$('#pc').getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(t,0,0,256,256);
+$('#pt1').textContent=n+' × '+n;$('#pt2').textContent=f(n*n)+' Pixel'}
+function qz(){const b=+$('#qb').value,L=2**b,x=$('#qc').getContext('2d');x.drawImage(src,0,0);
+const im=x.getImageData(0,0,256,256),p=im.data;
+for(let i=0;i<p.length;i+=4){const g=.3*p[i]+.59*p[i+1]+.11*p[i+2],q=Math.floor(g/256*L)*255/(L-1);p[i]=p[i+1]=p[i+2]=q}
+x.putImageData(im,0,0);
+const s=$('#qs').getContext('2d');for(let i=0;i<256;i++){const q=Math.floor(i/256*L)*255/(L-1);s.fillStyle=`rgb(${q},${q},${q})`;s.fillRect(i,0,1,24)}
+$('#qt1').textContent=b+' bit';$('#qt2').textContent='2^'+b+' = '+L+' (0 → '+(L-1)+')'}
+const G=[7,6,5,4,6,5,4,3,5,4,3,2,4,3,2,1];
+function grid(){$('#g1').innerHTML=G.map((v,i)=>`<button data-i="${i}" style="background:rgb(${v*36},${v*36},${v*36});color:${v>3?'#000':'#fff'}">${v}</button>`).join('');
+$('#g2').innerHTML=G.map(v=>`<div>${v.toString(2).padStart(3,'0')}</div>`).join('');
+$('#allbits').textContent=G.map(v=>v.toString(2).padStart(3,'0')).join(' ')}
+$('#g1').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;G[i]=(G[i]+1)%8;grid()}};
+function calc(){const w=+$('#w').value||0,h=+$('#h').value||0,d=+$('#d').value||0,bits=w*h*d;
+$('#calc').innerHTML=`${d} × (${f(h)} × ${f(w)})<br>= ${d} × ${f(w*h)}<br>= <b>${f(bits)} bit</b><br>= ${f(bits/8)} Byte<br>≈ ${(bits/8/1048576).toFixed(2)} MB`;
+$('#barf').setAttribute('width',Math.max(2,Math.min(292,Math.log10(bits+1)/9*292)))}
+['w','h','d'].forEach(i=>$('#'+i).oninput=calc);
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{[$('#w').value,$('#h').value,$('#d').value]=b.dataset.p.split(',');calc()});
+(()=>{const c=$('#bm').getContext('2d');c.fillStyle='#ffd23f';c.strokeStyle='#e0533d';c.lineWidth=1.2;c.beginPath();
+[[15,2],[18.6,10.8],[28,11.4],[20.8,17.7],[23.4,27],[15,22],[6.6,27],[9.2,17.7],[2,11.4],[11.4,10.8]].forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fill();c.stroke()})();
+function zoom(){const z=+$('#zm').value;$('#bm').style.width=(120*z)+'px';$('#bm').style.height=(120*z)+'px';$('#vc').style.width=$('#vc').style.height=(120*z)+'px';$('#zt').textContent='×'+z}
+document.querySelectorAll('.tg').forEach(c=>c.onchange=()=>{document.querySelector(`i[data-k="${c.dataset.t}"]`).style.opacity=c.checked?1:0});
+function col(){const r=+$('#R').value,g=+$('#G').value,b=+$('#B').value;$('#sw').style.background=`rgb(${r},${g},${b})`;
+$('#rb').textContent=r.toString(2).padStart(8,'0')+' ('+r+')';$('#gb').textContent=g.toString(2).padStart(8,'0')+' ('+g+')';$('#bb').textContent=b.toString(2).padStart(8,'0')+' ('+b+')'}
+['R','G','B'].forEach(i=>$('#'+i).oninput=col);$('#pn').oninput=pix;$('#qb').oninput=qz;$('#zm').oninput=zoom;
+pix();qz();grid();calc();zoom();col();
+</script>
+</body>
+</html>
