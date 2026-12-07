@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رقمنة الصور – رحلة الصورة جوه الكمبيوتر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6e9;--ink:#2b2a33;--card:#fffdf6;--soft:#f1e8cd;--mut:#6b6a73;--a:#ff6b6b;--b:#3b82f6;--c:#22a06b;--y:#ffd23f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1b22;--ink:#f1ecdc;--card:#26252e;--soft:#34323d;--mut:#a9a7b3}}
+:root[data-theme="dark"]{--bg:#1c1b22;--ink:#f1ecdc;--card:#26252e;--soft:#34323d;--mut:#a9a7b3}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg) radial-gradient(var(--soft) 1.5px,transparent 1.5px) 0 0/22px 22px;color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.8}
+main{max-width:960px;margin:0 auto;padding:14px}
+h1,h2,h3{font-family:Lalezar,Cairo,sans-serif;font-weight:400;margin:.2em 0}h1{font-size:clamp(2.2rem,8vw,3.8rem);line-height:1.2}h2{font-size:1.8rem}
+.hero{text-align:center;padding:20px 0}.tag{background:var(--y);color:#2b2a33;padding:2px 16px;border-radius:30px 8px 30px 8px;font-weight:700;display:inline-block;transform:rotate(-2deg)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}.nav a{color:var(--ink);text-decoration:none;padding:2px 12px;border:2px dashed var(--ink);border-radius:18px 6px 18px 6px;font-weight:700;font-size:.9rem}.nav a:hover{background:var(--y);color:#2b2a33}
+.card{position:relative;background:var(--card);padding:20px 18px;margin:24px 0;border-radius:18px}
+.card::before{content:"";position:absolute;inset:0;border:2.5px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;filter:url(#w);pointer-events:none}
+.bd{display:inline-grid;place-items:center;width:44px;height:44px;background:var(--a);color:#fff;font:1.5rem Lalezar;border-radius:50% 45% 55% 40%;transform:rotate(-8deg);margin-inline-end:10px;vertical-align:middle}
+.def{background:var(--soft);padding:8px 14px;border-radius:14px 4px 14px 4px;border-inline-start:6px solid var(--b);margin:10px 0}
+.note{background:var(--y);color:#2b2a33;padding:6px 14px;border-radius:4px 14px 4px 14px;font-weight:700;transform:rotate(-.6deg);margin:12px 0}
+.say{background:var(--card);border:2px dashed var(--c);border-radius:14px;padding:8px 14px;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start;margin:12px 0}.col{flex:1 1 270px;min-width:0}
+.l{direction:ltr;unicode-bidi:isolate;display:inline-block}.big{font:1.5rem Lalezar;color:var(--a)}
+canvas{max-width:100%;border:2px solid var(--ink);border-radius:8px;background:#fff;image-rendering:pixelated}
+input[type=range]{width:100%;accent-color:var(--a)}label{font-weight:700}
+.btn{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--ink);padding:2px 14px;border-radius:16px 4px 16px 4px;cursor:pointer;margin:2px}.btn:hover,.btn.on{background:var(--y);color:#2b2a33}
+.lamps{display:flex;gap:6px;direction:ltr;justify-content:center;flex-wrap:wrap}
+.lamp{width:38px;height:56px;border:2px solid var(--ink);border-radius:50% 50% 12px 12px;background:var(--soft);cursor:pointer;font:700 .9rem monospace;color:var(--ink);padding:0}.lamp.on{background:var(--y);color:#2b2a33;box-shadow:0 0 14px var(--y)}
+.g{display:grid;grid-template-columns:repeat(4,50px);gap:3px;direction:ltr;justify-content:center}.g button,.g div{height:50px;display:grid;place-items:center;font:700 .9rem monospace;border:1.5px solid var(--ink);border-radius:4px}.g button{cursor:pointer}.g div{background:var(--card);color:var(--ink)}
+.fac{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.wk{background:var(--soft);border:2px dashed var(--ink);border-radius:16px;padding:8px;text-align:center;transition:.3s;opacity:.55}.wk.on{opacity:1;background:var(--y);color:#2b2a33;transform:rotate(-1.5deg) scale(1.04)}
+.wk .g{grid-template-columns:repeat(5,34px)}.wk .g div{height:34px;font-size:.62rem;border-radius:3px}
+.venn{position:relative;width:250px;height:240px;margin:0 auto;border:2px solid var(--ink);border-radius:12px;overflow:hidden;isolation:isolate}.venn i{position:absolute;width:140px;height:140px;border-radius:50%;transition:opacity .3s}
+.sw{height:80px;border:2px solid var(--ink);border-radius:14px 4px 14px 4px;margin:8px 0}.bits{font-family:monospace;font-weight:700;direction:ltr;unicode-bidi:isolate;display:inline-block;letter-spacing:2px}
+.bx{position:relative;width:220px;height:220px;overflow:hidden;border:2px solid var(--ink);border-radius:8px;background:#fff;margin:0 auto}.bx>*{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.bx canvas{max-width:none;border:0;border-radius:0}
+.q button{display:block;width:100%;text-align:start;margin:4px 0}.q .ok{background:#a7f3c8;color:#123}.q .no{background:#fecaca;color:#411}
+footer{text-align:center;color:var(--mut);padding:20px 0 40px}svg text{font-family:Cairo}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.wk svg{display:block;margin:0 auto 4px}.wk.on svg{animation:bob .5s infinite alternate}@keyframes bob{to{transform:translateY(-8px) rotate(4deg)}}#mc{display:block;margin:6px auto;animation:bob 1s infinite alternate}@media(prefers-reduced-motion:reduce){.wk.on svg,#mc{animation:none}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="w"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+<main>
+<header class="hero"><span class="tag">الصف الأول الثانوي – الوحدة السادسة – الدرس 6</span>
+<h1>رقمنة الصور ✏️</h1>
+<svg viewBox="0 0 520 110" width="100%" style="max-width:520px" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" filter="url(#w)">
+<rect x="14" y="26" width="90" height="64" rx="8"/><circle cx="59" cy="58" r="20"/><path d="M30 26l8-12h42l8 12"/>
+<path d="M120 58h60m-12-10l12 10-12 10"/>
+<g fill="#ff6b6b" stroke="none"><rect x="205" y="30" width="16" height="16"/><rect x="237" y="30" width="16" height="16"/><rect x="205" y="62" width="16" height="16"/><rect x="221" y="46" width="16" height="16"/><rect x="237" y="62" width="16" height="16"/></g><path d="M200 26h60v60h-60zM220 26v60M240 26v60M200 46h60M200 66h60" stroke-width="1.5"/>
+<path d="M280 58h60m-12-10l12 10-12 10"/>
+<text x="360" y="52" fill="currentColor" stroke="none" font-size="22" font-family="monospace" direction="ltr">0110 1011</text><text x="360" y="82" fill="currentColor" stroke="none" font-size="22" font-family="monospace" direction="ltr">1001 0111</text></svg>
+<p>الكمبيوتر مش بيفهم الورق ولا الصور زينا، هو بيفهم <b>أرقام</b>. تعالى نشوف الصورة بتتحول إزاي، وجرّب بإيدك في كل خطوة 👇</p>
+<nav class="nav"><a href="#s1">البكسل</a><a href="#s2">العينات والدقة</a><a href="#s3">التقدير والتدرج</a><a href="#s4">الترميز</a><a href="#s5">المصنع</a><a href="#s6">حجم الصورة</a><a href="#s7">نقطي ومتجهات</a><a href="#s8">الألوان</a><a href="#s9">اختبر نفسك</a></nav></header>
+
+<section class="card" id="s1"><h2><span class="bd">1</span>البكسل: مكعبات الليجو</h2>
+<div class="def"><b>Pixel</b> = أصغر وحدة بتتكون منها الصورة الرقمية. مكعب واحد = Pixel، وآلاف المكعبات = صورة كاملة.</div>
+<div class="row"><div class="col" style="text-align:center"><canvas id="a" width="240" height="240"></canvas><label>🔍 المكبّر: <span class="big l" id="zl"></span></label><input type="range" id="za" min="1" max="8" step=".5" value="1"></div>
+<div class="col" style="text-align:center"><canvas id="k" width="240" height="240"></canvas><label>🧱 المكعبات الباقية: <span class="big l" id="kl"></span></label><input type="range" id="ka" min="1" max="100" value="100"><p id="kt"></p></div></div>
+<div class="say">❓ لو شيلنا كل المكعبات وفضل واحد بس، نشوف صورة كاملة؟ <b>لأ</b> — الصورة محتاجة مجموعة كبيرة من البكسلات. جرّب الشريط التاني!</div></section>
+
+<section class="card" id="s2"><h2><span class="bd">2</span>أخذ العينات والدقة</h2>
+<div class="def"><b>Sampling:</b> نحط شبكة مربعات فوق الصورة (Pixels) ونأخد عينة من كل مربع لمعرفة قيمة الإضاءة فيه.<br><b>Resolution:</b> عدد البكسلات اللي بتتكون منها الصورة؛ كل ما زاد زادت التفاصيل.</div>
+<div class="row"><div class="col" style="text-align:center"><canvas id="b" width="256" height="256" style="cursor:crosshair"></canvas><p class="note" id="bs">👆 اضغط على أي مربع وخد منه عينة</p></div>
+<div class="col"><label>الدقة: <span class="big l" id="bl"></span></label><input type="range" id="nb" min="1" max="6" value="3"><p>عدد البكسلات: <b class="l" id="bc"></b></p>
+<label><input type="checkbox" id="gr" checked> أظهر الشبكة</label>
+<div class="def">زي مدرس عنده 40 طالب: بدل ما يسأل الفصل كله، بياخد عينات. و<b>DPI</b> = عدد النقاط في كل بوصة؛ نقط أكتر = تفاصيل أدق.</div>
+<div class="note">دقة أعلى ← تفاصيل أكتر ← حجم ملف أكبر.</div></div></div></section>
+
+<section class="card" id="s3"><h2><span class="bd">3</span>التقدير الرقمي والتدرج</h2>
+<div class="def"><b>Quantization:</b> تحويل قيمة الإضاءة المستمرة (زي 73.6%) لأقرب مستوى رقمي مسموح بيه — زي مسطرة بتسجل أقرب سنتيمتر صحيح.<br><b>Gradation:</b> عدد المستويات الممكنة = <span class="l">2<sup>Bits</sup></span>. كل Bit مفتاح كهربا: 0 أو 1.</div>
+<div class="row"><div class="col" style="text-align:center"><canvas id="c" width="240" height="240"></canvas></div>
+<div class="col"><label>عدد المفاتيح (Bits): <span class="big l" id="cl"></span></label><input type="range" id="nc" min="1" max="8" value="2"><div class="lamps" id="lp"></div>
+<p>المستويات = <b class="l" id="cv"></b></p>
+<label>الإضاءة الحقيقية: <b class="l" id="rv"></b></label><input type="range" id="rl" min="0" max="100" step=".1" value="73.6">
+<p>الكمبيوتر هيسجلها: <b class="l" id="qv"></b> — <span id="er"></span></p></div></div>
+<div class="note">مفتاح واحد = 2 احتمال، مفتاحين = 4، ثلاثة = 8 … و8 مفاتيح = 256 مستوى (من 0 إلى 255).</div></section>
+
+<section class="card" id="s4"><h2><span class="bd">4</span>الترميز (Encoding)</h2>
+<div class="def">كتابة الأرقام بلغة الكمبيوتر: <b>0 و1</b> بس. مثال: العدد 5 = <span class="l">101</span>.</div>
+<div class="row"><div class="col"><h3 style="text-align:center">اضغط مربع تغيّر سطوعه (0–7)</h3><div class="g" id="g1"></div></div>
+<div class="col"><h3 style="text-align:center">الكود (3 bits لكل بكسل)</h3><div class="g" id="g2"></div></div></div>
+<p style="text-align:center">16 بكسل × 3 bits = <b class="l">48 bit</b></p>
+<h3 style="text-align:center">🔦 ركّب رقم بنفسك: اضغط المفاتيح</h3><div class="lamps" id="ep"></div><p style="text-align:center" id="et"></p></section>
+
+<section class="card" id="s5"><h2><span class="bd">5</span>مصنع الرقمنة: أقسم – أحدد – أرمّز</h2>
+<p style="text-align:center"><button class="btn" id="go">▶ شغّل خط الإنتاج</button></p>
+<div class="fac"><div class="wk" id="w1"><b>👷 Sampling</b><br>بيقسم الصورة لبكسلات<div class="g" id="f1"></div></div><div class="wk" id="w2"><b>👷 Quantization</b><br>بيحدد المستوى الرقمي<div class="g" id="f2"></div></div><div class="wk" id="w3"><b>👷 Encoding</b><br>بيحوّل لـ 0 و1<div class="g" id="f3"></div></div></div></section>
+
+<section class="card" id="s6"><h2><span class="bd">6</span>حساب حجم الصورة</h2>
+<div class="def">الحجم (bit) = الرأسي × الأفقي × Bits<br><small>ده الحجم الخام غير المضغوط.</small></div>
+<div class="row"><div class="col"><label>الأفقي <input type="number" id="w" value="800" min="1" style="width:90px"></label> <label>الرأسي <input type="number" id="h" value="600" min="1" style="width:90px"></label> <label>Bits <input type="number" id="d" value="8" min="1" style="width:70px"></label>
+<p><button class="btn" data-p="800,600,8">مثال 1: 600×800 – 8</button><button class="btn" data-p="1080,1920,24">مثال 2: 1080×1920 – 24</button></p></div>
+<div class="col"><div class="def l" id="cc" style="font-family:monospace;text-align:left"></div><svg viewBox="0 0 300 30" width="100%"><rect x="2" y="4" width="296" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><rect id="bf" x="4" y="6" height="18" rx="4" fill="#ff6b6b"/></svg></div></div>
+<div class="say">🎯 حيلة الامتحان: شوف 3 أرقام (رأسي – أفقي – Bits) واضربهم في بعض.</div></section>
+
+<section class="card" id="s7"><h2><span class="bd">7</span>نقطي (Bitmap) ضد متجهات (Vector)</h2>
+<label>التكبير: <span class="big l" id="zt"></span></label><input type="range" id="zm" min="1" max="10" step=".5" value="1">
+<div class="row"><div class="col"><h3 style="text-align:center">🧱 Bitmap</h3><div class="bx"><canvas id="bm" width="20" height="20"></canvas></div><div class="def">مربعات بكسل، بتظهر <b>Jaggies</b> (تعرجات) عند التكبير. للصور الفوتوغرافية. Photoshop.</div></div>
+<div class="col"><h3 style="text-align:center">📐 Vector</h3><div class="bx"><svg id="vc" viewBox="0 0 100 100"><polygon points="50,6 62,36 94,38 69,59 78,91 50,73 22,91 31,59 6,38 38,36" fill="#ffd23f" stroke="#e0533d" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="def">تعليمات رياضية (خط من A لـ B، دائرة بنصف قطر…) فمفيش تعرجات. للشعارات والرسوم. Illustrator.</div></div></div></section>
+
+<section class="card" id="s8"><h2><span class="bd">8</span>تمثيل الألوان</h2>
+<div class="row"><div class="col"><h3 style="text-align:center">💡 RGB: كشافات (جمعي)</h3>
+<div class="venn" style="background:#000"><i data-k="r" style="background:#f00;mix-blend-mode:screen;left:20px;top:10px"></i><i data-k="g" style="background:#0f0;mix-blend-mode:screen;left:90px;top:10px"></i><i data-k="b" style="background:#00f;mix-blend-mode:screen;left:55px;top:80px"></i></div>
+<p style="text-align:center"><label><input type="checkbox" class="tg" data-t="r" checked>أحمر</label> <label><input type="checkbox" class="tg" data-t="g" checked>أخضر</label> <label><input type="checkbox" class="tg" data-t="b" checked>أزرق</label></p>
+<div class="def">أحمر+أخضر=أصفر · أحمر+أزرق=أرجواني · أخضر+أزرق=سماوي · الكل=<b>أبيض</b>. شاشات وتلفزيون.</div></div>
+<div class="col"><h3 style="text-align:center">🖨️ CMY: أحبار (طرحي)</h3>
+<div class="venn" style="background:#fff"><i data-k="c" style="background:#0ff;mix-blend-mode:multiply;left:20px;top:10px"></i><i data-k="m" style="background:#f0f;mix-blend-mode:multiply;left:90px;top:10px"></i><i data-k="y" style="background:#ff0;mix-blend-mode:multiply;left:55px;top:80px"></i></div>
+<p style="text-align:center"><label><input type="checkbox" class="tg" data-t="c" checked>سماوي</label> <label><input type="checkbox" class="tg" data-t="m" checked>أرجواني</label> <label><input type="checkbox" class="tg" data-t="y" checked>أصفر</label></p>
+<div class="def">صبغة أكتر = ضوء منعكس أقل = أغمق (قرب الأسود). الطابعات غالبًا بتضيف K أسود (CMYK).</div></div></div>
+<h3>24-bit Full Color</h3><div class="row"><div class="col"><label style="color:#e11">R <input type="range" id="R" min="0" max="255" value="255" style="accent-color:#f00"></label><label style="color:#0a0">G <input type="range" id="G" min="0" max="255" value="200" style="accent-color:#0a0"></label><label style="color:#00f">B <input type="range" id="B" min="0" max="255" value="60" style="accent-color:#00f"></label><div class="sw" id="sw"></div></div>
+<div class="col"><div class="def" style="line-height:2.1">R = <span class="bits" id="rb"></span><br>G = <span class="bits" id="gb"></span><br>B = <span class="bits" id="bb"></span><br><b class="l">8+8+8 = 24 bit</b><br>كل لون 256 مستوى ← <b class="l">256³ = 16,777,216</b> لون</div></div></div></section>
+
+<section class='card' id='s11'><h2><span class='bd'>✎</span>تدريب بأرقام جديدة كل مرة</h2><p id='pq' style='font-weight:700'></p><input type='number' id='pa' placeholder='اكتب إجابتك' style='width:200px;font:inherit;padding:2px 8px;direction:ltr'> <button class='btn' id='pc'>صحّح</button><button class='btn' id='pn'>سؤال جديد 🎲</button><div class='def l' id='pm' style='display:block;text-align:left;min-height:2em;font-family:monospace'></div><div class='note' id='ps'>النتيجة: 0 / 0</div></section>
+<section class="card" id="s10"><h2><span class="bd">★</span>خريطة الدرس الذهنية</h2><p>اضغط على أي مصطلح وشوف تشبيهه:</p><svg id="mm" viewBox="0 0 520 420" width="100%" style="max-width:560px;display:block;margin:auto" filter="url(#w)"></svg><div class="note" id="mt" style="text-align:center">👆 اختار مصطلح</div></section>
+<section class="card q" id="s9"><h2><span class="bd">9</span>اختبر نفسك</h2><div id="qz"></div></section>
+<footer>✏️ ملخص: أقسم (Sampling) ← أحدد (Quantization) ← أرمّز (Encoding)</footer></main>
+<script>
+const $=s=>document.querySelector(s),f=n=>n.toLocaleString('en-US'),T=(s,t)=>$(s).textContent=t;
+const src=document.createElement('canvas');src.width=src.height=256;
+(()=>{const c=src.getContext('2d');let g=c.createLinearGradient(0,0,0,256);g.addColorStop(0,'#4aa8ff');g.addColorStop(1,'#e4f5ff');c.fillStyle=g;c.fillRect(0,0,256,256);
+c.fillStyle='#ffd23f';c.beginPath();c.arc(195,55,32,0,7);c.fill();c.fillStyle='#6b7a8f';c.beginPath();c.moveTo(0,205);c.lineTo(85,85);c.lineTo(175,205);c.fill();
+c.fillStyle='#3fae5a';c.beginPath();c.moveTo(0,256);c.lineTo(0,205);c.quadraticCurveTo(128,145,256,215);c.lineTo(256,256);c.fill();
+c.fillStyle='#e0533d';c.fillRect(100,188,52,40);c.fillStyle='#7a2e22';c.beginPath();c.moveTo(92,190);c.lineTo(126,160);c.lineTo(160,190);c.fill()})();
+const small=(n)=>{const t=document.createElement('canvas');t.width=t.height=n;const x=t.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,n,n);return t};
+const lum=(d,i)=>(.3*d[i]+.59*d[i+1]+.11*d[i+2])/255;
+// 1
+const P=small(24),order=[...Array(576).keys()].sort((a,b)=>((a*7919)%577)-((b*7919)%577));
+function z1(){const z=+$('#za').value,s=24/z,o=(24-s)/2,x=$('#a').getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,240,240);x.drawImage(P,o,o,s,s,0,0,240,240);T('#zl','×'+z)}
+function k1(){const p=+$('#ka').value,n=Math.max(1,Math.round(576*p/100)),x=$('#k').getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,240,240);x.imageSmoothingEnabled=false;
+const d=P.getContext('2d').getImageData(0,0,24,24).data;for(let j=0;j<n;j++){const i=order[j],r=d.slice(i*4,i*4+3);x.fillStyle=`rgb(${r})`;x.fillRect(i%24*10,Math.floor(i/24)*10,10,10)}
+T('#kl',n+' / 576');T('#kt',n==1?'🧱 مكعب واحد بس… مش صورة!':n<100?'لسه مش واضحة 🤔':n<576?'بدأت تتشاف…':'الصورة كاملة ✅')}
+// 2
+let cell=null;function s2(){const n=2**(+$('#nb').value+1),x=$('#b').getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(small(n),0,0,256,256);
+if($('#gr').checked){x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=1;x.beginPath();for(let i=0;i<=n;i++){x.moveTo(i*256/n,0);x.lineTo(i*256/n,256);x.moveTo(0,i*256/n);x.lineTo(256,i*256/n)}x.stroke()}
+if(cell){const w=256/n;x.strokeStyle='#ff6b6b';x.lineWidth=3;x.strokeRect(Math.floor(cell[0]*n)*w,Math.floor(cell[1]*n)*w,w,w);const d=small(n).getContext('2d').getImageData(Math.floor(cell[0]*n),Math.floor(cell[1]*n),1,1).data;T('#bs','🔬 العينة: سطوع المربع = '+Math.round(lum(d,0)*100)+'%')}
+T('#bl',n+' × '+n);T('#bc',f(n*n)+' Pixel')}
+$('#b').onclick=e=>{const r=e.target.getBoundingClientRect();cell=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];s2()};
+// 3
+function s3(){const b=+$('#nc').value,L=2**b,x=$('#c').getContext('2d');x.drawImage(src,0,0,240,240);const im=x.getImageData(0,0,240,240),p=im.data;
+for(let i=0;i<p.length;i+=4){const q=Math.min(L-1,Math.floor(lum(p,i)*L))*255/(L-1);p[i]=p[i+1]=p[i+2]=q}x.putImageData(im,0,0);
+$('#lp').innerHTML=Array.from({length:b},()=>'<span class="lamp on" style="display:inline-grid;place-items:center">1</span>').join('');
+T('#cl',b+' bit');T('#cv','2^'+b+' = '+L+' (0 → '+(L-1)+')');const r=+$('#rl').value,q=Math.round(r/100*(L-1))/(L-1)*100;T('#rv',r+'%');T('#qv',q.toFixed(1)+'%');T('#er','فرق التقريب '+Math.abs(r-q).toFixed(1)+'%')}
+// 4
+const G=[7,6,5,4,6,5,4,3,5,4,3,2,4,3,2,1];
+function g4(){$('#g1').innerHTML=G.map((v,i)=>`<button data-i="${i}" style="background:rgb(${v*36},${v*36},${v*36});color:${v>3?'#000':'#fff'}">${v}</button>`).join('');$('#g2').innerHTML=G.map(v=>`<div>${v.toString(2).padStart(3,'0')}</div>`).join('')}
+$('#g1').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;G[i]=(G[i]+1)%8;g4()}};
+const E=Array(8).fill(0);function ep(){$('#ep').innerHTML=E.map((v,i)=>`<button class="lamp${v?' on':''}" data-i="${i}">${v}<br><small>${2**(7-i)}</small></button>`).join('');const n=parseInt(E.join(''),2);T('#et',E.join('')+' = '+n)}
+$('#ep').onclick=e=>{const b=e.target.closest('button');if(b){E[+b.dataset.i]^=1;ep()}};
+// 5
+const F=[[200,150,90],[120,60,30]].flat();const FV=Array.from({length:25},(_,i)=>(i*3+(i>>2))%8);
+function s5(){const sh=(id,fn,k)=>$(id).innerHTML=FV.map(v=>fn(v)).join('');sh('#f1',v=>`<div style="background:rgb(${v*36},${v*36},${v*36})"></div>`);sh('#f2',v=>`<div>${v}</div>`);sh('#f3',v=>`<div>${v.toString(2).padStart(3,'0')}</div>`)}
+$('#go').onclick=()=>{['w1','w2','w3'].forEach((id,i)=>{setTimeout(()=>{document.querySelectorAll('.wk').forEach(w=>w.classList.remove('on'));$('#'+id).classList.add('on')},i*1400)})};
+// 6
+function s6(){const w=+$('#w').value||0,h=+$('#h').value||0,d=+$('#d').value||0,t=w*h*d;$('#cc').innerHTML=`${f(h)} × ${f(w)} = ${f(w*h)} px<br>${f(w*h)} × ${d}<br>= <b>${f(t)} bit</b><br>≈ ${(t/8/1048576).toFixed(2)} MB`;$('#bf').setAttribute('width',Math.max(2,Math.min(292,Math.log10(t+1)/9*292)))}
+['w','h','d'].forEach(i=>$('#'+i).oninput=s6);document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{[$('#w').value,$('#h').value,$('#d').value]=b.dataset.p.split(',');s6()});
+// 7
+(()=>{const c=$('#bm').getContext('2d');c.fillStyle='#ffd23f';c.strokeStyle='#e0533d';c.lineWidth=1;c.beginPath();[[10,1],[12.4,7.2],[19,7.6],[13.9,11.8],[15.6,18],[10,14.7],[4.4,18],[6.1,11.8],[1,7.6],[7.6,7.2]].forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fill();c.stroke()})();
+function s7(){const z=+$('#zm').value,s=60*z+'px';$('#bm').style.width=$('#bm').style.height=$('#vc').style.width=$('#vc').style.height=s;T('#zt','×'+z)}
+// 8
+document.querySelectorAll('.tg').forEach(c=>c.onchange=()=>document.querySelector(`i[data-k="${c.dataset.t}"]`).style.opacity=c.checked?1:0);
+function s8(){const v=['R','G','B'].map(i=>+$('#'+i).value);$('#sw').style.background=`rgb(${v})`;['rb','gb','bb'].forEach((id,i)=>T('#'+id,v[i].toString(2).padStart(8,'0')+' ('+v[i]+')'))}
+// 9
+const Q=[['ترتيب مراحل الرقمنة؟',['Sampling ← Quantization ← Encoding','Encoding ← Sampling ← Quantization','Quantization ← Encoding ← Sampling'],0],['3 bits تمثل كام مستوى؟',['3','6','8'],2],['حجم صورة 600×800 و8 bits بالبت؟',['480,000','3,840,000','38,400'],1],['شعار شركة هيتكبر على مبنى ضخم، نستخدم؟',['Bitmap','Vector','Sampling'],1],['أحمر+أخضر+أزرق (ضوء) =؟',['أسود','رمادي','أبيض'],2]];
+$('#qz').innerHTML=Q.map((q,i)=>`<p><b>${i+1}) ${q[0]}</b></p>`+q[1].map((o,j)=>`<button class="btn" data-q="${i}" data-j="${j}">${o}</button>`).join('')).join('');
+$('#qz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=Q[b.dataset.q];b.classList.add(+b.dataset.j==q[2]?'ok':'no')};
+$('#za').oninput=z1;$('#ka').oninput=k1;$('#nb').oninput=s2;$('#gr').onchange=s2;$('#nc').oninput=s3;$('#rl').oninput=s3;$('#zm').oninput=s7;['R','G','B'].forEach(i=>$('#'+i).oninput=s8);
+(()=>{const N=[['Digitization','تحويل الصورة إلى رقمية'],['Pixel','مكعب الليجو'],['Sampling','تقسيم الصورة وأخذ العينات'],['Resolution','عدد البكسلات'],['Quantization','تقريب الإضاءة لمستوى محدد'],['Gradation','عدد درجات اللون أو السطوع'],['Bits','مفاتيح 0 و1'],['Encoding','لغة الكمبيوتر 0 و1'],['Bitmap','صورة من مربعات'],['Jaggies','تعرجات عند التكبير'],['Vector','رسم بالمعادلات'],['RGB','كشافات الضوء (جمعي)'],['CMY','أحبار الطابعة (طرحي)']],cs=['#ff6b6b','#3b82f6','#22a06b','#ffd23f'];let h='<circle cx="260" cy="210" r="52" fill="#ffd23f" stroke="currentColor" stroke-width="3"/><text x="260" y="205" text-anchor="middle" font-size="15" font-weight="900" fill="#2b2a33">رقمنة</text><text x="260" y="225" text-anchor="middle" font-size="15" font-weight="900" fill="#2b2a33">الصور</text>';N.forEach((n,i)=>{const a=i/N.length*6.2832-1.57,x=260+Math.cos(a)*195,y=210+Math.sin(a)*165;h+=`<line x1="260" y1="210" x2="${x}" y2="${y}" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/><g data-i="${i}" style="cursor:pointer"><ellipse cx="${x}" cy="${y}" rx="52" ry="20" fill="${cs[i%4]}" stroke="currentColor" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="#2b2a33">${n[0]}</text></g>`});$('#mm').innerHTML=h;$('#mm').onclick=e=>{const g=e.target.closest('g[data-i]');if(g){const n=N[+g.dataset.i];T('#mt',n[0]+' = '+n[1])}}})();
+(()=>{const wk=(c,t)=>`<svg viewBox='0 0 80 80' width='70' height='70'><circle cx='40' cy='46' r='24' fill='#ffd9b0' stroke='#2b2a33' stroke-width='3'/><path d='M14 38a26 22 0 0 1 52 0z' fill='${c}' stroke='#2b2a33' stroke-width='3'/><rect x='10' y='37' width='60' height='6' rx='3' fill='${c}' stroke='#2b2a33' stroke-width='3'/><circle cx='31' cy='51' r='3' fill='#2b2a33'/><circle cx='49' cy='51' r='3' fill='#2b2a33'/><path d='M31 60q9 8 18 0' fill='none' stroke='#2b2a33' stroke-width='3' stroke-linecap='round'/><text x='40' y='30' text-anchor='middle' font-size='13' font-weight='900' fill='#2b2a33'>${t}</text></svg>`;
+document.querySelectorAll('.wk').forEach((w,i)=>w.insertAdjacentHTML('afterbegin',wk(['#ff6b6b','#3b82f6','#22a06b'][i],['▦','≈','01'][i])));
+$('#kt').insertAdjacentHTML('beforebegin',`<svg id='mc' viewBox='0 0 60 60' width='64' height='64'><rect x='4' y='4' width='52' height='52' rx='6' fill='#ffd23f' stroke='#2b2a33' stroke-width='3'/><circle cx='20' cy='24' r='4' fill='#2b2a33'/><circle cx='40' cy='24' r='4' fill='#2b2a33'/><path id='mo' d='M18 42q12 12 24 0' fill='none' stroke='#2b2a33' stroke-width='3' stroke-linecap='round'/></svg>`);
+const mood=()=>$('#mo').setAttribute('d',+$('#ka').value<30?'M18 48q12-12 24 0':'M18 42q12 12 24 0');$('#ka').addEventListener('input',mood);mood();
+let cur,sc=0,tot=0;const R=n=>Math.floor(Math.random()*n);
+function pn(){$('#pa').value='';T('#pm','');if(R(3)){const w=[320,640,800,1024,1280,1920][R(6)],h=[240,480,600,768,720,1080][R(6)],d=[1,2,4,8,16,24][R(6)];cur={a:w*h*d,s:`${f(h)} × ${f(w)} = ${f(w*h)}\n${f(w*h)} × ${d} = ${f(w*h*d)} bit`};T('#pq',`صورة أبعادها ${h} × ${w} Pixel وكل Pixel محتاج ${d} Bits. احسب حجم البيانات بالـ bit.`)}else{const b=1+R(8);cur={a:2**b,s:`2^${b} = ${2**b}`};T('#pq',`كام مستوى تدرج نقدر نمثل بـ ${b} Bits؟`)}}
+$('#pn').onclick=pn;$('#pc').onclick=()=>{const v=+$('#pa').value.replace(/[,،\s]/g,'');if(!$('#pa').value)return;tot++;const ok=v===cur.a;if(ok)sc++;$('#pm').innerHTML=(ok?'✅ صح!':'❌ مش دقيق، راجع الخطوات:')+'<br>'+cur.s.replace(/\n/g,'<br>');T('#ps','النتيجة: '+sc+' / '+tot)};pn()})();
+z1();k1();s2();s3();g4();ep();s5();s6();s7();s8();
+</script></body></html>
