@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة روان مع C++</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Arabic:wght@400;700&display=swap">
+<style>
+:root{--bg:#eef3ff;--card:#fff;--ink:#1d2250;--blue:#3949c6;--sun:#ffc83d;--ok:#12805c;--no:#c0334d;--code:#191d42}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Segoe UI",Tahoma,sans-serif}
+nav{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;padding:8px 16px;display:flex;gap:12px;align-items:center}
+nav a{color:var(--sun)}progress{flex:1;accent-color:var(--sun)}
+main,header{max-width:780px;margin:auto;padding:20px 16px}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.3;margin:20px 0 8px}h2{border-bottom:5px solid var(--sun);padding-bottom:6px}h3{color:var(--blue);margin-bottom:4px}
+section{background:var(--card);border-radius:18px;padding:8px 20px 22px;margin:28px 0;scroll-margin-top:60px}
+#toc a,#toc span{display:block;padding:6px 10px;border-radius:8px;color:inherit;text-decoration:none}
+#toc a{background:#e5e9ff;margin:6px 0;font-weight:600}#toc a.on{background:var(--sun)}#toc span{opacity:.65;font-size:15px}
+pre,.screen{direction:ltr;text-align:left;background:var(--code);color:#e8ebff;padding:12px;border-radius:10px;overflow:auto;font:15px/1.7 Consolas,monospace;white-space:pre-wrap;min-height:48px}
+button,input,select{font:inherit;border-radius:10px;border:2px solid var(--blue);padding:4px 14px;margin:4px;background:#fff;color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun)}
+.ok{background:#d9f5e9!important;border-color:var(--ok)!important}.no{background:#ffe1e6!important;border-color:var(--no)!important}
+svg{display:block;width:100%;max-width:520px;margin:auto}svg text{font:600 15px sans-serif;fill:var(--ink)}
+.move{transition:transform .7s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* sketch */
+body{font-family:"Playpen Sans Arabic","Comic Sans MS",Tahoma,sans-serif;background:#fbfaf5 repeating-linear-gradient(#0000 0 31px,#b9cdea 31px 32px)}
+:root{--card:#fffef9;--ink:#26262b;--blue:#2d4f9e;--code:#2f3437}
+section,button,input,select,pre,.screen,#toc a{border:2.5px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+section{box-shadow:5px 6px 0 #26262b33;padding-inline:26px}
+h2{border-bottom:4px dashed var(--ink)}
+svg rect{stroke:#26262b;stroke-width:3;stroke-dasharray:14 3}
+.bump,.drop{transform-box:fill-box;transform-origin:center;animation:bump .6s}@keyframes bump{50%{transform:scale(1.12) rotate(-3deg)}}.drop{animation:drop .6s}@keyframes drop{from{transform:translateY(14px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bump,.drop,.pop{animation:none}}
+.pop{animation:pop .4s}@keyframes pop{from{opacity:.2;transform:scale(.96)}}
+</style>
+</head>
+<body>
+<nav><a href="#toc">الفهرس</a><progress id="bar" max="9" value="0"></progress><span id="count"></span></nav>
+<header><p>إعداد وتصميم: <b>بشمهندس عبد الرحمن محمد</b></p></header>
+<main>
+<section id="toc"><h2>فهرس الرحلة</h2><div id="list"></div></section>
+<div id="lessons"></div>
+<p><button id="reset">امسحي تقدمي وابدئي من الأول</button> <span id="msg"></span></p>
+</main>
+<script type="text/plain" id="data">
+19~أحجام البيانات~شنطة صغيرة مش هتشيل لحاف.~كل نوع له حجم ونطاق: bool و char بايت، short 2، int و float 4، double و long long 8. المعدلات short و long و signed و unsigned، و sizeof بتعرفك الحجم.~short d = 32767;¶cout << sizeof(d);~d = 32767 أقصى short|الناتج: 2~أقصى unsigned short؟~65535~65536~32767
+20~العمليات الحسابية~روان بتقسم الفاتورة على صحابها.~+ - * / و % لباقي القسمة. قسمة int على int بتشيل الكسر.~int a=10, b=3;¶cout << a/b;¶cout << a%b;~a=10 b=3|طبع 3|طبع 1~ناتج 7 % 2؟~1~3~3.5
+21~الزيادة والنقصان~عداد السلالم بيزيد واحد كل خطوة.~++ بتزود 1 و -- بتنقص 1. لوحدها في السطر مفيش فرق بين قبل وبعد.~int a=10;¶a++;¶--a;~a=10|a=11|a=10~x=5 وبعدين x-- ، x بكام؟~4~5~6
+22~Prefix و Postfix~تدفعي وبعدين تاخدي، ولا العكس؟~a++ تدي القيمة القديمة وبعدين تزود. ++a تزود الأول.~int a=10;¶int c=a++;¶int d=++a;~a=10|c=10 ثم a=11|a=12 ثم d=12~a=3; b=++a; ‏b بكام؟~4~3~5
+23~اختصارات العمليات~بدل «حصالتي = حصالتي + 20» قولي زودي 20.~‎+= -= *= /= %=‎ بتعمل العملية وتخزن في نفس المتغير.~int a=10;¶a+=20;¶a/=3;~a=10|a=30|a=10~a=8; a%=3; ‏a؟~2~5~0
+24~المقارنة~مين الأطول: روان ولا أختها؟~== != < > <= >= ونتيجتها 1 (صح) أو 0 (غلط). = للتخزين و == للمقارنة.~int a=10,b=20;¶cout << (a==b);¶cout << (a<b);~a=10 b=20|طبع 0|طبع 1~(5 != 5) تطبع؟~0~1~5
+25~العوامل المنطقية~الخروج بشرط المذاكرة && ترتيب الأوضة.~&& لازم الاتنين، || واحد يكفي، ! بتعكس.~bool a=1,b=0;¶cout << (a&&b);¶cout << (a||b);~a=1 b=0|طبع 0|طبع 1~!(1||0)؟~0~1~2
+26~مكتبة الرياضيات~ليه تخترعي آلة حاسبة وهي موجودة؟~من <cmath>: sqrt جذر، pow أس، round تقريب، ceil لفوق، floor لتحت، abs قيمة مطلقة.~cout << sqrt(9);¶cout << ceil(-6.4);¶cout << floor(-6.8);~طبع 3|طبع -6|طبع -7~ceil(2.1)؟~3~2~2.1
+27~الهياكل struct~بيانات العربية متبعترة في متغيرات كتير.~struct بيجمع متغيرات مرتبطة تحت اسم واحد، وبنوصل للعضو بالنقطة.~struct stCar{ string Brand; int Year; };¶stCar c;¶c.Brand="BMW";¶c.Year=2000;~c فاضي|Brand=BMW|Year=2000~بنوصل للعضو بإيه؟~النقطة .~::~#
+28~التعدادات enum~يوم الأسبوع ماينفعش يبقى «بطيخ».~enum نوع قيمه محددة، وأولها 0 تلقائيًا.~enum enDay{Sat,Sun,Mon};¶enDay t=enDay::Sun;¶cout << t;~القيم 0 1 2|t=Sun|طبع 1~أول قيمة تلقائيًا؟~0~1~-1
+29~التداخل~دولاب جواه درج جواه علبة.~ممكن struct جوه struct و enum كعضو، فالبيانات تبقى منظمة.~struct stAddr{ string St; };¶struct stP{ stAddr A; };¶stP p;¶p.A.St="Nile";~تعريف العنوان|تعريف الشخص|p اتحجز|p.A.St=Nile~الوصول للشارع؟~p.A.St~p.St~A.p.St
+30~تحويل البيانات~صب جردل في كوباية هيدلق.~من الكبير للصغير ممكن تخسري بيانات. (int) للأعداد، stoi و stof و stod للنص، to_string للعكس.~double x=18.99;¶int n=(int)x;¶int m=stoi("123");~x=18.99|n=18|m=123~int(7.9)؟~7~8~7.9
+31~النصوص string~"10" و "20" جنب بعض مش 30.~length() الطول، s[i] حرف ويبدأ من 0، و + بيلزق النصوص.~string s="10"+string("20");¶cout << s[0];¶cout << s.length();~s=1020|طبع 1|طبع 4~"ABC"[2]؟~C~B~A
+32~الدوال 1~نفس خطوات الشاي كل مرة.~الدالة كود له اسم بيتنفذ لما تناديه. void اسمها procedure ومش بترجع قيمة. خليها تعمل حاجة واحدة.~void Hi(){ cout<<"Hi "; }¶Hi();¶Hi();~الدالة متعرفة بس|الشاشة: Hi|الشاشة: Hi Hi~الدالة بتشتغل إمتى؟~لما تتنادى~أول ما تتكتب~عمرها
+33~مشكلة getline~البرنامج نط سؤال الاسم.~cin >> بتسيب Enter في الـ Buffer فـ getline تقراه. استخدمي cin.ignore(1,'\n') قبلها. و getline بتقرأ المسافات.~cin >> age;¶cin.ignore(1,'\n');¶getline(cin,name);~فاضل Enter|Enter اتشال|الاسم كامل اتقرا~قراءة اسم فيه مسافات؟~getline~cin >>~cout
+34~الدوال 2~عايزة الإجابة ترجعلك مش تتقال وخلاص.~الدالة اللي ليها نوع بترجع قيمة واحدة بـ return وبعدها تخرج.~int Two(){ return 2; }¶int r=Two();¶cout << r;~تعريف|r=2|طبع 2~بعد return؟~الدالة تخرج~تكمل~تتكرر
+35~Parameters~الخلاط محتاج تحطي فيه حاجة.~المعاملات مدخلات للدالة. الأفضل القراءة في main والدالة تحسب.~int Sum(int a,int b){return a+b;}¶Sum(10,20);~a و b فاضيين|a=10 b=20 ترجع 30~Sum(2,3)؟~5~23~6
+36~نطاق المتغير~في اتنين اسمهم أحمد: بتاع البيت وبتاع الشارع.~Local جوه { } بس، و Global لكل الدوال. ::x بتوصل للعالمي.~int x=300;¶int main(){ int x=10;¶cout << x;¶cout << ::x; }~global x=300|local x=10|طبع 10|طبع 300~::x تقصد؟~العالمي~المحلي~الاتنين
+37~By Value و By Ref~صورة من الورقة ولا الورقة نفسها؟~By value بتبعت نسخة. int& بتبعت الأصل فالتعديل بيفضل. و &x بتديك العنوان.~void V(int n){n=7;}¶void R(int& n){n=9;}¶int a=1; V(a);¶R(a);~تعريف V|تعريف R|a=1 زي ما هو|a=9~مين بيغير الأصل؟~int& n~int n~الاتنين
+38~الهياكل مع الدوال~دالة تملا الاستمارة ودالة تعرضها.~ابعتي الـ struct بـ & للقراءة فيه، وبنسخة للطباعة. كود أقل وأخطاء أقل.~void Read(stInfo& i);¶void Print(stInfo i);~Read تعدل الأصل|Print تعرض نسخة~ليه & في Read؟~عشان التعديل يفضل~للزينة~للطباعة
+39~المصفوفات~8 درجات من غير 8 أسامي.~عناصر من نفس النوع، والـ index يبدأ من 0. العناصر اللي مش متحددة في التهيئة الجزئية بتبقى 0.~int x[4]={22,33};¶x[2]=6;¶cout << x[0];~[22][33][0][0]|[22][33][6][0]|طبع 22~آخر index في x[8]؟~7~8~9
+40~المصفوفات مع الدوال~بتدي صاحبتك مكان الكشكول مش نسخة.~المصفوفة بتتبعت للدالة من غير & وتعديلها بيأثر على الأصل.~void Fill(int n[3]){n[0]=5;}¶int a[3]={0};¶Fill(a);~تعريف|[0][0][0]|[5][0][0]~نبعتها إزاي؟~Fill(a)~Fill(a[])~Fill(a[3])
+41~مصفوفة هياكل~كشف طلبة كامل.~مصفوفة كل خانة فيها struct.~stInfo P[6];¶P[0].Name="Saeed";¶P[2].Age=22;~6 خانات|P[0]=Saeed|P[2] سنه 22~اسم تاني شخص؟~P[1].Name~P[2].Name~P.Name[1]
+42~if / else~لو بتمطر خدي شمسية.~الكود جوه if يتنفذ لو الشرط true، وإلا else.~int x=3;¶if(x>5) cout<<"big";¶else cout<<"small";~x=3|الشرط false|طبع small~else تشتغل لما؟~الشرط false~true~دايمًا
+43~else if~صباح، ولا نهار، ولا مسا؟~الشروط بتتفحص بالترتيب وأول صح يكسب.~int t=15;¶if(t<10) cout<<"Morning";¶else if(t<20) cout<<"Day";¶else cout<<"Evening";~t=15|false|true: طبع Day|اتخطى~t=25؟~Evening~Day~Morning
+44~enum مع if~منيو بأرقام مفهومة.~اقري int وحوليه (enType)n وقارني بأسماء بدل أرقام.~int c; cin>>c;¶enC x=(enC)c;¶if(x==enC::Egypt) cout<<"Egypt";~c=5|x=Egypt|طبع Egypt~cin بتقرأ enum مباشرة؟~لا، نقرأ int ونحول~أيوه~نقرأ string
+45~switch~أسانسير بزراير.~switch تقارن بقيم case. break تخرج، ومن غيرها بيكمل على اللي بعده. default لو مفيش تطابق.~int d=1;¶switch(d){case 1: cout<<"Sun";¶break;¶default: cout<<"?";}~d=1|طبع Sun|خرج|مش هيتنفذ~نسيان break؟~يكمل للحالة التالية~خطأ ترجمة~يعيد
+46~دوال مع enum~كل موظف له شغلانة.~دالة تعرض المنيو، ودالة تقرأ وترجع enum، ودالة ترجع الاسم بـ switch.~ShowMenu();¶enDay d=ReadDay();¶cout<<GetName(d);~المنيو ظهرت|d=الاختيار|الاسم اتطبع~فايدة التقسيم؟~كود منظم يتعاد استخدامه~أبطأ~ولا حاجة
+47~for~100 مرة «مش هتأخر».~for(البداية; الشرط; التحديث) للتكرار المعروف عدده.~for(int i=1;i<=3;i++)¶  cout<<i;~i=1 طبع 1|i=2 طبع 12|i=3 طبع 123|i=4 خروج~i من 0 و i<5 كام لفة؟~5~4~6
+48~for مع المصفوفات~تصحيح كل ورق الفصل.~i هي الـ index، من 0 لحد العدد ناقص 1.~int a[3]={4,5,6}, s=0;¶for(int i=0;i<3;i++) s+=a[i];~s=0|s=4|s=9|s=15~الشرط الصح لحجم n؟~i<n~i<=n~i>n
+49~حلقات متداخلة~كل ساعة فيها دقايق.~الداخلية بتخلص كلها مع كل لفة من الخارجية.~for(int x=1;x<=2;x++){¶for(int y=x;y<=3;y++) cout<<y;¶cout<<"\n"; }~x=1|طبع 123|x=2 طبع 23~2×3 لفات؟~6~5~3
+50~while~قلبي لحد ما السكر يدوب.~تكرار طالما الشرط صح، لما العدد مش معروف. الشرط بيتفحص الأول.~int i=1;¶while(i<3){¶ cout<<i; i++; }~i=1|true|طبع 12 ثم i=3 خروج~شرط false من الأول؟~مفيش تنفيذ~مرة~للأبد
+51~do while~دوقي الأول وبعدين احكمي.~بيتنفذ مرة على الأقل وبعدين يفحص الشرط.~int i=6;¶do{ cout<<i; i++; }¶while(i<5);~i=6|طبع 6|false: خروج~أقل عدد تنفيذ؟~1~0~2
+52~break~لقيتي المفتاح؟ بطلي تدوير.~break بتخرج من الحلقة فورًا.~for(int x=1;x<=10;x++){¶ if(x==3) break;¶ cout<<x; }~x=1 طبع 1|x=2 طبع 12|x=3 خروج~بعد break؟~نخرج من الحلقة~لفة جديدة~نقفل البرنامج
+53~continue~أغنية مش عاجباكي: اللي بعدها.~continue بتسيب باقي اللفة وتروح للي بعدها. في while حدّثي العداد قبلها.~for(int x=1;x<=4;x++){¶ if(x==3) continue;¶ cout<<x; }~طبع 1|طبع 12|x=3 اتخطى|طبع 124~بتعمل إيه؟~تتخطى اللفة~تخرج~توقف البرنامج
+</script>
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const LESSONS=[
+{n:1,t:"ليه نبدأ بـ C++؟",d:"مميزاتها واستخداماتها",
+story:"روان عايزة تتعلم برمجة، وكل واحد بيرشحلها لغة شكل. بعد ساعة فيديوهات لسه ماكتبتش سطر.",
+find:"بدل ما تلف على اللغات، تبدأ بلغة تجبرها تفهم الأساسيات. الأساسيات دي بتتنقل معاها لأي لغة بعد كده.",
+explain:"C++ لغة متعددة الاستخدام وسريعة، وتشتغل على منصات مختلفة. بتدعم البرمجة الهيكلية (Procedural) والكائنية (OOP). مستواها متوسط، يعني قريبة من الهاردوير وتتحكم في الذاكرة، ومفيهاش إدارة تلقائية للذاكرة. لغة C ظهرت حوالي 1972 و C++ بدأت 1979، و C تقريبًا جزء منها، أما Java فبرمجة كائنية (OOP) بالأساس. و C++ بتدعم التزامن (Multithreading)، و والاتنين بيستخدموا Compiler.<br>وبيتعمل بيها: أنظمة تشغيل، تطبيقات زي الفوتوشوب، لغات برمجة، قواعد بيانات، برامج هندسية، ألعاب ضخمة، أجهزة طبية، متصفحات، أنظمة مضمنة، منصات حسابية، برامج مؤسسات، و IDEs. ومكتبات كتير في لغات عالية المستوى مكتوبة بيها من جوه.",
+viz:`<p>دوسي على مشروع وشوفي C++ بتفيده إزاي:</p><div id="apps"></div><div class="screen" id="out1" dir="rtl"></div>`,
+init(r){const a={"لعبة ضخمة":"محتاجة سرعة وأداء عالي عشان الصورة ماتقطعش.","نظام تشغيل":"محتاج يتعامل مع الذاكرة والهاردوير عن قرب.","جهاز طبي":"محتاج استجابة سريعة وتحكم في موارد محدودة.","متصفح":"محتاج أداء عالي ويشتغل على منصات مختلفة."};
+for(const k in a){const b=document.createElement("button");b.textContent=k;b.onclick=()=>$("#out1",r).textContent=a[k];$("#apps",r).append(b)}},
+q:"إيه معنى إن C++ مفيهاش إدارة تلقائية للذاكرة؟",o:["الذاكرة مش بتتستخدم","المبرمج مسؤول عن إدارتها","الويندوز بيكتب الكود"],a:1,why:"التحكم الكامل معاه مسؤولية: اللي بتحجزيه بإيدك لازم ترجعيه."},
+
+{n:11,t:"قواعد كتابة الكود (Syntax)",d:"include و main والفاصلة المنقوطة",
+story:"روان بعتت لصاحبتها رسالة من غير ولا نقطة ولا فاصلة. صاحبتها فهمتها بالعافية.",
+find:"صاحبتها ممكن تخمن، لكن الـ Compiler مابيخمنش. عشان كده للغة قواعد ثابتة اسمها Syntax.",
+explain:"<code dir=ltr>#include &lt;iostream&gt;</code> بيستدعي مكتبة الإدخال والإخراج (فيها cin و cout). <code dir=ltr>int main()</code> نقطة بداية التنفيذ ولازم تكون موجودة، وأوامرها بين { }. والـ <code>;</code> بتقول إن الأمر خلص.",
+viz:`<p>رتبي البرنامج: دوسي على السطور بالترتيب الصح.</p><div id="parts" dir="ltr"></div><pre id="built"></pre>`,
+init(r){const L=["#include <iostream>","int main()","{",'  std::cout << "Hi";',"  return 0;","}"];let i=0;
+[3,0,5,2,4,1].forEach(j=>{const b=document.createElement("button");b.textContent=L[j].trim();b.onclick=()=>{if(L[j]!==L[i]){b.className="no";setTimeout(()=>b.className="",600);return}b.disabled=true;b.className="ok";$("#built",r).textContent+=L[i++]+"\n"};$("#parts",r).append(b)})},
+q:"فين الغلطة؟  std::cout << \"Hi\"",o:["ناقص ;","cout لازم كابيتال","النص مايتكتبش بين \" \""],a:0,why:"من غير ; الـ Compiler مش هيعرف إن الأمر انتهى."},
+
+{n:12,t:"الطباعة (Output)",d:"cout و << والسطر الجديد",
+story:"روان عملت برنامج بيحسب كل حاجة صح، بس الشاشة فاضية. البرنامج عارف الإجابة وساكت.",
+find:"محتاجين أمر يطلع الكلام من البرنامج للشاشة: cout.",
+explain:"<code dir=ltr>std::cout &lt;&lt; \"Saeed\";</code> العلامة <code dir=ltr>&lt;&lt;</code> بتبعت اللي بعدها للشاشة، وممكن تكرريها في نفس الأمر. للنزول لسطر جديد استخدمي <code dir=ltr>\\n</code> (بالشرطة المايلة العكسية) أو <code dir=ltr>std::endl</code>.",
+viz:`<p>اكتبي كلمتين وشوفي كل واحدة بتوصل للشاشة إزاي.</p><input id="w1" value="Hello"><input id="w2" value="Rawan"><label><input type="checkbox" id="nl"> سطر جديد بينهم</label><pre id="c2"></pre><div class="screen" id="s2"></div>`,
+init(r){const f=()=>{const a=$("#w1",r).value,b=$("#w2",r).value,n=$("#nl",r).checked;$("#c2",r).textContent=`std::cout << "${a}" << ${n?'"\\n"':'" "'} << "${b}";`;$("#s2",r).textContent=a+(n?"\n":" ")+b};r.addEventListener("input",f);f()},
+q:'توقعي الناتج:  std::cout << "A" << "B";',o:["A B","AB","A ثم B في سطرين"],a:1,why:"cout مابيضيفش مسافة ولا سطر من عنده."},
+
+{n:13,t:"اختصار std::",d:"using namespace std",
+story:"في بيت روان كل ما حد ينادي عليها يقول اسمها الرباعي كامل. مرهق جدًا.",
+find:"طالما معروف إحنا في أنهي بيت، الاسم الأول كفاية. ده اللي بيعمله using namespace.",
+explain:"cout و endl موجودين جوه namespace اسمه std. لما نكتب <code>using namespace std;</code> نقدر نستخدمهم من غير <code>std::</code>. (في المشاريع الكبيرة ممكن يعمل تعارض أسماء.)",
+viz:`<button id="tg">ضيفي / شيلي using namespace std</button><pre id="c3"></pre>`,
+init(r){let on=false;const f=()=>{const p=on?"":"std::";$("#c3",r).textContent=`#include <iostream>\n${on?"using namespace std;\n":""}int main()\n{\n  ${p}cout << "Saeed" << ${p}endl;\n  return 0;\n}`};$("#tg",r).onclick=()=>{on=!on;f()};f()},
+q:"من غير using namespace std، أنهي سطر صح؟",o:['cout << "Hi";','std::cout << "Hi";','std.cout << "Hi";'],a:1,why:"بنوصل للي جوه الـ namespace بالعلامة ::"},
+
+{n:14,t:"الفرق بين \\n و endl",d:"الـ Buffer والتفريغ",
+story:"روان بتنقل الغسيل. تنزل بكل شراب لوحده؟ ولا تجمع في السبت وتنزل مرة؟",
+find:"الكمبيوتر كمان بيجمع الكلام في «سبت» مؤقت اسمه Buffer قبل ما يوديه للشاشة.",
+explain:"الاتنين بينزلوا سطر جديد. <code>\\n</code> مابيطلبش تفريغ الـ Buffer، أما <code>endl</code> فبينزل سطر ويفرغه فورًا. التفريغ بياخد وقت، فتكراره الكتير بيبطأ البرنامج. وازني: \\n في العادي، و endl لما تحتاجي الناتج يظهر حالًا. (أحيانًا النظام بيفرغ من نفسه، زي لما الـ Buffer يتملي.)",
+viz:`<svg viewBox="0 0 520 150" role="img" aria-label="البيانات تنتقل من الـ Buffer إلى الشاشة"><rect x="320" y="30" width="180" height="90" rx="12" fill="#ffe7a8"/><text x="410" y="22" text-anchor="middle">Buffer</text><rect x="20" y="30" width="180" height="90" rx="12" fill="#dfe4ff"/><text x="110" y="22" text-anchor="middle">الشاشة</text><g id="data" class="move"><text id="bt" x="410" y="80" text-anchor="middle"></text></g></svg><button id="bn">سطر + \\n</button><button id="be">سطر + endl</button><p id="st">الـ Buffer فاضي.</p>`,
+init(r){let n=0,t;const g=$("#data",r),x=$("#bt",r),s=$("#st",r);const add=flush=>{clearTimeout(t);g.classList.remove("move");g.style.transform="";void g.getBoundingClientRect();g.classList.add("move");n++;x.textContent=n+" سطر";if(flush){g.style.transform="translateX(-300px)";s.textContent="endl: كل اللي اتجمع راح للشاشة.";n=0}else s.textContent="\\n: السطر مستني في الـ Buffer."};$("#bn",r).onclick=()=>add(false);$("#be",r).onclick=()=>add(true)},
+q:"هتطبعي آلاف السطور ورا بعض. الأنسب؟",o:["endl مع كل سطر","\\n، وتفريغ عند الحاجة"],a:1,why:"كده بتقللي عدد مرات التفريغ."},
+{n:15,t:"الملاحظات (Comments)",d:"// و /* */",
+story:"روان فتحت كود كتبته من شهر، وقعدت تسأل: مين اللي كتب ده وكان قصده إيه؟",
+find:"كان محتاج ورقة صغيرة لازقة جنب الكود تشرح الفكرة. دي الملاحظة.",
+explain:"الملاحظة كلام ليكي وللي بيقرأ، والـ Compiler بيتجاهله، فمش بتبطأ البرنامج وهو شغال. <code>//</code> لسطر واحد، و <code>/* */</code> لأكتر من سطر. اكتبي المهم بس.",
+viz:`<button id="cm">شوفي الكود بعين الـ Compiler</button><pre id="c15"></pre>`,
+init(r){let h=false;const f=()=>$("#c15",r).textContent=(h?"":"// print the name\n")+'cout << "Rawan";'+(h?"":"\n/* this is a\n   multi-line comment */");$("#cm",r).onclick=()=>{h=!h;f()};f()},
+q:"أنهي طريقة لملاحظة على أكتر من سطر؟",o:["// مرة واحدة","/* */","##"],a:1,why:"بتبدأ بـ /* وتنتهي بـ */"},
+
+{n:16,t:"الثوابت الحرفية و Escape Sequences",d:"Literals و \\t و \\\"",
+story:'روان عايزة تطبع جملة جواها علامة تنصيص، والكمبيوتر افتكر إن النص خلص في النص.',
+find:"محتاجين علامة تقوله: الحرف الجاي ليه معاملة خاصة. دي الشرطة العكسية.",
+explain:"الـ Literal قيمة مكتوبة مباشرة في الكود: عدد صحيح (عشري 12، ثماني يبدأ بـ 0، سادس عشر يبدأ بـ 0x)، عدد عشري 12.5، حرف 'A'، أو نص. والاختصارات: <code>\\\\</code> تطبع \\ ، <code>\\t</code> مسافة Tab، <code>\\n</code> سطر جديد، <code>\\'</code> و <code>\\\"</code> علامات تنصيص، <code>\\a</code> جرس.",
+viz:`<select id="es" dir="ltr"><option>\\t</option><option>\\n</option><option>\\"</option><option>\\\\</option></select><pre id="c16"></pre><div class="screen" id="s16"></div>`,
+init(r){const m={"\\t":"\t","\\n":"\n",'\\"':'"',"\\\\":"\\"},e=$("#es",r),f=()=>{$("#c16",r).textContent=`cout << "A${e.value}B";`;$("#s16",r).textContent="A"+m[e.value]+"B"};e.onchange=f;f()},
+q:'المكتوب 012 في C++ قيمته العشرية كام؟',o:["12","10","18"],a:1,why:"الصفر في الأول معناه نظام ثماني: 1×8 + 2 = 10."},
+
+{n:17,t:"المتغيرات والثوابت",d:"الأنواع وقواعد التسمية و const",
+story:"روان بتلعب لعبة والسكور بيتغير كل شوية. لازم حد يفتكر آخر رقم.",
+find:"نحجز مكان في الذاكرة، نديله اسم، ونحط فيه القيمة ونغيرها وقت ما نحب.",
+explain:"الصيغة: <code>النوع الاسم = القيمة;</code><br>الأساسية: int صحيح، char حرف، float و double كسور، bool صح أو غلط، string نص، void فارغ، wchar_t حرف عريض. ومشتقة: Function و Array و Pointer و Reference. ومن تعريف المستخدم: class و struct و union و enum و typedef.<br>الاسم: حروف وأرقام و _ ، مايبدأش برقم، من غير مسافات أو رموز، مش كلمة محجوزة، و myAge غير myage. اختاري اسم معبر. و <code>const</code> بيخلي القيمة للقراءة بس.",
+viz:`<svg viewBox="0 0 300 120" role="img" aria-label="صندوق المتغير score"><rect x="80" y="30" width="140" height="75" rx="10" fill="#ffe7a8" stroke="#1d2250" stroke-width="3"/><text x="150" y="22" text-anchor="middle">int score</text><text id="val" x="150" y="75" text-anchor="middle">0</text></svg><button id="up">score = score + 10;</button><button id="z">score = 0;</button>`,
+init(r){let v=0;const f=()=>$("#val",r).textContent=v;$("#up",r).onclick=()=>{v+=10;f()};$("#z",r).onclick=()=>{v=0;f()}},
+q:"أنهي اسم متغير صالح؟",o:["2x","my-age","my_age"],a:2,why:"الشرطة السفلية مسموحة، لكن البداية برقم أو علامة الطرح لأ."},
+
+{n:18,t:"الإدخال (User Input)",d:"cin >>",
+story:"برنامج روان بيرحب بـ Saeed مهما كان اللي قاعد قدامه.",
+find:"بدل ما نكتب الاسم في الكود، نسأل المستخدم ونخزن إجابته في متغير.",
+explain:"<code dir=ltr>cin &gt;&gt; Variable;</code> بتاخد القيمة من الكيبورد وتحطها في المتغير. خدي بالك: العلامة <code dir=ltr>&gt;&gt;</code> عكس بتاعة cout. و cin بتقف عند أول مسافة.",
+viz:`<input id="in" value="Rawan Ali" dir="ltr"><button id="go">Enter</button><pre>string name;\ncin >> name;\ncout << name;</pre><div class="screen" id="s18"></div>`,
+init(r){$("#go",r).onclick=()=>$("#s18",r).textContent=$("#in",r).value.trim().split(/\s+/)[0]},
+q:"أنهي سطر صح؟",o:["cin << age;","cin >> age;","cout >> age;"],a:1,why:"البيانات ماشية من cin ناحية المتغير."}
+];
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+$("#data").textContent.trim().split("\n").forEach(row=>{const [n,t,story,ex,code,steps,q,...o]=row.split("~"),st=steps.split("|"),a=n%3;o.splice(a,0,o.shift());
+LESSONS.push({n:+n,t,d:"حكاية وتتبع كود",story:esc(story),find:"",explain:esc(ex),viz:`<pre>${esc(code.split("¶").join("\n"))}</pre><button class="step">نفذي خطوة</button><div class="screen" dir="auto"></div>`,
+init(r){let i=0;$(".step",r).onclick=()=>{$(".screen",r).textContent=`(${i+1}/${st.length}) ${st[i]}`;i=(i+1)%st.length}},q:esc(q),o,a,why:"الإجابة: "+o[a]})});
+const KEY="rawan-cpp";let done={};
+try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){$("#msg").textContent="المتصفح مش سامح بحفظ التقدم."}};
+function progress(){const c=LESSONS.filter(l=>done[l.n]).length;$("#bar").max=LESSONS.length;$("#bar").value=c;$("#count").textContent=c+" من "+LESSONS.length;LESSONS.forEach(l=>$("#a"+l.n).textContent=`${done[l.n]?"✓ ":""}الدرس ${l.n}: ${l.t} (${l.d})`)}
+function quiz(l,s){const box=$(".opts",s),fb=$(".fb",s);l.o.forEach((o,i)=>{const b=document.createElement("button");b.textContent=o;b.dir="auto";b.onclick=()=>{[...box.children].forEach(c=>c.className="");const ok=i===l.a;b.className=ok?"ok":"no";fb.textContent=ok?"صح. "+l.why:"لسه، راجعي الرسمة وجربي تاني.";if(ok){done[l.n]=1;save();progress()}};box.append(b);if(done[l.n]&&i===l.a)b.className="ok"})}
+$("#list").innerHTML="<h3>الدروس الجاهزة</h3>"+LESSONS.map(l=>`<a id="a${l.n}" href="#l${l.n}"></a>`).join("");
+LESSONS.forEach(l=>{const s=document.createElement("section");s.id="l"+l.n;s.innerHTML=`<h2>الدرس ${l.n}: ${l.t}</h2><h3>الحكاية</h3><p>${l.story}</p>${l.find?`<h3>الاكتشاف</h3><p>${l.find}</p>`:""}<h3>الشرح</h3><p>${l.explain}</p><h3>جربي بنفسك</h3>${l.viz}<h3>سؤال التأكيد</h3><p dir="auto">${l.q}</p><div class="opts"></div><p class="fb" aria-live="polite"></p><a href="#toc">ارجعي للفهرس</a>`;$("#lessons").append(s);l.init(s);quiz(l,s)});
+progress();
+$("#reset").onclick=()=>{done={};save();document.querySelectorAll(".opts button").forEach(b=>b.className="");document.querySelectorAll(".fb").forEach(p=>p.textContent="");progress()};
+if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll("#list a").forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id))}}),{rootMargin:"-30% 0px -60%"});document.querySelectorAll("#lessons section").forEach(s=>io.observe(s))}
+/* ===== animations ===== */
+const T=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+const R=(x,y,w,h,f="#fffef9")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" style="fill:${f}"/>`;
+const GIRL=`<circle r="11" fill="#ffc83d" stroke="#26262b" stroke-width="2.5"/><path d="M0 11v18M-10 18h20M0 29l-8 12M0 29l8 12" stroke="#26262b" stroke-width="3" fill="none"/>`;
+const arr=states=>(k)=>{const [v,h]=states[k]||[states[0][0].map(()=>""),-1],w=380/v.length;return v.map((x,i)=>R(10+i*w,45,w-6,50,i===h?"#ffc83d":"#fffef9")+T(7+i*w+w/2,76,x)+T(7+i*w+w/2,115,"["+i+"]")).join("")};
+const road=(names,hit)=>(k)=>{const h=k<0?-1:hit[k],n=names.length,y=i=>25+i*(90/(n-1));return names.map((m,i)=>`<path d="M60 70 Q160 ${y(i)} 280 ${y(i)}" fill="none" stroke="${i===h?"#12805c":"#999"}" stroke-width="${i===h?7:3}" stroke-dasharray="9 5"/>`+T(340,y(i)+5,m)).join("")+`<g class="who" data-to="${h<0?"40,60":"270,"+(y(h)-20)}">${GIRL}</g>`};
+const loop=(k,txt)=>{const P=["200,5","275,50","200,90","125,50"],out=txt.includes("خروج");return `<ellipse cx="200" cy="70" rx="75" ry="45" fill="none" stroke="#2d4f9e" stroke-width="4" stroke-dasharray="12 6"/>${T(200,75,k<0?"الحلقة":"لفة "+(k+1))}${T(360,75,"الخروج")}<g class="who" data-to="${out?"355,15":P[(k+4)%4]}">${GIRL}</g>`};
+const machine=(k,txt,len)=>R(145,35,110,80,"#dfe4ff")+T(200,80,"الدالة()")+T(45,125,"دخول")+T(355,125,"خروج")+`<g class="who" data-to="${k<0?"40,70":(40+320*(len>1?k/(len-1):1))+",12"}"><circle r="10" fill="#ffc83d" stroke="#26262b" stroke-width="3"/></g>`;
+const copy=k=>{const v=[["",""],["",""],["1","7"],["9",""]][k<0?0:k];return R(240,35,120,70,"#ffe7a8")+T(300,28,"a الأصل")+T(300,78,v[0])+R(40,35,120,70)+T(100,28,"n النسخة")+T(100,78,v[1])+(k===3?`<path d="M160 70H240" stroke="#12805c" stroke-width="5"/>`+T(200,60,"int&"):"")};
+const SCENES={32:machine,34:machine,35:machine,46:machine,37:copy,
+39:arr([[[22,33,0,0],-1],[[22,33,6,0],2],[[22,33,6,0],0]]),
+40:arr([[["?","?","?"],-1],[[0,0,0],-1],[[5,0,0],0]]),
+41:arr([[["","","","","",""],-1],[["Saeed","","","","",""],0],[["Saeed","",22,"","",""],2]]),
+48:arr([[[4,5,6],-1],[[4,5,6],0],[[4,5,6],1],[[4,5,6],2]]),
+42:road(["big","small"],[-1,-1,1]),43:road(["Morning","Day","Evening"],[-1,-1,1,1]),44:road(["Egypt","Other"],[-1,-1,0]),45:road(["Sun","?"],[-1,0,0,0]),
+47:loop,49:loop,50:loop,51:loop,52:loop,53:loop};
+/* value boxes: name per box, one row per step */
+const vars=(names,rows)=>{const N=names.split(","),S=rows.split(";").map(r=>r.split(",")),w=390/N.length;
+return k=>N.map((m,i)=>{const v=k<0?"":S[k][i],ch=k>=0&&v!==(k?S[k-1][i]:"");return `<g class="${ch?"bump":""}">`+R(5+i*w,40,w-10,65,ch?"#ffc83d":"#fffef9")+T(w*i+w/2,28,m)+T(w*i+w/2,80,v)+`</g>`+(ch?`<path class="drop" d="M${w*i+w/2} 108v22m-8-14 8-10 8 10" fill="none" stroke="#12805c" stroke-width="4"/>`:"")}).join("")};
+Object.assign(SCENES,{
+19:vars("d (short),sizeof","32767,;32767,2 bytes"),
+20:vars("a,b,الشاشة","10,3,;10,3,3;10,3,1"),
+21:vars("a","10;11;10"),
+22:vars("a,c,d","10,,;11,10,;12,10,12"),
+23:vars("a","10;30;10"),
+24:vars("a,b,a==b,a<b","10,20,,;10,20,0,;10,20,0,1"),
+25:vars("a,b,a&&b,a||b","1,0,,;1,0,0,;1,0,0,1"),
+26:vars("sqrt(9),ceil(-6.4),floor(-6.8)","3,,;3,-6,;3,-6,-7"),
+27:vars("c.Brand,c.Year",",;BMW,;BMW,2000"),
+28:vars("Sat,Sun,Mon,t","0,1,2,;0,1,2,Sun;0,1,2,1"),
+29:vars("stAddr,stP,p.A.St","St,,;St,A,;St,A,—;St,A,Nile"),
+30:vars("double x,int n,int m","18.99,,;18.99,18,;18.99,18,123"),
+31:vars("s,s[0],length","1020,,;1020,1,;1020,1,4"),
+33:vars("Buffer,name","\\n,;فاضي,;فاضي,Rawan Ali"),
+36:vars("global x,local x,الشاشة","300,,;300,10,;300,10,10;300,10,300"),
+38:vars("الأصل,نسخة Print","اتملا,;اتملا,اتعرضت")});
+for(const n in SCENES){const sec=$("#l"+n),btn=$(".step",sec),out=$(".screen",sec);
+const len=$("script#data").textContent.split("\n").find(r=>r.startsWith(n+"~")).split("~")[5].split("|").length;
+const box=document.createElement("div");box.dir="ltr";btn.before(box);let k=-1,pos="40,60",timer;
+const draw=()=>{box.innerHTML=`<svg viewBox="0 0 400 140" role="img" aria-label="رسم متحرك للدرس ${n}">${SCENES[n](k,k<0?"":out.textContent,len)}</svg>`;const g=$(".who",box);if(g){const to=g.dataset.to;g.style.transform=`translate(${pos.replace(",","px,")}px)`;g.getBoundingClientRect();g.classList.add("move");g.style.transform=`translate(${to.replace(",","px,")}px)`;pos=to}else box.firstChild.classList.add("pop")};
+btn.addEventListener("click",()=>{k=(k+1)%len;draw()});
+const play=document.createElement("button");play.textContent="شغلي الرسمة";btn.after(play);
+play.onclick=()=>{clearInterval(timer);let c=k<0?len:len-k-1||len;timer=setInterval(()=>{btn.click();if(!--c)clearInterval(timer)},1100)};
+draw()}
+</script>
+<style>
+.film{border:2.5px dashed var(--blue);border-radius:16px;padding:8px;margin:14px 0;background:#f3f7ff;text-align:center}
+.film svg text{font-size:13px}.film svg .em{font-size:30px}
+.film .st rect{fill:#fffef9;transition:fill .4s}.film .st.on rect{fill:#ffe7a8}
+.film .st.on .em{animation:wig .8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wig{50%{transform:translateY(-5px) rotate(7deg)}}
+.film .tok{transition:transform .9s cubic-bezier(.4,1.5,.6,1)}
+.film p{min-height:3.8em;margin:4px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.film .st.on .em{animation:none}}
+</style>
+<script>
+"use strict";
+/* درس # الشخصية # المحطات # المشاهد (رقم المحطة:الكلام) */
+const FILMS=`1#👧#💻 الكود,⚙️ Compiler,🎮 البرنامج#0:بتكتبي كود C++;1:الـ Compiler بيترجمه للغة الجهاز;2:يطلع برنامج سريع
+11#▶️#📚 include,🚪 main,📝 الأوامر,🏁 return#0:بنستدعي المكتبة;1:التنفيذ بيبدأ من main;2:كل أمر آخره ;;3:return 0 يعني خلصنا بسلام
+12#💬#🧠 البرنامج,📮 cout <<,🖥️ الشاشة#0:الكلام جوه البرنامج;1:cout بتاخده بالعلامة <<;2:ظهر على الشاشة
+13#🔤#🙋 cout,🏠 std,✂️ using#0:بندور على cout;1:ساكنة جوه std فنكتب std::cout;2:using namespace std تخلينا نختصر
+14#🧺#✍️ سطر,🧺 Buffer,🖥️ الشاشة#0:كتبنا سطر;1:\\n: السطر ممكن يستنى في الـ Buffer;2:endl: يفرغه للشاشة فورًا
+15#👀#📝 ملاحظة,🙈 Compiler,⚙️ تنفيذ#0:ملاحظة ليكي ولزمايلك;1:الـ Compiler بيتجاهلها;2:الكود بس هو اللي يتنفذ
+16#🔡#📜 نص,🛡️ الشرطة \\,🖥️ ناتج#0:النص ماشي حرف حرف;1:\\ تقول: الحرف الجاي مميز;2:اتطبعت العلامة أو المسافة
+17#🔢#📦 حجز,🏷️ score,🔄 تغيير,🔒 const#0:نحجز مكان في الذاكرة;1:نديله اسم وقيمة;2:نقدر نغير القيمة;3:const للقراءة بس
+18#⌨️#👧 المستخدم,📥 cin >>,📦 name#0:المستخدم بيكتب;1:cin بتقرأ لحد أول مسافة;2:القيمة اتخزنت
+19#🧳#🎒 char 1,👜 short 2,🧳 int 4,🚚 double 8#0:char بايت واحد;1:short اتنين بايت;2:int أربعة;3:double تمانية
+20#🍕#🔟 10 و 3,➗ 10/3,🍰 10%3#0:عندنا 10 و 3;1:القسمة الصحيحة = 3;2:الباقي = 1
+21#🚶#🔟 a=10,⬆️ a++,⬇️ --a#0:البداية 10;1:زادت وبقت 11;2:نقصت ورجعت 10
+22#🛍️#📦 a=10,🧾 c=a++,🎁 d=++a#0:a بعشرة;1:c خدت 10 وبعدين a بقت 11;2:a بقت 12 الأول وبعدين d=12
+23#🪙#💰 10,➕ +=20,➗ /=3#0:الحصالة 10;1:بقت 30;2:بقت 10
+24#⚖️#👧 10,👩 20,❓ ==,✅ <#0:القيمة الأولى;1:القيمة التانية;2:متساويين؟ لا = 0;3:الأولى أصغر؟ أيوه = 1
+25#🔑#📖 مذاكرة=1,🧹 ترتيب=0,🔒 &&,🔓 OR#0:المذاكرة تمت;1:الأوضة لسه;2:&& محتاجة الاتنين = 0;3:OR واحد يكفي = 1
+26#🧮#√ sqrt(9),⬆️ ceil,⬇️ floor#0:الجذر = 3;1:ceil(-6.4) لفوق = -6;2:floor(-6.8) لتحت = -7
+27#🚗#📋 struct,🏷️ Brand,📅 Year#0:قالب واحد للعربية;1:c.Brand = BMW;2:c.Year = 2000
+28#📍#0️⃣ Sat,1️⃣ Sun,2️⃣ Mon#0:Sat قيمتها 0;1:Sun قيمتها 1;2:Mon قيمتها 2
+29#🔍#👤 p,🏠 A,🛣️ St#0:نبدأ بالشخص p;1:ندخل العنوان p.A;2:نوصل للشارع p.A.St
+30#💧#🪣 18.99,☕ int,🗑️ 0.99#0:double فيه كسر;1:التحويل لـ int يدي 18;2:الكسر ضاع
+31#🧵#1️⃣ s[0],0️⃣ s[1],2️⃣ s[2],0️⃣ s[3]#0:أول حرف index 0;1:الحرف التاني;2:التالت;3:الطول 4 وآخر index 3
+32#🫖#📞 النداء,⚙️ Hi(),↩️ الرجوع#0:بننادي Hi();1:الدالة تطبع Hi;2:نرجع للسطر اللي بعده
+33#⏎#⌨️ cin >>,🧺 Enter,🧹 ignore,📝 getline#0:cin قرت السن;1:Enter فضل في الـ Buffer;2:ignore شالته;3:getline تقرأ الاسم كامل
+34#🎁#📞 Two(),⚙️ return 2,📦 r#0:بننادي الدالة;1:return بترجع 2;2:القيمة اتخزنت في r
+35#🍓#🥝 10 و 20,🌀 Sum(a,b),🥤 30#0:المدخلات;1:دخلت في a و b;2:رجعت 30
+36#🔦#🌍 x=300,🏠 x=10,👀 ::x#0:العالمي برا كل الدوال;1:المحلي بيغطي عليه;2:::x توصل للعالمي
+37#📄#📜 الأصل,🖨️ نسخة,🔗 int&#0:عندنا a=1;1:By value: التعديل على النسخة بس;2:int& يعدل الأصل: a=9
+38#📋#📭 استمارة,✍️ Read &,🖨️ Print#0:struct فاضي;1:Read تملا الأصل;2:Print تعرض نسخة
+39#👉#📦 [0],📦 [1],📦 [2],📦 [3]#0:x[0]=22;1:x[1]=33;2:x[2] بقت 6;3:x[3]=0
+40#🗝️#🗄️ a,⚙️ Fill,✏️ a[0]=5#0:المصفوفة في مكانها;1:الدالة بتستلم عنوان أولها;2:التعديل وصل للأصل
+41#🧑‍🎓#👦 P[0],👧 P[1],🧑 P[2]#0:P[0].Name = Saeed;1:كل خانة struct كامل;2:P[2].Age = 22
+42#🚶‍♀️#❓ x>5,🐘 big,🐭 small#0:x=3 أكبر من 5؟ لا;2:نروح لـ else: small
+43#⏰#❓ t<10,❓ t<20,🌙 Evening#0:t=15 أقل من 10؟ لا;1:أقل من 20؟ أيوه: Day;1:الباقي بيتخطى
+44#🧭#🔢 int c,🎭 enC,❓ if#0:نقرأ رقم;1:نحوله enum;2:نقارن بالاسم
+45#🛗#🔘 switch,1️⃣ case 1,🚪 break,❔ default#0:d=1;1:نطبع Sun;2:break تخرجنا;2:default مش هيتنفذ
+46#📨#📜 Menu,⌨️ Read,🏷️ GetName#0:دالة تعرض الاختيارات;1:دالة تقرأ وترجع enum;2:دالة ترجع الاسم
+47#🏃‍♀️#🚦 i=1,❓ i<=3,🖨️ cout,➕ i++#0:البداية مرة واحدة;1:1<=3 صح;2:طبع 1;3:i=2;1:صح;2:طبع 2;3:i=3;1:صح;2:طبع 3;3:i=4;1:غلط: نخرج
+48#🧺#4️⃣ a[0],5️⃣ a[1],6️⃣ a[2]#0:s=4;1:s=9;2:s=15
+49#🕐#🔁 x,1️⃣ y=1,2️⃣ y=2,3️⃣ y=3#0:x=1;1:طبع 1;2:طبع 2;3:طبع 3;0:x=2 والداخلية تبدأ من y=x;2:طبع 2;3:طبع 3
+50#🥄#❓ i<3,🖨️ طباعة,➕ i++#0:i=1 صح;1:طبع 1;2:i=2;0:صح;1:طبع 2;2:i=3;0:غلط: خروج
+51#👅#🖨️ do,➕ i++,❓ i<5#0:طبع 6 من غير شرط;1:i=7;2:7<5 غلط: خروج
+52#🔎#1️⃣ x=1,2️⃣ x=2,🛑 x=3,🚪 برا#0:طبع 1;1:طبع 2;2:x==3 يبقى break;3:خرجنا من الحلقة
+53#🎵#1️⃣ x=1,2️⃣ x=2,⏭️ x=3,4️⃣ x=4#0:طبع 1;1:طبع 2;2:continue: مفيش طباعة;3:طبع 4`;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+FILMS.split("\n").forEach(row=>{
+const m=row.match(/^(\d+)#([^#]+)#([^#]+)#(.+)$/);if(!m)return;
+const [,n,tok,sts,scs]=m,sec=$("#l"+n);if(!sec)return;
+/* المحطات مفصولة بفاصلة تليها إيموجي، فلا نقسم Sum(a,b) */
+const S=sts.split(/,(?!b\))/),F=scs.split(/;(?=\d:)/).map(x=>[+x[0],x.slice(2)]),w=400/S.length;
+const box=document.createElement("div");box.className="film";
+box.innerHTML=`<svg viewBox="0 0 400 140" direction="ltr" role="img" aria-label="رسم متحرك يوضح الدرس">${S.map((s,i)=>{const j=s.indexOf(" "),x=i*w+w/2;return `<g class="st"><rect x="${i*w+4}" y="45" width="${w-8}" height="85" rx="12"/><text class="em" x="${x}" y="88" text-anchor="middle">${s.slice(0,j)}</text><text x="${x}" y="117" text-anchor="middle" direction="auto">${esc(s.slice(j+1))}</text></g>`}).join("")}<g class="tok"><text class="em" y="34" text-anchor="middle">${tok}</text></g></svg><p dir="rtl" aria-live="off"></p><button class="pl">▶ شغلي</button><button class="nx">الخطوة الجاية</button>`;
+sec.querySelectorAll("h3")[l_idx(sec)].before(box);
+let k=0,t=null;const pl=$(".pl",box);
+const show=()=>{const [i,c]=F[k];box.querySelectorAll(".st").forEach((g,j)=>g.classList.toggle("on",j===i));$(".tok",box).style.transform=`translateX(${i*w+w/2}px)`;$("p",box).textContent=`${k+1}/${F.length} — ${c}`};
+const stop=()=>{clearInterval(t);t=null;pl.textContent="▶ شغلي"};
+const play=()=>{stop();if(k===F.length-1)k=0;show();pl.textContent="⏸ وقفي";t=setInterval(()=>{k++;show();if(k===F.length-1)stop()},1800)};
+pl.onclick=()=>t?stop():play();
+$(".nx",box).onclick=()=>{stop();k=(k+1)%F.length;show()};
+show();
+if(!calm&&"IntersectionObserver"in window){let seen=false;new IntersectionObserver(([e])=>{if(!e.isIntersecting)stop();else if(!seen){seen=true;play()}},{threshold:.6}).observe(box)}
+});
+function l_idx(sec){const h=[...sec.querySelectorAll("h3")];return h.findIndex(x=>x.textContent==="جربي بنفسك")}
+</script>
+<style>
+.hide{display:none!important}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-block:10px}
+.tools input{flex:1;min-width:180px;padding:8px 12px;font:inherit;background:var(--card);color:var(--ink)}
+.tools button,.pager button,#quizall button{font:inherit;padding:8px 14px;cursor:pointer}
+.pager{display:flex;justify-content:space-between;gap:8px;margin:12px 0 30px}
+#quizall .opts{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<script>
+"use strict";
+(()=>{
+const secs=[...document.querySelectorAll("#lessons>section")],toc=$("#toc");
+const byId=id=>LESSONS.find(l=>"l"+l.n===id);
+const el=(tag,html,cls)=>{const e=document.createElement(tag);e.innerHTML=html;if(cls)e.className=cls;return e};
+let all=false,last="";
+try{last=localStorage.getItem("rawan-last")||""}catch(e){}
+
+const tools=el("div",`<input type="search" aria-label="دوري على درس" placeholder="دوري على درس... مثلاً: loop أو المصفوفات"><button class="go"></button><button class="ch">تحدي 10 أسئلة</button><button class="md"></button>`,"tools");
+$("h2",toc).after(tools);
+const none=el("p","مفيش درس بالاسم ده، جربي كلمة تانية.","hide");tools.after(none);
+const game=el("section","","hide");game.id="quizall";$("#lessons").before(game);
+const pager=el("div",`<button class="prev">الدرس اللي فات</button><button class="home">الفهرس</button><button class="next">الدرس الجاي</button>`,"pager");
+$("#lessons").after(pager);
+
+$("input",tools).oninput=e=>{const q=e.target.value.trim().toLowerCase();let c=0;
+ secs.forEach(s=>{const hit=s.textContent.toLowerCase().includes(q),a=$("#a"+s.id.slice(1));a.classList.toggle("hide",!hit);if(hit)c++});
+ none.classList.toggle("hide",c>0)};
+
+function route(){
+ const id=location.hash.slice(1),i=secs.findIndex(s=>s.id===id);
+ if(i>=0){last=id;try{localStorage.setItem("rawan-last",id)}catch(e){}}
+ game.classList.add("hide");
+ secs.forEach((s,j)=>s.classList.toggle("hide",!all&&j!==i));
+ toc.classList.toggle("hide",!all&&i>=0);
+ pager.classList.toggle("hide",all||i<0);
+ $(".prev",pager).disabled=i<=0;$(".next",pager).disabled=i===secs.length-1;
+ const target=byId(last)?last:secs[0].id,go=$(".go",tools);
+ go.textContent=byId(last)?"كملي من الدرس "+byId(last).n:"ابدئي أول درس";go.onclick=()=>location.hash=target;
+ $(".md",tools).textContent=all?"درس واحد في المرة":"اعرضي كل الدروس";
+ if(i>=0)secs[i].scrollIntoView();else scrollTo(0,0);
+}
+const step=d=>{const i=secs.findIndex(s=>s.id===location.hash.slice(1))+d;if(secs[i])location.hash=secs[i].id};
+$(".prev",pager).onclick=()=>step(-1);$(".next",pager).onclick=()=>step(1);
+$(".home",pager).onclick=()=>location.hash="toc";
+$(".md",tools).onclick=()=>{all=!all;route()};
+
+function challenge(){
+ const pool=[...LESSONS];
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ const qs=pool.slice(0,10),wrong=[];let k=0;
+ secs.forEach(s=>s.classList.add("hide"));toc.classList.add("hide");pager.classList.add("hide");game.classList.remove("hide");
+ const ask=()=>{
+  if(k===qs.length){
+   game.innerHTML=`<h2>جبتي ${qs.length-wrong.length} من ${qs.length}</h2><p>${wrong.length?"راجعي الدروس دي:":"ممتاز يا روان، كله صح!"}</p>${wrong.map(l=>`<p><a href="#l${l.n}">الدرس ${l.n}: ${l.t}</a></p>`).join("")}<div class="tools"><button class="again">تحدي جديد</button><button class="back">رجوع للفهرس</button></div>`;
+   $(".again",game).onclick=challenge;$(".back",game).onclick=()=>{location.hash="toc";route()};return}
+  const l=qs[k];
+  game.innerHTML=`<h2>سؤال ${k+1} من ${qs.length}</h2><p dir="auto">${l.q}</p><div class="opts"></div><p class="fb" aria-live="polite"></p><div class="tools"><button class="nx hide">اللي بعده</button><button class="back">خروج</button></div>`;
+  l.o.forEach((o,i)=>{const b=el("button","");b.textContent=o;b.dir="auto";b.onclick=()=>{
+   const ok=i===l.a;b.className=ok?"ok":"no";if(!ok)wrong.push(l);
+   $(".opts",game).querySelectorAll("button").forEach(x=>x.disabled=true);
+   $(".fb",game).textContent=ok?"صح!":l.why;$(".nx",game).classList.remove("hide")};$(".opts",game).append(b)});
+  $(".nx",game).onclick=()=>{k++;ask()};$(".back",game).onclick=()=>{location.hash="toc";route()};
+ };
+ ask();scrollTo(0,0);
+}
+$(".ch",tools).onclick=challenge;
+addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
