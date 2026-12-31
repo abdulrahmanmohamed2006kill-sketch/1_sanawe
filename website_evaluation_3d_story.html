@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مغامرة تقييم المواقع الإلكترونية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--ink:#242044;--muted:#77738e;--purple:#7657e8;--pink:#ff6fae;--cyan:#4ac9dc;--yellow:#ffd45c;--green:#48c99a;--paper:#fff;--bg:#f5f2ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 8% 10%,#ffe2ef 0 9%,transparent 25%),radial-gradient(circle at 90% 20%,#dffaff 0 8%,transparent 25%),var(--bg);font-family:'Cairo',sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0}.app{max-width:1180px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:900;font-size:20px}.brand span{color:var(--purple)}.pill{background:#fff;border:1px solid #e8e2ff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800}
+.hero{margin-top:18px;background:linear-gradient(120deg,#7657e8,#9c6cf0 55%,#ff78ae);border-radius:30px;padding:30px;color:#fff;display:grid;grid-template-columns:1.35fr .65fr;align-items:center;overflow:hidden;box-shadow:0 18px 45px #6b51c52b}.hero h1{font-size:clamp(28px,4vw,48px);line-height:1.3;margin:8px 0}.hero p{font-size:16px;max-width:650px;line-height:1.9;color:#f8f4ff}.hero .tag{background:#ffffff26;border:1px solid #ffffff55;border-radius:999px;padding:5px 13px;font-size:12px}.hero .cta{background:var(--yellow);color:#45336f;padding:12px 22px;border-radius:15px;font-weight:900;margin-top:12px}.mascot-stage{height:300px}#heroStage{width:100%;height:100%;touch-action:pan-y;cursor:grab}.layout{display:grid;grid-template-columns:250px 1fr;gap:18px;margin-top:20px}.side,.content{background:#fff;border:1px solid #ebe7fb;border-radius:24px;box-shadow:0 8px 24px #35205d0b}.side{padding:15px;height:max-content;position:sticky;top:12px}.side h3{margin:4px 8px 12px;font-size:15px}.nav{display:flex;align-items:center;gap:10px;text-align:right;width:100%;padding:11px 12px;background:transparent;border-radius:13px;color:var(--ink);font-weight:800;margin:3px 0}.nav.active,.nav:hover{background:#f0edff;color:var(--purple)}.nav b{background:#f1efff;border-radius:9px;padding:4px 8px;color:var(--purple)}.progress{height:9px;background:#eeeaf9;border-radius:99px;overflow:hidden;margin:10px 8px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:.3s}.content{padding:24px;min-height:600px}.section{display:none}.section.active{display:block;animation:appear .35s ease}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.eyebrow{color:var(--purple);font-weight:900;font-size:13px}.content h2{font-size:28px;margin:5px 0 12px}.lead{color:#605b78;line-height:2}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:18px 0}.card{border:1px solid #ece8f8;border-radius:18px;padding:17px;background:linear-gradient(145deg,#fff,#fbfaff)}.card h3{margin:0 0 7px;font-size:17px}.card p{margin:0;color:#69647e;line-height:1.8;font-size:14px}.icon{font-size:25px}.blue{border-top:5px solid var(--cyan)}.pink{border-top:5px solid var(--pink)}.green{border-top:5px solid var(--green)}.yellow{border-top:5px solid var(--yellow)}.key{background:#fff7d9;border:1px dashed #e7bd39;border-radius:14px;padding:13px;font-weight:800;margin:14px 0}.example{background:#f0fbff;border-radius:17px;padding:16px;margin:15px 0;border:1px solid #d8f2f7}.example strong{color:#138da3}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{background:#282348;color:white;border-radius:18px;padding:17px;text-align:center}.metric strong{display:block;font-size:30px;color:#ffe078}.formula{direction:ltr;text-align:center;font-weight:900;font-size:22px;background:#f1efff;padding:16px;border-radius:14px;margin:12px 0;color:#5942bd}.bars{display:flex;gap:8px;align-items:end;height:110px;margin:15px 0}.bar{flex:1;border-radius:12px 12px 4px 4px;background:linear-gradient(#9d83ff,#6d55d9);position:relative;min-height:20px}.bar span{position:absolute;top:-26px;left:0;right:0;text-align:center;font-size:12px;font-weight:900}.quiz{border:2px solid #eee9ff;border-radius:20px;padding:18px;margin:14px 0}.quiz h3{margin:0 0 12px}.choice{display:block;width:100%;text-align:right;background:#f7f6fc;border:2px solid transparent;padding:10px 13px;border-radius:12px;margin:7px 0;color:var(--ink)}.choice:hover{border-color:#b7a8ff}.choice.correct{background:#e7fff4;border-color:#48c99a}.choice.wrong{background:#fff0f3;border-color:#ff7e9e}.feedback{font-weight:800;margin-top:10px;line-height:1.8}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:24px}.btn{padding:11px 19px;border-radius:13px;background:var(--purple);color:white;font-weight:900}.btn.secondary{background:#f0edff;color:var(--purple)}.btn:disabled{opacity:.4;cursor:not-allowed}.footer{text-align:center;color:#928da5;font-size:12px;padding:25px}.toast{position:fixed;bottom:18px;left:18px;background:#292348;color:white;padding:12px 18px;border-radius:14px;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:none}
+.theater{background:linear-gradient(#cdeffa,#f7eefe 70%);border:2px solid #e2dbff;border-radius:22px;padding:12px;margin-bottom:22px;scroll-margin-top:10px}.th-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.th-head button,.controls button{background:#fff;color:var(--purple);border-radius:11px;padding:7px 14px;font-weight:800;font-size:13px}#stage{display:block;width:100%;height:clamp(270px,44vw,420px);touch-action:pan-y;cursor:grab}.bubble{background:#fff;border-radius:18px;padding:11px 16px;min-height:92px;box-shadow:0 6px 16px #35205d14}.bubble b{color:var(--purple)}.bubble p{margin:2px 0;line-height:1.8;font-weight:600}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}.controls .main{background:var(--purple);color:#fff}.controls button:disabled{opacity:.4}.controls span{margin-inline-start:auto;font-size:12px;font-weight:800}.theater small{color:var(--muted)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#fx{position:fixed;inset:0;pointer-events:none;z-index:9}.layout>*{min-width:0}button:focus-visible{outline:3px solid #ffb400}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding:23px}.mascot-stage{height:250px}.layout{grid-template-columns:1fr}.side{position:static}.navlist{display:grid;grid-template-columns:repeat(2,1fr)}.content{padding:17px}.cards,.two{grid-template-columns:1fr}.content h2{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">🎨 أكاديمية <span>الفهم الممتع</span></div><div class="pill">الصف الثاني بكالوريا · الفصل الثالث</div></header>
+<section class="hero">
+ <div><span class="tag">رحلة تعليمية تفاعلية</span><h1>مغامرة تقييم<br>المواقع الإلكترونية! 🚀</h1><p>عم نور عنده موقع مكتبة شكله جميل بس مابيبيعش! ساعد «لومي» و«كابتن كليك» يحلّوا اللغز في 6 فصول بشخصيات 3D، وبعد كل جزء اختبر فهمك.</p><button class="cta" onclick="startStory()">ابدأ المغامرة ←</button></div>
+ <div class="mascot-stage"><canvas id="heroStage" role="img" aria-label="لومي وكابتن كليك بشكل ثلاثي الأبعاد"></canvas></div>
+</section>
+<div class="layout">
+<aside class="side"><h3>🗺️ خريطة المغامرة</h3><div class="navlist" id="navlist">
+<button class="nav active" onclick="go(0)"><b>01</b> بداية الحكاية</button>
+<button class="nav" onclick="go(1)"><b>02</b> التقييم النوعي</button>
+<button class="nav" onclick="go(2)"><b>03</b> التقييم الكمي</button>
+<button class="nav" onclick="go(3)"><b>04</b> مؤشرات الويب</button>
+<button class="nav" onclick="go(4)"><b>05</b> التقييم الإرشادي</button>
+<button class="nav" onclick="go(5)"><b>06</b> تحدي المراجعة</button></div><div class="progress"><i id="progress"></i></div><small style="color:#89849d;padding:8px">تقدمك في الرحلة</small></aside>
+<main class="content">
+<div class="theater" id="theater">
+ <div class="th-head"><b id="sceneTitle"></b><button id="voice" type="button">🔇 الصوت مقفول</button></div>
+ <canvas id="stage" role="img" aria-label="مشهد كرتوني ثلاثي الأبعاد يشرح الدرس"></canvas>
+ <div class="bubble"><b id="who"></b><p id="say" aria-hidden="true"></p><span id="full" class="sr" aria-live="polite"></span></div>
+ <div class="controls"><button id="back" type="button">السابق</button><button id="play" type="button" class="main">▶ شغّل القصة</button><button id="fwd" type="button">الجملة التالية</button><span id="count" dir="ltr"></span></div>
+ <small>اسحب المشهد يمين وشمال علشان تلفّه 👆</small>
+</div>
+<section class="section active">
+<span class="eyebrow">المحطة الأولى · نفهم الفكرة</span><h2>هل الموقع الجميل يعني إنه ناجح؟ 🤔</h2>
+<p class="lead">تقييم الموقع الإلكتروني هو فحص الموقع وتحليل استخدامه لمعرفة نقاط القوة والضعف واكتشاف المشكلات وتحسين تجربة المستخدم.</p>
+<div class="cards"><div class="card blue"><div class="icon">🗣️</div><h3>التقييم النوعي</h3><p>نسأل: لماذا حدثت المشكلة؟ نفهم آراء المستخدمين وتجربتهم وأسباب سلوكهم.</p><div class="key">المفتاح: لماذا؟</div></div><div class="card green"><div class="icon">📊</div><h3>التقييم الكمي</h3><p>نسأل: كم مرة حدث ذلك؟ نقيس السلوك والنتائج باستخدام الأرقام.</p><div class="key">المفتاح: كم؟</div></div></div>
+<div class="example"><strong>مثال سريع:</strong> عرفنا أن 30 شخصًا لم يكملوا الشراء = كمي. سألناهم واكتشفنا أن زر الشراء غير واضح = نوعي.</div>
+</section>
+<section class="section">
+<span class="eyebrow">المحطة الثانية · اسمع وشوف</span><h2>التقييم النوعي 🗣️</h2>
+<p class="lead">هدفه فهم تجربة المستخدم وأسباب سلوكه والمشكلات التي يواجهها. مش بنركز على عدد الأشخاص قد ما بنركز على فهم المشكلة.</p>
+<div class="cards"><div class="card pink"><div class="icon">👀</div><h3>اختبار قابلية الاستخدام</h3><p>نطلب من المستخدم تنفيذ مهمة فعلية، مثل شراء كتاب، ونراقبه لنكتشف أين يجد صعوبة.</p><div class="key">أراقب المستخدم وهو بيعمل إيه.</div></div><div class="card blue"><div class="icon">🎤</div><h3>المقابلات</h3><p>نسأل المستخدم مباشرة عن رأيه واحتياجاته والمشكلات التي واجهته.</p><div class="key">أسمع المستخدم بيقول إيه.</div></div></div>
+<div class="example"><b>فرّق بينهم:</b><br>راقبنا طالبة وهي تحاول التسجيل ولم تعرف مكان الزر ← اختبار قابلية الاستخدام.<br>سألناها: لماذا لم تسجلي؟ ← مقابلة.</div>
+<div class="quiz" data-answer="1" data-explain="لأننا نراقب المستخدم أثناء تنفيذ مهمة فعلية، ولا نكتفي بسؤاله."><h3>🎯 سؤال المحطة</h3><p>طلبنا من مستخدم شراء كتاب وراقبنا خطواته لاكتشاف الصعوبة. ما الطريقة؟</p><button class="choice" onclick="answer(this,0)">المقابلات</button><button class="choice" onclick="answer(this,1)">اختبار قابلية الاستخدام</button><button class="choice" onclick="answer(this,2)">تحليلات الويب</button><div class="feedback"></div></div>
+</section>
+<section class="section">
+<span class="eyebrow">المحطة الثالثة · عالم الأرقام</span><h2>التقييم الكمي 📊</h2>
+<p class="lead">طريقة تقييم تعتمد على البيانات العددية والمقاييس لقياس سلوك المستخدمين ونتائج الموقع.</p>
+<div class="cards"><div class="card green"><div class="icon">📈</div><h3>تحليلات الويب (Web Analytics)</h3><p>جمع وقياس وتحليل بيانات استخدام الموقع لفهم الوصول والتفاعل والنتائج.</p></div><div class="card yellow"><div class="icon">🅰️🅱️</div><h3>اختبار A/B</h3><p>مقارنة نسختين من نفس العنصر لمعرفة أيهما أفضل في تحقيق الهدف.</p></div></div>
+<div class="two"><div class="example"><b>الوصول</b><br>كم شخصًا وصل إلى الموقع؟</div><div class="example"><b>التفاعل</b><br>ماذا فعل الزوار داخله؟</div></div><div class="example"><b>النتائج</b><br>هل حقق الموقع الهدف، مثل التسجيل أو الشراء؟</div>
+<h3>جرّب تفهم اختبار A/B</h3><p class="lead">عرضنا تصميمين لزر التسجيل على مجموعتين متشابهتين:</p>
+<div class="two"><div class="metric">التصميم A<strong>10</strong>تسجيلات من 100</div><div class="metric">التصميم B<strong>25</strong>تسجيلًا من 100</div></div>
+<p class="lead">في هذه التجربة حقق التصميم B تسجيلات أكثر. إذن المقارنة بالأرقام ساعدتنا نعرف أيهما أفضل.</p>
+<div class="key">تحليلات الويب واختبار A/B من تقنيات التقييم الكمي. وقد تختلف أسماء المقاييس وطريقة حسابها بين أدوات التحليل.</div>
+<div class="quiz" data-answer="0" data-explain="اختبار A/B يقارن نسختين من عنصر أو تصميم لمعرفة الأفضل في تحقيق الهدف."><h3>🎯 سؤال المحطة</h3><p>جرّبنا شكلين لزر الشراء وقارنا عدد المشتريات. ما التقنية؟</p><button class="choice" onclick="answer(this,0)">اختبار A/B</button><button class="choice" onclick="answer(this,1)">المقابلات</button><button class="choice" onclick="answer(this,2)">الاتساق</button><div class="feedback"></div></div>
+</section>
+<section class="section">
+<span class="eyebrow">المحطة الرابعة · أرقام لازم تعرفها</span><h2>مؤشرات تحليلات الويب 🔎</h2>
+<p class="lead">عندنا ثلاثة مؤشرات أساسية: PV وBounce Rate وCVR.</p>
+<div class="card blue"><h3>1) PV – Page Views</h3><p>إجمالي عدد مرات مشاهدة صفحة معينة. ويشمل المشاهدات المتكررة، وليس عدد الأشخاص فقط.</p><div class="example">أحمد فتح الصفحة 3 مرات، وسارة فتحتها مرتين. إذن PV = 5 مشاهدات، رغم أن عدد الأشخاص 2.</div></div>
+<div class="card pink" style="margin-top:13px"><h3>2) Bounce Rate – معدل الارتداد</h3><p>مؤشر يساعد مع مؤشرات أخرى على ملاحظة مدى ضعف تفاعل الزوار، لكنه لا يفسر السبب وحده. وطريقة حسابه تختلف حسب أداة التحليل وإعداداتها.</p><div class="key">ارتفاعه لا يثبت وحده أن تصميم الموقع سيئ؛ فقد يكون الزائر وجد المعلومة التي يريدها.</div></div>
+<div class="card green" style="margin-top:13px"><h3>3) CVR – Conversion Rate – معدل التحويل</h3><p>نسبة المستخدمين أو الجلسات التي حققت هدفًا محددًا، مثل التسجيل أو الشراء أو الاشتراك.</p><div class="formula">CVR = (الذين حققوا الهدف ÷ الإجمالي) × 100</div><div class="example"><b>مثال:</b> 200 زائر، 40 سجلوا.<br>CVR = 40 ÷ 200 × 100 = <b>20%</b></div></div>
+<div class="example"><b>يعني إيه المقام؟</b><br>هو العدد الذي نقسم عليه. لازم نحدد هل بنحسب النسبة من إجمالي المستخدمين أم الجلسات، ونوضح طريقة الحساب.</div>
+<div class="quiz" data-answer="2" data-explain="PV يقيس مرات مشاهدة الصفحة، لذلك المشاهدات الخمس تساوي PV = 5."><h3>🎯 سؤال المحطة</h3><p>زائر واحد شاهد الصفحة 5 مرات. كم قيمة PV؟</p><button class="choice" onclick="answer(this,0)">1</button><button class="choice" onclick="answer(this,1)">4</button><button class="choice" onclick="answer(this,2)">5</button><div class="feedback"></div></div>
+<div class="quiz" data-answer="1" data-explain="40 ÷ 200 × 100 = 20%."><h3>🧮 احسب بنفسك</h3><p>دخل 200 زائر، وحقق 40 منهم الهدف. ما CVR؟</p><button class="choice" onclick="answer(this,0)">10%</button><button class="choice" onclick="answer(this,1)">20%</button><button class="choice" onclick="answer(this,2)">40%</button><div class="feedback"></div></div>
+</section>
+<section class="section">
+<span class="eyebrow">المحطة الخامسة · عين الخبير</span><h2>التقييم الإرشادي 🧑‍💻</h2>
+<p class="lead">مراجعة يجريها خبراء لواجهة المستخدم UI لاكتشاف مشكلات التصميم وسهولة الاستخدام، بالاعتماد على مبادئ إرشادية عملية. وهو شكل من أشكال التقييم النوعي.</p>
+<div class="cards"><div class="card blue"><div class="icon">🧩</div><h3>1. الاتساق</h3><p>التصميم وطريقة العمل يكونان متشابهين وموحدين في جميع أجزاء الموقع.</p><div class="key">نفس الأسلوب في كل الصفحات.</div></div><div class="card pink"><div class="icon">🛡️</div><h3>2. منع الأخطاء</h3><p>تصميم الموقع بطريقة تجعل ارتكاب الأخطاء أصعب، مثل منع كتابة حروف في خانة العمر.</p><div class="key">نمنع الخطأ قبل حدوثه.</div></div><div class="card green"><div class="icon">⏳</div><h3>3. وضوح حالة النظام</h3><p>الموقع يوضح للمستخدم ما يحدث حاليًا، مثل مؤشر تحميل الملف أو رسالة الخطأ.</p><div class="key">خلّي المستخدم عارف إيه اللي بيحصل.</div></div></div>
+<div class="example"><b>تحدي الخبير:</b><br>ظهور شريط تحميل أثناء رفع ملف = وضوح حالة النظام.<br>منع إدخال الحروف في خانة العمر = منع الأخطاء.<br>ثبات شكل زر الدخول في الصفحات = الاتساق.</div>
+<div class="quiz" data-answer="2" data-explain="مؤشر التحميل يوضح حالة العملية للمستخدم، وهذا هو وضوح حالة النظام."><h3>🎯 سؤال المحطة</h3><p>ظهر مؤشر تحميل أثناء رفع ملف. أي قاعدة إرشادية؟</p><button class="choice" onclick="answer(this,0)">الاتساق</button><button class="choice" onclick="answer(this,1)">منع الأخطاء</button><button class="choice" onclick="answer(this,2)">وضوح حالة النظام</button><div class="feedback"></div></div>
+</section>
+<section class="section">
+<span class="eyebrow">المحطة الأخيرة · أثبت إنك فهمت</span><h2>التحدي النهائي 🏆</h2>
+<p class="lead">اختار الإجابة الصحيحة. بعد الاختيار هتشوف التصحيح والسبب، مش مجرد صح أو غلط.</p>
+<div class="quiz" data-answer="1" data-explain="النوعي لفهم الأسباب والآراء، والكمي لقياس السلوك والنتائج بالأرقام."><h3>1. ما الفرق الأساسي بين النوعي والكمي؟</h3><button class="choice" onclick="answer(this,0)">كلاهما يعتمد على الأرقام فقط</button><button class="choice" onclick="answer(this,1)">النوعي يفهم لماذا، والكمي يقيس كم</button><button class="choice" onclick="answer(this,2)">النوعي للمواقع الكبيرة فقط</button><div class="feedback"></div></div>
+<div class="quiz" data-answer="0" data-explain="PV هو إجمالي مرات مشاهدة الصفحة، ويشمل تكرار المشاهدة من الشخص نفسه."><h3>2. هل PV يعني عدد الأشخاص المختلفين؟</h3><button class="choice" onclick="answer(this,0)">لا، يعني إجمالي مرات المشاهدة</button><button class="choice" onclick="answer(this,1)">نعم دائمًا</button><button class="choice" onclick="answer(this,2)">يعني عدد عمليات الشراء</button><div class="feedback"></div></div>
+<div class="quiz" data-answer="2" data-explain="معدل الارتداد لا يفسر وحده سبب المغادرة، كما تختلف طريقة حسابه حسب أداة التحليل."><h3>3. ماذا نستنتج من معدل الارتداد؟</h3><button class="choice" onclick="answer(this,0)">نعرف سبب المغادرة بالتأكيد</button><button class="choice" onclick="answer(this,1)">نعرف عدد المبيعات مباشرة</button><button class="choice" onclick="answer(this,2)">مؤشر للتفاعل ولا يفسر السبب وحده</button><div class="feedback"></div></div>
+<div class="quiz" data-answer="1" data-explain="التقييم الإرشادي يقوم به خبراء لمراجعة واجهة المستخدم بالاستناد إلى مبادئ إرشادية."><h3>4. من الذي يجري التقييم الإرشادي عادة؟</h3><button class="choice" onclick="answer(this,0)">أي زائر دون مراجعة</button><button class="choice" onclick="answer(this,1)">خبراء يراجعون واجهة المستخدم</button><button class="choice" onclick="answer(this,2)">محرك البحث فقط</button><div class="feedback"></div></div>
+<div class="quiz" data-answer="0" data-explain="يمكن الجمع بين النوعي والكمي؛ الأرقام تكشف ما يحدث، والطرق النوعية تساعد في تفسير الأسباب."><h3>5. هل يمكن استخدام النوعي والكمي في دراسة واحدة؟</h3><button class="choice" onclick="answer(this,0)">نعم، ويمكن أن يكمل أحدهما الآخر</button><button class="choice" onclick="answer(this,1)">لا، يجب اختيار طريقة واحدة</button><button class="choice" onclick="answer(this,2)">فقط عند حساب PV</button><div class="feedback"></div></div>
+<div class="actions"><button class="btn secondary" onclick="go(4)">← مراجعة القواعد</button><button class="btn" onclick="finish()">إنهاء المغامرة 🏆</button></div>
+<div id="result" class="example" style="display:none"></div>
+</section>
+<div class="actions"><button class="btn secondary" id="prev" onclick="step(-1)">السابق</button><button class="btn" id="next" onclick="step(1)">المحطة التالية ←</button></div>
+</main></div>
+<div class="footer">صُممت هذه الرحلة لتبسيط المفاهيم والتدريب عليها · بالتوفيق 🌟</div>
+</div><div class="toast" id="toast" role="status"></div><canvas id="fx" aria-hidden="true"></canvas>
+<script>
+let current=0;const sections=[...document.querySelectorAll('.section')],nav=[...document.querySelectorAll('.nav')];
+function go(n){current=Math.max(0,Math.min(sections.length-1,n));sections.forEach((s,i)=>s.classList.toggle('active',i===current));nav.forEach((b,i)=>b.classList.toggle('active',i===current));document.getElementById('progress').style.width=((current+1)/sections.length*100)+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').style.display=current===sections.length-1?'none':'block';setScene(current)}
+function showTheater(){document.getElementById('theater').scrollIntoView({behavior:'smooth'})}
+function startStory(){go(0);showTheater();document.getElementById('play').click()}
+function step(d){go(current+d);showTheater()}
+nav.forEach(b=>b.addEventListener('click',showTheater));
+function answer(btn,n){let q=btn.closest('.quiz');if(q.dataset.done)return;q.dataset.done='1';let correct=Number(q.dataset.answer)===n;[...q.querySelectorAll('.choice')].forEach((b,i)=>{b.disabled=true;if(i===Number(q.dataset.answer))b.classList.add('correct')});if(!correct)btn.classList.add('wrong');q.querySelector('.feedback').textContent=(correct?'🎉 إجابة صحيحة! ':'💡 مش مشكلة، الإجابة الصحيحة موضحة بالأخضر. ')+q.dataset.explain;react(correct)}
+function finish(){let qs=[...document.querySelectorAll('.quiz')].filter(q=>q.closest('.section')===sections[5]);let done=qs.filter(q=>q.dataset.done).length;let correct=qs.filter(q=>q.dataset.done&&q.querySelector('.choice.correct')).length;let r=document.getElementById('result');r.style.display='block';r.innerHTML='<h3>🏆 نتيجتك: '+correct+' من '+qs.length+'</h3><p>'+(done<qs.length?'جاوب على كل أسئلة التحدي علشان تكون النتيجة مكتملة.':correct===qs.length?'ممتاز! أنت بطل تقييم المواقع!':'أحسنت المحاولة! راجع التوضيحات وحاول مرة أخرى.')+'</p>';if(correct===qs.length)burst(220);r.scrollIntoView({behavior:'smooth',block:'center'})}
+/* ===== محرك 3D صغير على Canvas (بدون أي مكتبات خارجية) ===== */
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shade=(hex,k)=>{let n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(k<0?v*(1+k):v+(255-v)*k));return`rgb(${c})`};
+class World{
+ constructor(cv){this.cv=cv;this.ctx=cv.getContext('2d');this.yaw=0;this.drag=0;this.items=[];this.visible=true;
+  let down=null;cv.addEventListener('pointerdown',e=>{down=e.clientX;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(down===null)return;this.drag=Math.max(-.7,Math.min(.7,this.drag+(e.clientX-down)*.006));down=e.clientX});
+  cv.addEventListener('pointerup',()=>down=null);cv.addEventListener('pointercancel',()=>down=null);
+  new IntersectionObserver(e=>this.visible=e[0].isIntersecting).observe(cv)}
+ begin(t,viewW,viewH,camY){const r=this.cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+  if(this.cv.width!==Math.round(r.width*d)||this.cv.height!==Math.round(r.height*d)){this.cv.width=Math.round(r.width*d);this.cv.height=Math.round(r.height*d)}
+  this.w=r.width;this.h=r.height;this.s=Math.min(r.width/viewW,r.height/viewH);this.camY=camY;this.items=[];
+  this.yaw=this.drag+(REDUCED?0:Math.sin(t*.35)*.09);this.ctx.setTransform(d,0,0,d,0,0);this.ctx.clearRect(0,0,r.width,r.height)}
+ project([x,y,z]){const c=Math.cos(this.yaw),s=Math.sin(this.yaw),X=x*c+z*s,Z=-x*s+z*c,pitch=.2,
+   Y=(y-this.camY)*Math.cos(pitch)-Z*Math.sin(pitch),Z2=(y-this.camY)*Math.sin(pitch)+Z*Math.cos(pitch),p=900/(900-Z2);
+  return{x:this.w/2+X*p*this.s,y:this.h*.55-Y*p*this.s,z:Z2,k:p*this.s}}
+ add(z,draw){this.items.push({z,draw})}
+ flush(){this.items.sort((a,b)=>a.z-b.z).forEach(i=>i.draw(this.ctx))}
+ /* كرة مجسمة (ry للأشكال البيضاوية) */
+ ball(pos,r,color,ry=r,bias=0){const p=this.project(pos);this.add(p.z+bias,c=>{const a=Math.max(.1,r*p.k),b=Math.max(.1,ry*p.k);
+  c.save();c.translate(p.x,p.y);c.scale(1,b/a);const g=c.createRadialGradient(-a*.35,-a*.4,a*.05,0,0,a*1.15);
+  g.addColorStop(0,shade(color,.55));g.addColorStop(.45,color);g.addColorStop(1,shade(color,-.38));c.fillStyle=g;c.beginPath();c.arc(0,0,a,0,7);c.fill();c.restore()})}
+ /* طرف أسطواني: ذراع أو رجل */
+ limb(a,b,r,color){const p=this.project(a),q=this.project(b);this.add((p.z+q.z)/2,c=>{c.lineCap='round';
+  c.strokeStyle=shade(color,-.25);c.lineWidth=r*2*p.k;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x,q.y);c.stroke();
+  c.strokeStyle=color;c.lineWidth=r*1.3*p.k;c.stroke()})}
+ /* صندوق مجسم، و front دالة ترسم على الوجه الأمامي */
+ box([x,y,z],[w,h,d],color,ry=0,front=null,bias=0){const c0=Math.cos(ry),s0=Math.sin(ry);
+  const V=[];for(const i of[-1,1])for(const j of[-1,1])for(const k of[-1,1]){const lx=i*w/2,lz=k*d/2;V.push(this.project([x+lx*c0+lz*s0,y+j*h/2,z-lx*s0+lz*c0]))}
+  const F=[[[3,7,5,1],0,true],[[6,2,0,4],-.3],[[7,6,4,5],-.18],[[2,3,1,0],-.12],[[2,6,7,3],.3],[[1,5,4,0],-.45]];
+  for(const[f,l,isFront]of F){const P=f.map(i=>V[i]);
+   const area=(P[1].x-P[0].x)*(P[2].y-P[0].y)-(P[1].y-P[0].y)*(P[2].x-P[0].x);if(area<=0)continue;
+   this.add(P.reduce((s,p)=>s+p.z,0)/4+bias,c=>{c.fillStyle=shade(color,l);c.beginPath();P.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath();c.fill();
+    if(isFront&&front){c.save();c.clip();const[tl,tr,,bl]=P;c.transform((tr.x-tl.x)/w,(tr.y-tl.y)/w,(bl.x-tl.x)/h,(bl.y-tl.y)/h,tl.x,tl.y);front(c,w,h);c.restore()}})}}
+ /* أرضية دائرية */
+ floor(y,rad,color){const P=[];for(let i=0;i<32;i++){const a=i/32*Math.PI*2;P.push(this.project([Math.cos(a)*rad,y,Math.sin(a)*rad*.55]))}
+  this.add(-1e4,c=>{c.fillStyle=color;c.beginPath();P.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.fill()})}
+ shadow(x,z,r){const p=this.project([x,0,z]);this.add(-9e3,c=>{c.fillStyle='#2b1d5c33';c.beginPath();c.ellipse(p.x,p.y,r*p.k,r*.28*p.k,0,0,7);c.fill()})}
+ text(pos,str,size,color,bg){const p=this.project(pos);this.add(1e4,c=>{c.font=`900 ${Math.max(10,size*p.k)}px Cairo,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.direction='rtl';
+  if(bg){const w=c.measureText(str).width+16*p.k,h=size*1.8*p.k;c.fillStyle=bg;c.beginPath();c.roundRect?c.roundRect(p.x-w/2,p.y-h/2,w,h,h/2):c.rect(p.x-w/2,p.y-h/2,w,h);c.fill()}
+  c.fillStyle=color;c.fillText(str,p.x,p.y)})}
+}
+
+/* ===== الشخصيات ===== */
+const CAST={
+ lumi:{name:'لومي',body:'#7ed3e6',skin:'#e4fbff',hat:'#7657e8',pitch:1.5},
+ click:{name:'كابتن كليك',body:'#35408c',skin:'#ffc9a3',hat:'#2f3778',pitch:.8},
+ salma:{name:'سلمى',body:'#ff6fae',skin:'#f4bd95',hat:'#5a3324',pitch:1.2},
+ noor:{name:'عم نور',body:'#3eae84',skin:'#e5ab84',hat:'#d9d6e8',pitch:.6}
+};
+function character(W,id,x,z,face,t,o={}){
+ const C=CAST[id],ph=x*.03,m=REDUCED?0:1;
+ const bob=Math.sin(t*2.2+ph)*3*m, jump=o.happy?Math.abs(Math.sin(t*7))*38*m:0, y=bob+jump;
+ const c=Math.cos(face),s=Math.sin(face);
+ const at=(lx,ly,lz)=>[x+lx*c+lz*s,y+ly,z-lx*s+lz*c];
+ W.shadow(x,z,52-jump*.4);
+ const walk=o.walk?Math.sin(t*11)*14:0;
+ for(const k of[-1,1]){W.limb(at(k*17,48,0),at(k*19,10+Math.max(0,k*walk)-bob-jump*.2,k*walk*.5),10,'#3a345f');W.ball(at(k*19,8+Math.max(0,k*walk)-bob-jump*.2,8+k*walk*.5),13,'#292348',8)}
+ W.ball(at(0,76,0),36,C.body,44);
+ const wave=Math.sin(t*(o.happy?14:6))*14*m;
+ for(const k of[-1,1]){const raised=o.happy||(o.talk&&k===(x>0?-1:1));
+  const hand=o.happy?at(k*70+wave*.3,150+wave*k*.4,8):raised?at(k*66,104+wave,26):at(k*52,58+Math.sin(t*2+k)*3*m,8);
+  W.limb(at(k*30,96,0),hand,9,C.body);W.ball(hand,11,C.skin)}
+ W.ball(at(0,158,0),48,C.skin);
+ const blink=(t*1.0+ph)%3.6<.12;
+ for(const k of[-1,1]){
+  W.ball(at(k*17,166,44),9,'#ffffff',blink?2:11,4);
+  W.ball(at(k*16,165,51),5,'#29234a',blink?1:o.sad?5:7,8);
+  if(!blink)W.ball(at(k*14,169,56),1.8,'#ffffff',1.8,12);
+  W.ball(at(k*30,147,37),7,'#ff8fb0',4.5,3);
+  if(o.sad)W.limb(at(k*7,185,48),at(k*27,178,42),2.2,'#4a3550');
+ }
+ const open=o.talk?3+Math.abs(Math.sin(t*13))*7:o.happy?9:3;
+ W.ball(at(0,o.sad?136:139,47),o.sad?8:11,'#8d2b55',o.sad?3:open,6);
+ if(id==='lumi'){W.ball(at(0,200,0),27,C.hat,17);W.limb(at(0,212,0),at(Math.sin(t*3)*7*m,238,0),3,'#5941b5');W.ball(at(Math.sin(t*3)*7*m,242,0),9,'#ffd45c');for(const k of[-1,1])W.ball(at(k*49,160,0),13,C.hat,17)}
+ if(id==='click'){W.ball(at(0,198,-2),40,'#ffffff',19);W.ball(at(0,192,28),30,C.hat,7,6);W.ball(at(0,203,36),7,'#ffd45c',7,12);W.ball(at(0,143,49),14,'#6b3f2a',4,9)}
+ if(id==='salma'){W.ball(at(0,176,-13),50,C.hat,44);W.ball(at(0,197,14),32,C.hat,15);for(const k of[-1,1])W.ball(at(k*47,148,-10),18,C.hat,30)}
+ if(id==='noor'){W.ball(at(0,190,-12),41,C.hat,24);for(const k of[-1,1]){W.ball(at(k*46,165,-4),13,C.hat,19);for(let i=0;i<10;i++){const a=i/10*6.283,b=(i+1)/10*6.283;W.limb(at(k*17+Math.cos(a)*14,166+Math.sin(a)*14,57),at(k*17+Math.cos(b)*14,166+Math.sin(b)*14,57),1.6,'#4a3550')}}W.ball(at(0,145,48),17,C.hat,5,10)}
+ W.text(at(0,o.tagY||266,0),C.name,14,'#fff',o.talk?'#7657e8':'#29234899');
+}
+/* ===== ديكورات المشاهد ===== */
+function txt(c,s,x,y,size,color='#29234a'){c.fillStyle=color;c.font=`900 ${size}px Cairo,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.direction='rtl';c.fillText(s,x,y)}
+function rect(c,x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function screen(W,x,y,z,w,h,ry,paint){W.box([x,y,z],[w+14,h+14,12],'#3a345f',ry,(c,W_,H_)=>{rect(c,7,7,w,h,'#fff');c.translate(7,7);paint(c,w,h)});W.box([x,y-h/2-22,z],[14,30,10],'#5b5585',ry);W.box([x,y-h/2-40,z],[70,8,40],'#5b5585',ry)}
+function shop(c,w,h,t,hi){rect(c,0,0,w,26,'#7657e8');txt(c,'📚 مكتبة نور',w/2,13,13,'#fff');
+ ['#ff6fae','#4ac9dc','#ffd45c'].forEach((col,i)=>{rect(c,14+i*(w-28)/3,36,(w-28)/3-8,h*.38,col);rect(c,20+i*(w-28)/3,44,(w-28)/3-20,4,'#fff')});
+ if(hi){rect(c,w-52,h-20,40,9,'#e9e7f2');txt(c,'شراء',w-32,h-15,7,'#aaa5bd')}else{rect(c,w/2-40,h-34,80,24,'#48c99a');txt(c,'اشترِ الآن',w/2,h-22,12,'#fff')}}
+function book(W,x,y,z,color,ry){W.box([x,y,z],[46,12,34],color,ry);W.box([x,y,z+1],[44,7,35],'#fff8e8',ry,null,-1)}
+function magnifier(W,x,y,z){const R=30;for(let i=0;i<20;i++){const a=i/20*6.283,b=(i+1)/20*6.283;W.limb([x+Math.cos(a)*R,y+Math.sin(a)*R,z],[x+Math.cos(b)*R,y+Math.sin(b)*R,z],4,'#ffd45c')}W.limb([x+22,y-22,z],[x+52,y-54,z],7,'#8a5a32')}
+
+const SETS=[
+ (W,t)=>{screen(W,0,150,-90,200,130,0,(c,w,h)=>{shop(c,w,h,t);rect(c,0,h-44,w,44,'#fff0f3');txt(c,'المبيعات: صفر 😟',w/2,h-22,16,'#d93662')});
+  [0,1,2].forEach(i=>book(W,-28+i*4,8+i*13,30,['#ff6fae','#4ac9dc','#ffd45c'][i],i*.25));W.text([0,244+Math.sin(t*3)*4,-90],'?',40,'#7657e8')},
+ (W,t)=>{screen(W,0,150,-90,200,130,0,(c,w,h)=>{shop(c,w,h,t,true);const a=t*1.6,px=w/2+Math.cos(a)*60,py=70+Math.sin(a*1.7)*40;txt(c,'👆',px,py,22);txt(c,'فين الزرار؟!',w/2,h-14,13,'#d93662')});
+  magnifier(W,Math.sin(t*1.3)*65,160+Math.cos(t*1.7)*28,-40)},
+ (W,t)=>{const step=Math.floor(t/2)%2;
+  [[-62,'A',10,'#9d83ff'],[62,'B',25,'#48c99a']].forEach(([x,n,v,col])=>{const g=REDUCED?1:Math.min(1,(t%8)/2),hh=v*5*g+6;
+   W.box([x,hh/2,-30],[54,hh,54],col,.3);W.ball([x,hh+20+Math.sin(t*3+x)*4,-30],17,'#ffd45c');W.text([x,hh+20,-30],n,18,'#4a3550');W.text([x,hh+56,-30],Math.round(v*g)+' من 100',15,'#fff',col)});
+  W.text([0,250,-60],'اختبار A/B',20,'#fff','#242044')},
+ (W,t)=>{const n=1+Math.floor(t*.9)%5;
+  screen(W,0,165,-95,190,120,0,(c,w,h)=>{rect(c,0,0,w,24,'#282348');txt(c,'📊 لوحة التحليلات',w/2,12,12,'#fff');txt(c,'PV = '+n,w/2,48,24,'#7657e8');txt(c,'CVR = 40 ÷ 200 = 20%',w/2,76,13,'#138da3');[30,45,38,60,72].forEach((v,i)=>rect(c,18+i*34,h-v*.45-4,22,v*.45,i<n?'#48c99a':'#dcd8ee'))});
+  for(let i=0;i<n;i++)W.ball([-60+i*30,18+Math.abs(Math.sin(t*4+i))*14,30],11,['#ff6fae','#4ac9dc','#ffd45c','#48c99a','#9d83ff'][i])},
+ (W,t)=>{const p=(t*.22)%1;
+  screen(W,0,160,-95,200,130,0,(c,w,h)=>{rect(c,0,0,w,24,'#7657e8');txt(c,'رفع ملف',w/2,12,13,'#fff');txt(c,'⏳ جارِ التحميل '+Math.round(p*100)+'%',w/2,50,14);rect(c,20,68,w-40,14,'#eeeaf9');rect(c,w-20-(w-40)*p,68,(w-40)*p,14,'#48c99a');txt(c,'العمر:  16  ✅ أرقام فقط',w/2,108,12,'#138da3')});
+  [['🧩 الاتساق',-62,'#4ac9dc'],['🛡️ منع الأخطاء',62,'#ff6fae'],['⏳ حالة النظام',0,'#48c99a']].forEach(([s,x,col],i)=>{const y=i===2?52:20;W.box([x,y,25],[104,30,30],col,0,(c,w,h)=>txt(c,s,w/2,h/2,12,'#fff'))})},
+ (W,t)=>{const y=75+Math.sin(t*2)*8;W.box([0,14,-20],[90,28,60],'#5941b5',t*.0);W.limb([0,30,-20],[0,y,-20],11,'#e7a92c');W.ball([0,y+38,-20],40,'#ffd45c',44);
+  for(const k of[-1,1]){W.limb([k*34,y+55,-20],[k*62,y+45,-20],6,'#ffd45c');W.limb([k*62,y+45,-20],[k*30,y+15,-20],6,'#ffd45c')}
+  for(let i=0;i<6;i++){const a=t+i*1.047;W.text([Math.cos(a)*92,y+40+Math.sin(a*2)*25,-20+Math.sin(a)*60],'★',20,'#ffb400')}}
+];
+
+/* ===== القصة: [المتكلم, الجملة] ===== */
+const STORY=[
+ {title:'الفصل 1: المكتبة اللي مابتبيعش',cast:['noor','lumi'],lines:[
+  ['noor','يا جماعة، أنا عملت موقع لمكتبتي وشكله تحفة.. بس محدش بيشتري! 😢'],
+  ['lumi','متزعلش يا عم نور! هو الموقع الجميل لازم يكون ناجح؟'],
+  ['click','لأ! لازم نقيّمه: نعرف نقاط القوة والضعف، ونكتشف المشاكل ونحسّن تجربة المستخدم.'],
+  ['noor','طب ونبدأ منين؟'],
+  ['click','عندنا طريقين: النوعي بيسأل «ليه؟»، والكمي بيسأل «كام؟». يلا بينا!']]},
+ {title:'الفصل 2: سلمى والزرار المستخبي',cast:['salma','lumi'],lines:[
+  ['salma','أنا عايزة أشتري كتاب.. بس فين زرار الشراء؟! 🤔'],
+  ['lumi','شايفين؟ إحنا طلبنا منها مهمة وبنراقبها. ده اختبار قابلية الاستخدام.'],
+  ['click','وبعدين نسألها: إيه اللي ضايقك؟ ودي المقابلة.'],
+  ['salma','الزرار صغير وباهت، ماخدتش بالي منه خالص.'],
+  ['lumi','كده عرفنا «ليه» الناس مابتشتريش. ده التقييم النوعي.']]},
+ {title:'الفصل 3: معركة الزرارين',cast:['click','noor'],lines:[
+  ['noor','عملت زرار جديد. أعرف منين إنه أحسن؟'],
+  ['click','اختبار A/B! مجموعتين متشابهتين، كل مجموعة تشوف تصميم.'],
+  ['click','التصميم A جاب 10 تسجيلات من 100، والتصميم B جاب 25 من 100.'],
+  ['noor','يبقى B حقق تسجيلات أكتر في التجربة دي!'],
+  ['lumi','بالظبط. والأرقام دي تبع تحليلات الويب والتقييم الكمي.']]},
+ {title:'الفصل 4: أسرار لوحة الأرقام',cast:['lumi','noor'],lines:[
+  ['lumi','PV هو عدد مشاهدات الصفحة. لو فتحتها 5 مرات يبقى PV = 5.'],
+  ['noor','وإيه معدل الارتداد ده؟'],
+  ['click','مؤشر على ضعف التفاعل، بس لوحده مايقولش السبب، وحسابه بيختلف حسب الأداة.'],
+  ['lumi','وCVR معدل التحويل: 40 سجلوا من 200 زائر يعني 20%.'],
+  ['noor','ياه! دلوقتي الأرقام بقت بتتكلم.']]},
+ {title:'الفصل 5: عين الخبير',cast:['click','salma'],lines:[
+  ['click','الخبير بيراجع الواجهة بمبادئ إرشادية، وده شكل من التقييم النوعي.'],
+  ['salma','وأنا برفع ملف، شريط التحميل طمّني!'],
+  ['click','ده وضوح حالة النظام.'],
+  ['click','ولو خانة العمر مابتقبلش حروف، ده منع الأخطاء.'],
+  ['salma','وزرار الدخول شكله واحد في كل الصفحات.. ده الاتساق!']]},
+ {title:'الفصل الأخير: المكتبة كسبت!',cast:['noor','salma'],lines:[
+  ['noor','صلّحنا الزرار والمكتبة بدأت تبيع! 🎉'],
+  ['salma','وبقيت ألاقي الكتاب وأشتريه بسهولة.'],
+  ['lumi','والنوعي والكمي بيكمّلوا بعض: واحد يقول «ليه» والتاني «كام».'],
+  ['click','دورك يا بطل! حل التحدي النهائي وخد الكأس 🏆']]}
+];
+
+/* ===== تشغيل المسرح ===== */
+const stageW=new World(document.getElementById('stage')),heroW=new World(document.getElementById('heroStage'));
+let scene=0,line=0,typed=0,auto=false,waited=0,sceneStart=0,mood=null,moodUntil=0,voiceOn=false,now=0,confetti=[];
+const $=id=>document.getElementById(id);
+function setScene(n){scene=n;sceneStart=now;auto=false;mood=null;moodUntil=0;stageW.drag=0;$('play').textContent='▶ شغّل القصة';$('sceneTitle').textContent=STORY[n].title;setLine(0,false)}
+function setLine(i,speak=true){const L=STORY[scene].lines;line=Math.max(0,Math.min(L.length-1,i));typed=REDUCED?999:0;waited=0;
+ const[who,text]=L[line];$('who').textContent=CAST[who].name;$('full').textContent=text;$('say').textContent=REDUCED?text:'';
+ $('count').textContent=(line+1)+' / '+L.length;$('back').disabled=line===0;$('fwd').disabled=line===L.length-1;
+ speechStop();if(speak&&voiceOn)say(who,text)}
+function speechStop(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+function arabicVoice(){return speechSynthesis.getVoices().find(v=>v.lang.startsWith('ar'))}
+function say(who,text){const u=new SpeechSynthesisUtterance(text.replace(/[\u{1F300}-\u{1FAFF}]/gu,''));u.lang='ar-EG';u.pitch=CAST[who].pitch;const v=arabicVoice();if(v)u.voice=v;speechSynthesis.speak(u)}
+$('back').onclick=()=>{auto=false;$('play').textContent='▶ شغّل القصة';setLine(line-1)};
+$('fwd').onclick=()=>{auto=false;$('play').textContent='▶ شغّل القصة';setLine(line+1)};
+$('play').onclick=()=>{auto=!auto;$('play').textContent=auto?'⏸ إيقاف':'▶ شغّل القصة';if(auto)setLine(line===STORY[scene].lines.length-1?0:line)};
+$('voice').onclick=()=>{if(!('speechSynthesis'in window))return toast('المتصفح لا يدعم القراءة بالصوت');voiceOn=!voiceOn;$('voice').textContent=voiceOn?'🔊 الصوت شغال':'🔇 الصوت مقفول';
+ if(voiceOn){if(!arabicVoice())toast('لو مسمعتش صوت، ثبّت صوت عربي على جهازك');setLine(line)}else speechStop()};
+let toastTimer;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),3000)}
+function react(ok){auto=false;$('play').textContent='▶ شغّل القصة';mood=ok?'happy':'sad';moodUntil=now+2.8;toast(ok?'🎉 برافو! الشخصيات بتحتفل بيك':'💡 ولا يهمك، راجع التوضيح');if(ok)burst(70)}
+function burst(n){if(REDUCED)return;for(let i=0;i<n;i++)confetti.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*11,vy:-Math.random()*11-3,c:['#ff6fae','#4ac9dc','#ffd45c','#48c99a','#7657e8'][i%5],a:Math.random()*6,life:100})}
+const fx=$('fx'),fc=fx.getContext('2d');
+
+let last=0;
+function frame(ms){requestAnimationFrame(frame);now=ms/1000;const dt=Math.min(.1,now-last);last=now;const t=now-sceneStart;
+ const S=STORY[scene],[who,text]=S.lines[line];
+ if(typed<text.length){typed+=dt*32;$('say').textContent=text.slice(0,Math.floor(typed))}
+ else if(auto){const speaking=voiceOn&&speechSynthesis.speaking;if(!speaking)waited+=dt;if(waited>1.8){if(line<S.lines.length-1)setLine(line+1);else{auto=false;$('play').textContent='↻ عيد القصة'}}}
+ const talking=typed<text.length||(voiceOn&&'speechSynthesis'in window&&speechSynthesis.speaking);
+ if(stageW.visible){const W=stageW;W.begin(t,520,310,115);W.floor(0,265,'#ded6ff');W.floor(1,190,'#ece7ff');
+  SETS[scene](W,t);
+  const ids=[...S.cast];if(!ids.includes(who))ids[1]=who;
+  ids.forEach((id,i)=>{const side=i?1:-1,enter=REDUCED?1:Math.min(1,t/1.2),x=side*(182+(1-enter)*170);
+   const happy=moodUntil>now&&mood==='happy';
+   character(W,id,x,35,-side*.35,now,{talk:id===who&&talking&&!happy,happy:happy||(scene===5&&line===0&&Math.sin(now*2)>0),sad:(moodUntil>now&&mood==='sad')||(scene===0&&id==='noor'&&line===0)||(scene===1&&id==='salma'&&line===0),walk:enter<1})});
+  W.flush()}
+ if(heroW.visible){const W=heroW;W.begin(now,330,300,120);W.floor(0,160,'#ffffff33');
+  character(W,'lumi',-68,0,.3,now,{talk:false,happy:now%7>5.8});character(W,'click',72,0,-.3,now,{talk:now%7<2.5});
+  W.flush()}
+ if(fx.width!==innerWidth||fx.height!==innerHeight){fx.width=innerWidth;fx.height=innerHeight}
+ fc.clearRect(0,0,fx.width,fx.height);confetti=confetti.filter(p=>p.life-->0);
+ for(const p of confetti){p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.a+=.2;fc.fillStyle=p.c;fc.fillRect(p.x,p.y,9,9*Math.abs(Math.cos(p.a))+2)}
+}
+go(0);requestAnimationFrame(frame);
+</script>
+</body></html>
