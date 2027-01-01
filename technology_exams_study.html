@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ذاكر وامتحن — امتحانات التكنولوجيا</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--bg:#fff8ed;--card:#fff;--ink:#242044;--muted:#77738f;--blue:#6554e8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 8% 12%,#ffe4ef 0,transparent 22%),radial-gradient(circle at 94% 35%,#dff9ff 0,transparent 24%),var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.9}
+header{background:linear-gradient(135deg,#5948d8,#8166ef 48%,#fa78a5);color:#fff;text-align:center;padding:28px 16px 32px;border-radius:0 0 38px 38px}
+header h1{margin:0;font-size:clamp(23px,4vw,36px);font-weight:900}header p{margin:4px 0 0}
+main{max-width:900px;margin:22px auto;padding:0 12px}
+.panel,.question{background:var(--card);border:2px solid #f0eaff;border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px #5542a00f}
+h2,h3{margin:0 0 8px;font-weight:900}h2{font-size:21px}h3{font-size:17px;color:#5142b9}
+button{border:0;border-radius:13px;padding:9px 15px;font:inherit;font-weight:800;cursor:pointer;background:#f0edff;color:#5142b9}
+button:hover:not(:disabled){filter:brightness(.96)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ff9f43;outline-offset:2px}
+.primary{background:linear-gradient(135deg,#6554e8,#9275f6);color:#fff}
+.warm{background:#fff0d6;color:#865a00}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.tabs button.on{background:linear-gradient(135deg,#6554e8,#9275f6);color:#fff}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stages button{padding:13px;background:#fff;border:2px solid #e8e2fb;font-size:16px}
+.stages button.on{background:#242044;border-color:#242044;color:#fff}
+.meta{color:var(--muted);font-size:14px}
+.progress{height:11px;background:#eeeafa;border-radius:20px;overflow:hidden;margin-top:10px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#54d6b0,#6554e8,#ff7ca8);transition:.3s}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chips button{direction:ltr;font-size:13px;padding:5px 11px}
+.chips button.seen{background:#e3f8ef;color:#11664a}
+.chips button.on{background:#6554e8;color:#fff}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}
+.defbox{background:#f3f1ff;border-left:6px solid #6554e8;border-radius:14px;padding:12px 16px;margin:10px 0}
+.defbox .term{font-size:22px;font-weight:900;color:#5142b9}.defbox p{margin:4px 0 0;font-size:17px}
+.arbox{background:#fff7e3;border-right:6px solid #ffd166;border-radius:14px;padding:12px 16px;margin:10px 0}
+.stage{background:linear-gradient(#dff6ff 0 62%,#ffe8bd 62%);border:2px solid #cfeaf5;border-radius:20px;padding:12px}
+.actors{display:flex;justify-content:space-between;align-items:flex-end;max-width:520px;margin:auto}
+.actor{text-align:center;width:130px;font-weight:900;transition:transform .25s}
+.actor svg{width:100%;height:auto;display:block;animation:bob 3.2s ease-in-out infinite}
+.actor.speaking{transform:scale(1.12)}
+.actor.speaking .mouth{animation:talk .28s ease-in-out infinite alternate}
+.actor.speaking .arm{animation:wave .6s ease-in-out infinite alternate}
+.mouth{transform-box:fill-box;transform-origin:center}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+.arm{transform-box:fill-box;transform-origin:top center}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1.15)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes wave{to{transform:rotate(22deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.dialog{display:flex;flex-direction:column;gap:9px;margin-top:12px;min-height:60px}
+.bubble{max-width:86%;background:#fff;border:2px solid #cfc5ff;border-radius:18px;padding:8px 14px;animation:pop .3s ease;font-weight:600}
+.bubble b{display:block;font-size:12px;color:#6554e8}
+.bubble.a{align-self:flex-start;border-bottom-right-radius:4px}
+.bubble.b{align-self:flex-end;border-color:#ffc0d3;border-bottom-left-radius:4px}.bubble.b b{color:#d6336c}
+.qhead{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{background:#fff0d6;color:#9b6500;border-radius:20px;padding:3px 12px;font-size:12px;font-weight:800}
+.prompt{font-size:17px;margin:10px 0}.prompt b{text-decoration:underline;text-underline-offset:4px;color:#c2255c}
+input[type=text]{width:100%;padding:11px 13px;border:2px solid #e8e2fb;border-radius:13px;font:inherit;direction:ltr;text-align:left}
+.options label{display:inline-flex;gap:7px;align-items:center;background:#f8f6ff;border:2px solid #e9e3ff;border-radius:12px;padding:8px 15px;font-weight:700;cursor:pointer}
+.feedback{margin-top:12px;padding:13px 15px;border-radius:15px;animation:pop .25s ease}
+.feedback.good{background:#eafff5;border:2px solid #a5ebcc}.feedback.bad{background:#fff3f5;border:2px solid #ffc4cf}
+.compare{background:#fff;border-radius:12px;padding:8px 12px;margin:8px 0}
+.compare del{color:#c2255c}.compare ins{color:#11664a;font-weight:900;text-decoration:none}
+.explain{background:#fff;border-radius:12px;padding:8px 12px;margin:8px 0}
+.warn{color:#c2255c;font-weight:800;font-size:14px}
+details summary{cursor:pointer;font-weight:900;font-size:18px}
+details h3{margin-top:16px}code{background:#eee9ff;padding:1px 6px;border-radius:6px}
+@media(max-width:600px){.actor{width:100px}.panel,.question{padding:13px}.bubble{max-width:95%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.match{display:grid;grid-template-columns:1fr 2fr;gap:10px;align-items:start;direction:ltr}
+.match div{display:flex;flex-direction:column;gap:8px}
+.match button{text-align:left;border:2px solid #ddd5ff;font-size:14px}
+.match button.sel{background:#6554e8;color:#fff}.match button.done{background:#e3f8ef;border-color:#a5ebcc;color:#11664a;opacity:1}
+.match button.no{background:#ffe3e8;border-color:#ff9fb2}
+.timer{font-size:26px;font-weight:900;direction:ltr}.timer.low{color:#c2255c}
+</style>
+</head>
+<body>
+<header><h1>🚀 ذاكر الأول… وبعدين امتحن</h1><p>سلمى وزيكو هيحكولك كل تعريف بحكاية من حياتنا</p></header>
+<main>
+<section class="panel">
+  <h2>١) اختار امتحان المحافظة</h2>
+  <div class="row tabs" id="tabs"></div>
+</section>
+<div class="stages">
+  <button data-stage="study">📖 ذاكر التعريفات</button>
+  <button data-stage="game">🧩 لعبة التوصيل</button>
+  <button data-stage="exam">✏️ حل الامتحان</button>
+  <button data-stage="challenge">⏱️ تحدي بالوقت</button>
+  <button data-stage="mistakes">🎯 غلطاتي <span id="wrongCount"></span></button>
+</div>
+<div id="view"></div>
+<details class="panel">
+  <summary>📝 ملخص الحفظ السريع (مراجعة ليلة الامتحان)</summary>
+  <h3>1) الذكاء الاصطناعي والبيانات</h3>
+<ul>
+<li><b>Data (البيانات):</b> المادة الخام للذكاء الاصطناعي؛ يتعلم منها النموذج ويستخرج الأنماط.</li>
+<li><b>Big Data (البيانات الضخمة):</b> كميات كبيرة ومتنوعة وسريعة التولّد، وقد تشمل بيانات مالية وتجارية وفيديوهات ونصوصًا.</li>
+<li><b>Data Cleaning (تنظيف البيانات):</b> اكتشاف الأخطاء والتكرار والبيانات غير الصحيحة ومعالجتها أو إزالتها.</li>
+<li><b>Veracity (موثوقية البيانات):</b> مدى دقة البيانات وجودتها وإمكانية الاعتماد عليها.</li>
+<li><b>Velocity (سرعة البيانات):</b> السرعة التي يتم بها إنشاء البيانات وتدفّقها.</li>
+<li><b>Predictive Analytics (التحليلات التنبؤية):</b> استخدام البيانات للتنبؤ بما قد يحدث مستقبلًا.</li>
+<li><b>Computer Vision (الرؤية الحاسوبية):</b> تمكّن الحاسوب من فهم الصور والفيديو؛ لذلك تعتمد على بيانات مرئية، وليس على النصوص وحدها.</li>
+<li>نماذج الذكاء الاصطناعي مثل GPT تحتاج إلى كميات ضخمة من البيانات للتدريب والتعلّم، ولا تقتصر البيانات على الفيديو.</li>
+</ul>
+<h3>2) AI وIoT</h3>
+<ul>
+<li><b>AI (Artificial Intelligence):</b> الذكاء الاصطناعي؛ مجال ينشئ أنظمة وخوارزميات تحاكي بعض قدرات الذكاء البشري.</li>
+<li><b>IoT (Internet of Things):</b> إنترنت الأشياء؛ أجهزة متصلة بالإنترنت تتبادل البيانات، مثل أجهزة المنزل الذكي.</li>
+<li>مثال المنزل الذكي: يمكن للنظام تشغيل التكييف قبل وصولك اعتمادًا على إعدادات أو بيانات وتوقعات.</li>
+<li>الأنظمة الذكية المترابطة تستطيع تنفيذ إجراءات تلقائيًا، ولا تحتاج إلى تدخل الإنسان للتحكم في كل إجراء.</li>
+</ul>
+<h3>3) تصميم المواقع وتجربة المستخدم</h3>
+<ul>
+<li><b>HTML:</b> لغة وصف/بناء محتوى وهيكل صفحات الويب.</li>
+<li><b>CSS:</b> لغة تنسيق شكل صفحات الويب، مثل الألوان والخطوط والمسافات والتخطيط.</li>
+<li><b>External CSS:</b> ملف CSS خارجي، ويتم ربطه بصفحة HTML باستخدام الوسم <code>&lt;link&gt;</code>.</li>
+<li><b>Internal CSS:</b> تنسيق داخلي داخل صفحة HTML؛ مناسب غالبًا لصفحة واحدة، وليس الخيار الأفضل لتوحيد تنسيق موقع كبير.</li>
+<li><b>UI (User Interface):</b> واجهة المستخدم؛ الشكل والعناصر المرئية التي يتعامل معها المستخدم، وجاذبيتها تؤثر في الانطباع الأول.</li>
+<li><b>UX (User Experience):</b> تجربة المستخدم؛ إحساس المستخدم وتجربته أثناء استخدام الموقع أو التطبيق، ومنها سهولة الاستخدام والوضوح والراحة.</li>
+<li><b>Consistency (الاتساق):</b> الحفاظ على أسلوب موحّد عبر صفحات الموقع؛ يساعد المستخدم ولا يربكه.</li>
+<li>سهولة الاستخدام تؤثر في رضا المستخدم. كما أن عرض المعلومات بطريقة سهلة الفهم يُسمّى الوضوح أو <b>Clarity</b>، وليس الاتساق.</li>
+</ul>
+<h3>4) الأمن السيبراني والبرمجيات الخبيثة</h3>
+<ul>
+<li><b>Ransomware (برمجية الفدية):</b> نوع من البرمجيات الخبيثة يشفر الملفات ويطلب فدية مقابل استعادتها.</li>
+<li><b>Phishing (التصيد الاحتيالي):</b> خداع المستخدم برسالة أو موقع مزيف للحصول على معلوماته الحساسة.</li>
+<li><b>Baiting (الهجوم بالطُعم):</b> إغراء الضحية بشيء جذاب يحتوي على برمجية خبيثة أو يقود إليها.</li>
+<li><b>Social Engineering (الهندسة الاجتماعية):</b> التلاعب بالأشخاص وخداعهم بدلًا من اختراق الأجهزة مباشرة؛ ويُعبّر عنها أحيانًا بأنها «اختراق للعقل لا للبرنامج».</li>
+<li><b>DoS (حجب الخدمة):</b> هجوم يجعل الموقع أو الخدمة غير متاحة للمستخدمين.</li>
+<li>الفيروس نوع من البرمجيات الخبيثة، لكنه ليس مرادفًا للهندسة الاجتماعية أو التصيد.</li>
+</ul>
+<h3>5) إنشاء المواقع بالذكاء الاصطناعي</h3>
+<ul>
+<li><b>AI Website Builder / AI Website Generator:</b> أداة تستخدم الذكاء الاصطناعي للمساعدة في إنشاء المواقع.</li>
+<li><b>Prompt (الأمر/الموجّه):</b> التعليمات النصية التي يكتبها المستخدم لأداة الذكاء الاصطناعي لتوليد الموقع أو المحتوى المطلوب.</li>
+</ul>
+<div class="panel">
+<h3>اختصارات سريعة للحفظ</h3>
+<p><b>HTML = المحتوى والهيكل</b> — <b>CSS = الشكل والتنسيق</b> — <b>UI = الواجهة المرئية</b> — <b>UX = تجربة الاستخدام</b></p>
+<p><b>AI = ذكاء اصطناعي</b> — <b>IoT = أجهزة متصلة تتبادل البيانات</b> — <b>Data = المادة الخام</b> — <b>Ransomware = تشفير الملفات وطلب فدية</b></p>
+<p><b>Veracity = الموثوقية</b> — <b>Velocity = السرعة</b> — <b>Prompt = تعليمات للأداة</b></p>
+</div>
+
+</details>
+</main>
+<script>
+const exams=[
+{title:"امتحان 7 — العبور (8)",items:[
+["tf","Keeping the same style across all pages of the website confuses the user.","F","الاتساق في شكل الصفحات يجعل الموقع مألوفًا وأسهل في الاستخدام، ولا يسبب الارتباك."],
+["tf","Ease of use does not affect user satisfaction with the digital product.","F","سهولة الاستخدام عامل مهم في رضا المستخدم؛ كلما كان المنتج أسهل وأوضح تحسنت التجربة."],
+["tf","Advanced AI applications include predictive analytics and computer vision.","T","التحليلات التنبؤية والرؤية الحاسوبية من تطبيقات الذكاء الاصطناعي المتقدمة."],
+["tf","E-commerce platforms rely on big data to understand customer behavior.","T","منصات التجارة الإلكترونية تحلل البيانات الضخمة لفهم سلوك العملاء وتفضيلاتهم."],
+["text","Computer vision applications rely on massive datasets of <b>text</b>.","images;image data;visual data","الرؤية الحاسوبية تتعامل مع الصور والفيديو، لذلك تعتمد على بيانات مرئية وليس النصوص وحدها."],
+["text","Removing errors and duplication is called <b>data storage</b>.","data cleaning;تنظيف البيانات","إزالة الأخطاء والتكرار وتصحيح البيانات غير الصحيحة هي عملية تنظيف البيانات، أما التخزين فهو حفظ البيانات."],
+["text","<b>IoT</b> creates algorithms that mimic human intelligence.","AI;artificial intelligence;الذكاء الاصطناعي","الذكاء الاصطناعي هو المجال الذي يطوّر خوارزميات تحاكي بعض قدرات الإنسان. إنترنت الأشياء يربط الأجهزة لتبادل البيانات."],
+["text","<b>UI</b> is considering how people use the application or website.","UX;user experience;تجربة المستخدم","UX تهتم بتجربة الشخص أثناء الاستخدام وسهولة التعامل. UI تهتم بالواجهة والعناصر المرئية."],
+["term","It is the raw material for artificial intelligence.","Data;البيانات","البيانات هي المادة الخام التي تتعلم منها أنظمة الذكاء الاصطناعي."],
+["term","It is the language used to format the appearance of web pages.","CSS","CSS مسؤولة عن تنسيق المظهر مثل الألوان والخطوط والمسافات."],
+["term","It is a type of malware that encrypts your files.","Ransomware;ransomware attack;برمجية الفدية","برمجية الفدية تشفّر الملفات وتطلب مقابلًا لاستعادتها."],
+["term","It is the design that makes the application beautiful and attractive.","UI;User Interface;واجهة المستخدم","واجهة المستخدم هي الجزء المرئي من التطبيق، ويشمل تصميمه وشكله وعناصر التفاعل."]
+]},
+{title:"امتحان 8 — العبور (8)",items:[
+["tf","In a smart home, AI can turn on the air conditioner before you arrive.","T","يمكن للذكاء الاصطناعي الاستفادة من البيانات أو التوقعات لتشغيل أجهزة المنزل الذكي تلقائيًا."],
+["tf","An external CSS file is inserted into the HTML using the tag <code>&lt;link&gt;</code>.","T","يُستخدم الوسم link لربط ملف CSS خارجي بصفحة HTML."],
+["tf","Interconnected intelligent systems need humans to control every action.","F","الأنظمة الذكية المترابطة تستطيع تنفيذ كثير من الإجراءات تلقائيًا دون تحكم بشري في كل خطوة."],
+["tf","The visual appeal of the UI can affect the user's first impression.","T","واجهة المستخدم هي ما يراه الشخص أولًا؛ لذلك يؤثر شكلها وجاذبيتها في الانطباع الأول."],
+["text","The process of processing big data begins with <b>data cleaning</b>.","data collection;data acquisition;جمع البيانات","تبدأ دورة التعامل مع البيانات عادةً بجمعها أو الحصول عليها، ثم تنظيفها وتجهيزها وتحليلها."],
+["text","<b>Virus</b> is considered a hack of mind rather than software.","social engineering;social engineering attack;الهندسة الاجتماعية","الهندسة الاجتماعية تعتمد على خداع الأشخاص والتلاعب بهم، وليست نوعًا من البرمجيات مثل الفيروس."],
+["text","<b>UI</b> is the design that makes using the website or app easy and convenient.","UX;user experience;تجربة المستخدم","سهولة وراحة الاستخدام جزء من تجربة المستخدم UX. أما UI فهي الواجهة المرئية وعناصرها."],
+["text","<b>CSS</b> was designed to describe the content of web pages.","HTML","HTML تصف هيكل ومحتوى الصفحة، بينما CSS تتحكم في الشكل والتنسيق."],
+["term","It connects devices to the internet for sharing data.","IoT;Internet of Things;إنترنت الأشياء","إنترنت الأشياء يربط الأجهزة بالإنترنت لتبادل البيانات."],
+["term","It is a tool that uses artificial intelligence to generate websites.","AI website builder;AI website generator;website generator;website builder;AI website builders;AI website generators;منشئ المواقع بالذكاء الاصطناعي","هذه الأداة تستخدم الذكاء الاصطناعي للمساعدة في إنشاء موقع إلكتروني."],
+["term","It contains the content that appears to the user.","HTML","HTML تحدد بنية الصفحة ومحتواها مثل النصوص والعناوين والصور."],
+["term","It requires big data to operate and learn.","AI;artificial intelligence;الذكاء الاصطناعي","تحتاج تطبيقات ونماذج الذكاء الاصطناعي إلى بيانات كثيرة للتدريب والتعلم."]
+]},
+{title:"امتحان 9 — القليوبية (A)",items:[
+["tf","Veracity refers to the reliability and quality of data.","T","Veracity تعني مدى موثوقية البيانات وجودتها ودقتها."],
+["tf","Data cleaning means dealing with duplicate errors or incorrect data.","T","تنظيف البيانات يتضمن معالجة البيانات المكررة والأخطاء والقيم غير الصحيحة."],
+["tf","Ease of use does not affect user satisfaction with the digital product.","F","سهولة الاستخدام تؤثر مباشرةً في رضا المستخدم وتجربته."],
+["tf","IoT contain devices that can perform tasks similar to humans.","F","إنترنت الأشياء يربط الأجهزة لتبادل البيانات. محاكاة بعض قدرات الإنسان ترتبط بالذكاء الاصطناعي."],
+["text","<b>AI</b> connects devices to the internet for sharing data.","IoT;Internet of Things;إنترنت الأشياء","إنترنت الأشياء هو الذي يربط الأجهزة بالإنترنت. AI يعني الذكاء الاصطناعي."],
+["text","<b>Phishing attacks</b> make websites stop working.","DoS;DoS attacks;denial of service;denial of service attacks;هجمات حجب الخدمة","هجمات حجب الخدمة تهدف إلى تعطيل الموقع أو جعله غير متاح. التصيد يهدف غالبًا إلى خداع المستخدم وسرقة بياناته."],
+["text","AI models like GPT need huge amounts of <b>video data</b>.","data;training data;text data;بيانات;بيانات التدريب","نماذج الذكاء الاصطناعي تحتاج كميات كبيرة من بيانات التدريب، وقد تكون نصوصًا أو صورًا أو أنواعًا أخرى حسب النموذج."],
+["text","<b>UX</b> focuses on design and appearance.","UI;user interface;واجهة المستخدم","UI تركز على الواجهة المرئية والتصميم، بينما UX تركز على التجربة الكاملة وسهولة الاستخدام."],
+["term","It is the language used to format the appearance of web pages.","CSS","CSS تنسق مظهر صفحات الويب."],
+["term","They are the text commands written for the AI tool to create websites.","Prompts;prompt;الأوامر النصية;الموجّهات","Prompts هي التعليمات التي يكتبها المستخدم ليحدد ما يريد من أداة الذكاء الاصطناعي."],
+["term","It is the raw material for artificial intelligence.","Data;البيانات","البيانات هي الأساس الذي يعتمد عليه الذكاء الاصطناعي في التعلم."],
+["term","It is a type of malware that encrypts your files.","Ransomware;ransomware attack;برمجية الفدية","برمجية الفدية تشفر الملفات وتطلب فدية."]
+]},
+{title:"امتحان 10 — القليوبية (B)",items:[
+["tf","Financial data is not considered big data.","F","البيانات المالية يمكن أن تكون جزءًا من البيانات الضخمة؛ نوع البيانات لا يمنع اعتبارها Big Data."],
+["tf","Information extraction takes place before data analysis.","T","في هذا التسلسل التعليمي تُجهّز البيانات وتُستخرج المعلومات اللازمة قبل تحليل النتائج."],
+["tf","Internal CSS is best used on large websites to standardize formatting.","F","في المواقع الكبيرة يُفضّل غالبًا CSS الخارجي؛ لأنه يوحّد التنسيق عبر صفحات متعددة ويسهّل صيانته."],
+["tf","The visual appeal of the UI can affect the user's first impression.","T","المستخدم يرى الواجهة أولًا، لذلك يؤثر مظهر UI في انطباعه الأول."],
+["text","<b>Phishing</b> occurs when the attacker offers the victim something attractive containing malware.","Baiting;baiting attack;baiting attacks;الهجوم بالطعم","وصف تقديم شيء جذاب يحتوي على برمجية خبيثة هو Baiting. التصيد Phishing يعتمد على رسائل أو صفحات مزيفة لخداع المستخدم."],
+["text","<b>IoT</b> is a branch of information systems science that creates algorithms that mimic humans.","AI;artificial intelligence;الذكاء الاصطناعي","الذكاء الاصطناعي هو الذي يطوّر خوارزميات تحاكي قدرات بشرية. IoT يربط الأجهزة."],
+["text","<b>Gmail platforms</b> rely on big data to understand customer behavior and adjust prices.","e-commerce platforms;e-commerce;التجارة الإلكترونية;منصات التجارة الإلكترونية","منصات التجارة الإلكترونية تستخدم البيانات لفهم سلوك العملاء وقد تضبط العروض والأسعار وفقًا للتحليل."],
+["text","<b>Consistency</b> means presenting information in an easy-to-understand way.","Clarity;وضوح المعلومات;الوضوح","Clarity تعني تقديم المعلومات بوضوح وسهولة فهم. Consistency تعني الاتساق وتوحيد الأسلوب."],
+["term","It is a tool that uses artificial intelligence to generate websites.","AI website builder;AI website generator;website generator;website builder;AI website builders;AI website generators;منشئ المواقع بالذكاء الاصطناعي","منشئ المواقع بالذكاء الاصطناعي أداة تولّد مواقع أو تساعد في إنشائها."],
+["term","It is the language used to describe the content of web pages.","HTML","HTML تصف هيكل ومحتوى صفحات الويب."],
+["term","It refers to the speed at which data is generated.","Velocity;سرعة البيانات","Velocity هي سرعة توليد البيانات وتدفقها."],
+["term","They contain devices connected to the internet to exchange data.","IoT;Internet of Things;إنترنت الأشياء","إنترنت الأشياء يتكون من أجهزة متصلة بالإنترنت وتتبادل البيانات."]
+]}
+];
+const D={"data": {"term": "Data", "name": "البيانات", "en": "Data is raw facts such as numbers, text, images and sounds. It is the raw material for artificial intelligence.", "ar": "البيانات هي المعلومات الخام اللي الذكاء الاصطناعي بيتعلم منها.", "story": [["z", "يا سلمى، أمي بتعمل كشري يجنن، من غير عدس ولا رز تعمل إيه؟"], ["s", "ولا حاجة! دي الخامات. والذكاء الاصطناعي كمان ليه خامات."], ["z", "خاماته إيه؟ بصل محمر؟"], ["s", "يا ابني خاماته الـ Data: صور وأرقام وكلام وأصوات."], ["z", "آه، يعني من غير Data مفيش طبخة!"]]}, "bigdata": {"term": "Big Data", "name": "البيانات الضخمة", "en": "Big Data is very large, varied and fast-growing data that traditional tools cannot handle easily.", "ar": "بيانات حجمها كبير جدًا، ومتنوعة (فلوس، فيديو، كلام)، وبتزيد بسرعة.", "story": [["s", "تخيل دفتر البقال عم حسن، فيه حساب الشارع كله."], ["z", "ماشي، دفتر صغير وبيتقري."], ["s", "طب لو دفتر فيه كل عمليات الشرا في مصر، كل ثانية؟"], ["z", "يبقى عم حسن هيقفل المحل ويهاجر!"], ["s", "أهي دي Big Data: كتير ومتنوعة وسريعة، والبيانات المالية منها كمان."]]}, "collection": {"term": "Data Collection", "name": "جمع البيانات", "en": "Data collection is gathering data from different sources. It is the first step in processing big data.", "ar": "أول خطوة: نلمّ البيانات من مصادرها قبل ما ننضفها أو نحللها.", "story": [["z", "أنا هبدأ أنضف الملوخية."], ["s", "هي فين الملوخية أصلًا؟"], ["z", "لسه ما اشتريتهاش..."], ["s", "يبقى أول خطوة تجيبها! وكده البيانات: Data Collection الأول، وبعدين التنظيف."]]}, "cleaning": {"term": "Data Cleaning", "name": "تنظيف البيانات", "en": "Data cleaning is finding and fixing or removing errors, duplicates and incorrect data.", "ar": "تنظيف البيانات = نشيل المتكرر ونصلح الغلط.", "story": [["s", "ماما قالتلي نقّي الرز قبل الطبخ."], ["z", "ليه؟ هو الرز وحش؟"], ["s", "فيه طوبة صغيرة وشوية سوس. لو سبتهم الأكلة تبوظ."], ["z", "والبيانات كمان فيها طوب؟"], ["s", "آه: اسم متكرر مرتين، وواحد عمره مكتوب 500 سنة. ننضفهم، ودي Data Cleaning."]]}, "extraction": {"term": "Information Extraction", "name": "استخراج المعلومات", "en": "Information extraction is pulling useful information out of prepared data.", "ar": "إننا نطلّع المعلومة المفيدة من وسط كوم البيانات. في ترتيب امتحانك: بتيجي قبل تحليل البيانات.", "story": [["z", "معايا 200 رسالة في جروب الفصل، وعايز ميعاد الامتحان بس."], ["s", "يبقى تطلّع المعلومة المهمة من وسط الرغي."], ["z", "لقيتها: الامتحان يوم الحد!"], ["s", "برافو، عملت Information Extraction. وبعدها نحلل: هل الوقت يكفي المذاكرة؟"]]}, "veracity": {"term": "Veracity", "name": "موثوقية البيانات", "en": "Veracity is how accurate, reliable and high-quality the data is.", "ar": "قد إيه نقدر نثق في البيانات ونعتمد عليها.", "story": [["z", "سمعت من واحد، سمع من واحد، إن مفيش امتحان بكرة!"], ["s", "والواحد ده مين؟"], ["z", "معرفش... بس شكله واثق."], ["s", "يا زيكو المعلومة دي الـ Veracity بتاعتها صفر. اسأل المدرسة نفسها."]]}, "velocity": {"term": "Velocity", "name": "سرعة البيانات", "en": "Velocity is the speed at which data is generated and moves.", "ar": "السرعة اللي البيانات بتتولد وبتوصل بيها.", "story": [["s", "جروب العيلة يوم العيد عامل إيه؟"], ["z", "خمسين رسالة في الدقيقة! مش ملاحق."], ["s", "السرعة دي بقى اسمها Velocity."], ["z", "يبقى خالتي أسرع مصدر بيانات في مصر."]]}, "predictive": {"term": "Predictive Analytics", "name": "التحليلات التنبؤية", "en": "Predictive analytics uses past data to predict what may happen in the future.", "ar": "نستخدم اللي حصل قبل كده عشان نتوقع اللي هيحصل.", "story": [["z", "بتاع العصير جاب تلج زيادة النهارده، عرف منين إن الدنيا هتزحم؟"], ["s", "من اللي فات: كل ما الجو يبقى حر، البيع يزيد."], ["z", "يعني بيقرا الفنجان؟"], ["s", "لأ، بيقرا البيانات ويتوقع. دي Predictive Analytics."]]}, "cv": {"term": "Computer Vision", "name": "الرؤية الحاسوبية", "en": "Computer vision lets computers understand images and videos. It needs large amounts of visual data.", "ar": "بتخلي الكمبيوتر «يشوف» ويفهم الصور والفيديو، فمحتاجة صور مش نصوص بس.", "story": [["s", "لما الموبايل يجمّع كل صورك في ألبوم لوحده، عرف وشك إزاي؟"], ["z", "يمكن قريت له اسمي؟"], ["s", "لأ، اتعلم من صور كتير جدًا."], ["z", "يعني الكمبيوتر بقى له عينين!"], ["s", "بالظبط، Computer Vision، وأكلها صور وفيديوهات."]]}, "ai": {"term": "AI", "name": "الذكاء الاصطناعي", "en": "Artificial Intelligence creates systems and algorithms that mimic human intelligence. It needs a lot of data to learn.", "ar": "أنظمة بتقلد بعض قدرات عقل الإنسان: تفهم وتتعلم وتقرر. ومحتاجة بيانات كتير للتدريب.", "story": [["z", "أنا كتبت للموبايل سؤال، رد عليا كأنه مدرس!"], ["s", "ده AI، بيقلد حاجة من ذكاء الإنسان."], ["z", "طب اتعلم فين؟ أخد دروس؟"], ["s", "اتدرب على كمية بيانات ضخمة: كلام وصور وغيرهم."], ["z", "يعني ذاكر أكتر مني بشوية."]]}, "iot": {"term": "IoT", "name": "إنترنت الأشياء", "en": "The Internet of Things is devices connected to the internet to collect and exchange data.", "ar": "أجهزة حواليك متوصلة بالنت وبتبعت وتستقبل بيانات.", "story": [["s", "الغسالة عند عمتي بعتت لها رسالة إنها خلصت."], ["z", "الغسالة معاها رصيد؟!"], ["s", "متوصلة بالنت، وبتتبادل بيانات. دي IoT."], ["z", "طب وهي بتفكر؟"], ["s", "التوصيل وتبادل البيانات IoT، أما التفكير والتقليد فده AI."]]}, "smart": {"term": "Smart Interconnected Systems", "name": "الأنظمة الذكية المترابطة", "en": "Smart connected systems use AI and IoT to perform actions automatically, without human control of every step.", "ar": "الأجهزة المتصلة + الذكاء الاصطناعي = حاجات تتعمل لوحدها، زي التكييف يشتغل قبل ما توصل.", "story": [["z", "نفسي أرجع من الدرس ألاقي الأوضة ساقعة."], ["s", "في البيت الذكي، النظام يعرف ميعاد رجوعك ويشغل التكييف قبلها."], ["z", "من غير ما حد يدوس زرار؟"], ["s", "أيوه، مش محتاج إنسان يتحكم في كل حركة."], ["z", "طب يذاكرلي بالمرة؟"]]}, "html": {"term": "HTML", "name": "لغة هيكل الصفحة", "en": "HTML is the language used to describe the structure and content of web pages.", "ar": "HTML بتبني هيكل الصفحة ومحتواها: العناوين والكلام والصور اللي بتظهر.", "story": [["s", "لما تبني بيت، تبدأ بإيه؟"], ["z", "بالعفش طبعًا!"], ["s", "يا زيكو! بالحيطان والأوض. ده HTML في الموقع: الهيكل والمحتوى."], ["z", "يعني العنوان والصورة والكلام؟"], ["s", "بالظبط."]]}, "css": {"term": "CSS", "name": "لغة تنسيق الصفحة", "en": "CSS is the language used to format the appearance of web pages, such as colours, fonts and layout.", "ar": "CSS مسؤولة عن الشكل: ألوان وخطوط ومسافات وترتيب.", "story": [["z", "البيت اتبنى، بس شكله طوب أحمر."], ["s", "محتاج محارة ودهان وستاير."], ["z", "وفي المواقع مين النقّاش؟"], ["s", "CSS: هي اللي بتلون وتظبط الخط والمسافات."], ["z", "HTML يبني وCSS تزوّق."]]}, "externalcss": {"term": "External CSS", "name": "ملف تنسيق خارجي", "en": "External CSS is a separate .css file linked to HTML pages with the &lt;link&gt; tag.", "ar": "ملف تنسيق لوحده، بنربطه بالصفحات بوسم <code>&lt;link&gt;</code>، وبيوحد شكل الموقع كله.", "story": [["s", "المدرسة عملت زي موحد واحد لكل الفصول."], ["z", "عشان لو غيروا اللون، يتغير عند الكل."], ["s", "وده External CSS: ملف واحد لكل الصفحات."], ["z", "وبنوصله إزاي؟"], ["s", "بوسم link."]]}, "internalcss": {"term": "Internal CSS", "name": "تنسيق داخلي", "en": "Internal CSS is written inside one HTML page. It is suitable for a single page, not for a large website.", "ar": "التنسيق مكتوب جوه الصفحة نفسها، ينفع لصفحة واحدة مش لموقع كبير.", "story": [["z", "عندي 50 صفحة، وكتبت التنسيق جوه كل واحدة."], ["s", "طب لو عايز تغير اللون؟"], ["z", "أغيره... خمسين مرة. يا نهار!"], ["s", "Internal CSS لصفحة واحدة. الموقع الكبير عايز ملف خارجي."]]}, "ui": {"term": "UI", "name": "واجهة المستخدم", "en": "User Interface is the visual design of a website or app: its screens, buttons and colours. It makes the app attractive.", "ar": "UI = اللي عينك شايفاه: الشكل والزراير والألوان، وبيأثر على أول انطباع.", "story": [["s", "دخلت محل عصير واجهته منورة ونضيفة."], ["z", "شكله حلو من برة، يبقى أدخل."], ["s", "أهو ده أول انطباع. في التطبيقات اسمه UI."], ["z", "الألوان والزراير؟"], ["s", "أيوه، كل اللي بتشوفه."]]}, "ux": {"term": "UX", "name": "تجربة المستخدم", "en": "User Experience is how people feel while using an app or website: how easy, comfortable and useful it is.", "ar": "UX = إحساسك وإنت بتستخدم: سهل ولا يعقّد؟", "story": [["z", "المحل الحلو ده، وقفت ساعة في الطابور ومحدش فاهم الطلبات!"], ["s", "يبقى الواجهة حلوة، بس التجربة وحشة."], ["z", "والتجربة دي اسمها إيه؟"], ["s", "UX. خليك فاكر: UI شكله إيه، وUX عامل معاك إيه."]]}, "ease": {"term": "Ease of Use", "name": "سهولة الاستخدام", "en": "Ease of use means users can reach what they want quickly and without confusion. It affects user satisfaction.", "ar": "كل ما المنتج أسهل، المستخدم يبقى راضي أكتر. دي جزء من UX.", "story": [["s", "تيتة مسحت تطبيق البنك ليه؟"], ["z", "قالت: دوخت ومعرفتش أوصل لحاجة."], ["s", "يبقى سهولة الاستخدام بتأثر على الرضا."], ["z", "طبعًا، دي دعت على المبرمج."]]}, "consistency": {"term": "Consistency", "name": "الاتساق", "en": "Consistency means keeping the same style, colours and layout across all pages.", "ar": "نفس الأسلوب في كل الصفحات، فالمستخدم ما يتلخبطش.", "story": [["z", "تخيلي كل دور في المدرسة الحمام فيه علامة شكل!"], ["s", "هتتوه كل مرة."], ["z", "لكن لو نفس العلامة في كل دور؟"], ["s", "تعرفها على طول. ده Consistency: توحيد بيريّح، مش بيلخبط."]]}, "clarity": {"term": "Clarity", "name": "الوضوح", "en": "Clarity means presenting information in a simple, easy-to-understand way.", "ar": "المعلومة تتعرض بشكل بسيط ومفهوم من أول مرة.", "story": [["s", "سألت واحد على الطريق، قاللي كلام ملخبط ربع ساعة."], ["z", "وأنا سألت واحد قال: أول يمين، جنب الصيدلية."], ["s", "ده عنده Clarity."], ["z", "يعني الوضوح، مش الاتساق."]]}, "ecommerce": {"term": "E-commerce Platforms", "name": "منصات التجارة الإلكترونية", "en": "E-commerce platforms sell online and use big data to understand customer behaviour and adjust offers and prices.", "ar": "مواقع البيع أونلاين بتحلل بيانات الزباين عشان تعرض المناسب وتظبط الأسعار.", "story": [["z", "دورت على كوتشي مرة، بقى يطاردني في كل حتة!"], ["s", "المتجر بيحلل سلوكك."], ["z", "وعرف إني مفلس؟ عشان عمل خصم!"], ["s", "منصات التجارة الإلكترونية بتستخدم البيانات الضخمة في العروض والأسعار. أما Gmail فده بريد."]]}, "ransomware": {"term": "Ransomware", "name": "برمجية الفدية", "en": "Ransomware is malware that encrypts your files and demands money to restore them.", "ar": "برنامج خبيث بيقفل ملفاتك بالتشفير ويطلب فلوس.", "story": [["s", "تخيل حد قفل درج مذاكرتك بقفل."], ["z", "وقال: هات 100 جنيه وأديك المفتاح؟"], ["s", "بالظبط، بس مع ملفات الكمبيوتر. ده Ransomware."], ["z", "أعمل إيه عشان أأمّن نفسي؟"], ["s", "نسخة احتياطية، وما تفتحش ملفات مجهولة."]]}, "phishing": {"term": "Phishing", "name": "التصيد الاحتيالي", "en": "Phishing tricks users with fake messages or websites to steal sensitive information such as passwords.", "ar": "رسالة أو صفحة مزيفة عشان تسرق بياناتك.", "story": [["z", "جالي: «مبروك كسبت! دخل الباسورد»!"], ["s", "وكسبت في مسابقة إنت ما دخلتهاش؟"], ["z", "حظي حلو..."], ["s", "ده Phishing، بيصطادك زي السمكة. ما تكتبش باسوردك."]]}, "baiting": {"term": "Baiting", "name": "الهجوم بالطُعم", "en": "Baiting offers the victim something attractive, such as a free USB or file, that contains malware.", "ar": "طُعم مغري (فلاشة، لعبة مجانية) جواه برمجية خبيثة.", "story": [["z", "لقيت فلاشة مرمية مكتوب عليها «إجابات الامتحان»!"], ["s", "سيبها! حد راميها مخصوص."], ["z", "ليه؟"], ["s", "أول ما تركبها ينزل الفيروس. ده Baiting: طُعم حلو وجواه مصيبة."]]}, "social": {"term": "Social Engineering", "name": "الهندسة الاجتماعية", "en": "Social engineering manipulates people to get information. It hacks the mind rather than the software.", "ar": "خداع الإنسان نفسه بدل اختراق الجهاز: «اختراق للعقل لا للبرنامج».", "story": [["s", "واحد كلّم جدو وقال: أنا من البنك، قولي الرقم السري."], ["z", "وهكّر الموبايل؟"], ["s", "ولا لمسه! ضحك على دماغه."], ["z", "يبقى Social Engineering."], ["s", "صح، والبنك عمره ما بيطلب رقمك السري."]]}, "dos": {"term": "DoS", "name": "هجوم حجب الخدمة", "en": "A Denial of Service attack floods a website or service so that real users cannot use it.", "ar": "طلبات كتير جدًا تخلي الموقع يقع أو ما يردش.", "story": [["z", "ألف واحد وقفوا على باب الفرن ومش بيشتروا."], ["s", "والزبون الحقيقي؟"], ["z", "مش عارف يدخل خالص."], ["s", "ده DoS: يوقّفوا الخدمة بالزحمة."]]}, "builder": {"term": "AI Website Builder", "name": "منشئ المواقع بالذكاء الاصطناعي", "en": "An AI website builder (generator) is a tool that uses artificial intelligence to create websites.", "ar": "أداة بتعمل لك موقع بمساعدة الذكاء الاصطناعي.", "story": [["z", "عايز موقع لعربية الفول بتاعة عمي، ومبعرفش برمجة."], ["s", "استخدم AI Website Builder."], ["z", "هيعمل فول؟"], ["s", "هيعمل الموقع! توصفله اللي عايزه وهو يجهزه."]]}, "prompt": {"term": "Prompt", "name": "الأمر النصي", "en": "A prompt is the text command written to an AI tool to tell it what to create.", "ar": "التعليمات اللي بتكتبها للأداة عشان تعمل اللي إنت عايزه.", "story": [["s", "لما تطلب ساندوتش، بتقول إيه؟"], ["z", "فول بالزيت الحار، من غير طماطم، عيش بلدي."], ["s", "طلب واضح! للأداة اسمه Prompt."], ["z", "وكل ما أوصف أحسن، النتيجة أحسن."]]}};
+const examDefs=[["consistency", "ease", "predictive", "ecommerce", "cv", "cleaning", "ai", "ux", "data", "css", "ransomware", "ui"], ["smart", "externalcss", "ui", "collection", "social", "ux", "html", "iot", "builder", "ai"], ["veracity", "cleaning", "ease", "iot", "dos", "phishing", "ai", "ui", "css", "prompt", "data", "ransomware"], ["bigdata", "extraction", "internalcss", "ui", "baiting", "phishing", "ai", "ecommerce", "clarity", "builder", "html", "velocity", "iot"]];
+const qInfo=[[["consistency", "A consistent style makes pages familiar and easier to use; it does not confuse users."], ["ease", "The easier a product is to use, the more satisfied its users are."], ["predictive", "Predictive analytics and computer vision are both advanced applications of AI."], ["ecommerce", "Online stores analyse big data to learn what customers do and prefer."], ["cv", "Computer vision works with pictures and videos, so it needs image data, not text."], ["cleaning", "Removing errors and duplicates is cleaning. Storage only keeps the data."], ["ai", "AI creates algorithms that mimic human intelligence. IoT connects devices."], ["ux", "UX is about how people use the product. UI is about how it looks."], ["data", "AI systems learn from data, so data is their raw material."], ["css", "CSS controls colours, fonts and spacing."], ["ransomware", "Ransomware locks files by encryption and asks for money."], ["ui", "The UI is the visual part that makes an app attractive."]], [["smart", "A smart system can use data and predictions to switch devices on automatically."], ["externalcss", "The &lt;link&gt; tag connects an external CSS file to an HTML page."], ["smart", "Connected intelligent systems can act on their own without control of every step."], ["ui", "The interface is the first thing users see, so it shapes their first impression."], ["collection", "You must collect data before you can clean or analyse it."], ["social", "Social engineering tricks people's minds. A virus is software."], ["ux", "Ease and comfort during use belong to UX."], ["html", "HTML describes content and structure. CSS only styles it."], ["iot", "IoT connects devices to the internet so they can share data."], ["builder", "An AI website builder generates websites using AI."], ["html", "HTML holds the content that appears to the user."], ["ai", "AI models need big data to learn and to work well."]], [["veracity", "Veracity describes how reliable and accurate data is."], ["cleaning", "Cleaning deals with duplicated, wrong or incorrect data."], ["ease", "Ease of use directly affects user satisfaction."], ["iot", "IoT devices share data. Mimicking human abilities is the job of AI."], ["iot", "Connecting devices to the internet is IoT, not AI."], ["dos", "DoS attacks stop websites. Phishing steals information."], ["ai", "GPT learns from huge amounts of data, mainly text, not only video."], ["ui", "UI focuses on design and appearance. UX focuses on the whole experience."], ["css", "CSS formats the appearance of web pages."], ["prompt", "Prompts are the text commands given to AI tools."], ["data", "Data is what AI learns from."], ["ransomware", "Ransomware is the malware that encrypts files."]], [["bigdata", "Financial data can be big data when it is huge, varied and fast."], ["extraction", "In your course's order, information is extracted before data analysis. Check this order in your textbook."], ["internalcss", "Large websites should use external CSS, so one file styles every page."], ["ui", "Users see the UI first, so its look affects their first impression."], ["baiting", "Offering something attractive that hides malware is baiting."], ["ai", "AI creates algorithms that mimic humans. IoT connects devices."], ["ecommerce", "E-commerce platforms use big data for customer behaviour and prices. Gmail is an email service."], ["clarity", "Easy-to-understand information is clarity. Consistency is a unified style."], ["builder", "This tool is an AI website builder, also called a generator."], ["html", "HTML describes the content of web pages."], ["velocity", "Velocity is the speed of data generation."], ["iot", "IoT is made of connected devices that exchange data."]]];
+
+const $=s=>document.querySelector(s), view=$('#view');
+const STORE='tech-review-v2';
+let S={exam:0,stage:'study',def:{},seen:{},answers:{},checked:{},wrong:{},best:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(STORE))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+let timers=[];
+const stop=()=>{timers.forEach(clearTimeout);timers=[]};
+
+function kid(girl){
+  const skin='#f6c79f', hair=girl?'#4a2b29':'#2b2140', shirt=girl?'#ff7ca8':'#37b6d9';
+  return `<svg viewBox="0 0 120 150" aria-hidden="true">
+  ${girl?`<path d="M22 58Q18 8 60 10T98 58L104 104Q84 112 82 80H38Q36 112 16 104Z" fill="${hair}"/>`:''}
+  <path d="M30 150Q30 100 60 100T90 150Z" fill="${shirt}"/>
+  <path class="arm" d="M${girl?'38 112L16 132':'82 112L104 132'}" stroke="${skin}" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <circle cx="60" cy="60" r="36" fill="${skin}"/>
+  <path d="${girl?'M25 54Q30 20 62 22T96 54Q70 50 58 34Q48 52 25 54Z':'M24 52Q20 16 52 20Q66 4 80 22Q102 22 96 54Q84 36 66 38Q40 34 24 52Z'}" fill="${hair}"/>
+  ${girl?'<path d="M76 20l14-8v18zM76 20l-12-10v18z" fill="#ffd166"/>':''}
+  <g fill="#2b2140"><ellipse class="eye" cx="47" cy="62" rx="4.5" ry="6"/><ellipse class="eye" cx="73" cy="62" rx="4.5" ry="6"/></g>
+  <circle cx="37" cy="74" r="5" fill="#ff9bb0" opacity=".7"/><circle cx="83" cy="74" r="5" fill="#ff9bb0" opacity=".7"/>
+  <ellipse class="mouth" cx="60" cy="80" rx="8" ry="6" fill="#8c2f46"/>
+  </svg>`;
+}
+const NAMES={s:'سلمى',z:'زيكو'};
+
+function top_(){
+  $('#tabs').innerHTML=exams.map((e,i)=>`<button data-i="${i}" class="${i===S.exam?'on':''}">${e.title}</button>`).join('');
+  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.exam=+b.dataset.i;S.stage='study';render()});
+  document.querySelectorAll('[data-stage]').forEach(b=>b.className=b.dataset.stage===S.stage?'on':'');
+  const w=Object.keys(S.wrong).length;$('#wrongCount').textContent=w?`(${w})`:'';
+}
+function render(){stop();if(window.speechSynthesis)speechSynthesis.cancel();save();top_();({study,game,exam,challenge,mistakes}[S.stage]||study)()}
+document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{S.stage=b.dataset.stage;render()});
+
+function study(){
+  const ids=examDefs[S.exam];
+  let n=Math.min(S.def[S.exam]||0,ids.length-1);
+  const d=D[ids[n]], seen=ids.filter(id=>S.seen[id]).length;
+  view.innerHTML=`
+  <section class="panel">
+    <h2>اللي لازم تذاكره قبل ${exams[S.exam].title}</h2>
+    <div class="meta">ذاكرت ${seen} من ${ids.length} تعريف. اقرأ، اسمع الحكاية، ودوس «فهمت».</div>
+    <div class="progress"><div class="bar" style="width:${seen/ids.length*100}%"></div></div>
+    <div class="chips">${ids.map((id,i)=>`<button data-n="${i}" class="${i===n?'on':S.seen[id]?'seen':''}">${S.seen[id]?'✓ ':''}${D[id].term}</button>`).join('')}</div>
+  </section>
+  <article class="panel" id="lesson">
+    <div class="meta">تعريف ${n+1} من ${ids.length}</div>
+    <div class="defbox en" lang="en"><div class="term">${d.term}</div><p>${d.en}</p>${window.speechSynthesis?'<button id="speak">🔊 Listen</button>':''}</div>
+    <div class="arbox"><b>يعني إيه؟ (${d.name})</b><div>${d.ar}</div></div>
+    <div class="stage">
+      <div class="actors">
+        <div class="actor" id="as">${kid(true)}سلمى</div>
+        <div class="actor" id="az">${kid(false)}زيكو</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="primary" id="play">▶ احكولي الحكاية</button>
+      <button id="next">السطر اللي بعده</button>
+      <button id="all">اعرض الحكاية كلها</button>
+    </div>
+    <div class="dialog" id="dialog" aria-live="polite"></div>
+    <div class="row between" style="margin-top:14px">
+      <button id="prev" ${n===0?'disabled':''}>→ السابق</button>
+      <button class="warm" id="got">${n<ids.length-1?'فهمت ✓ اللي بعده':'فهمت ✓ يلا نحل الامتحان'}</button>
+    </div>
+  </article>`;
+  if($('#speak'))$('#speak').onclick=()=>{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance((d.term+'. '+d.en).replace(/&lt;|&gt;/g,''));u.lang='en-US';u.rate=.85;speechSynthesis.speak(u);
+  };
+  view.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.def[S.exam]=+b.dataset.n;render()});
+  let line=0;
+  const dlg=$('#dialog');
+  const quiet=()=>{$('#as').classList.remove('speaking');$('#az').classList.remove('speaking')};
+  function say(animate){
+    if(line>=d.story.length)return false;
+    const [who,text]=d.story[line++];
+    dlg.insertAdjacentHTML('beforeend',`<div class="bubble ${who==='s'?'a':'b'}"><b>${NAMES[who]}</b>${text}</div>`);
+    quiet();
+    if(animate){
+      const a=$('#a'+who);a.classList.add('speaking');
+      timers.push(setTimeout(()=>a.classList.remove('speaking'),Math.min(4000,text.length*55)));
+    }
+    return true;
+  }
+  const reset=()=>{stop();quiet();line=0;dlg.innerHTML=''};
+  $('#play').onclick=()=>{
+    reset();
+    (function go(){
+      if(!say(true))return;
+      if(line<d.story.length)timers.push(setTimeout(go,Math.max(2200,d.story[line-1][1].length*75)));
+    })();
+    $('#play').textContent='↻ احكوها تاني';
+  };
+  $('#next').onclick=()=>{stop();say(true)};
+  $('#all').onclick=()=>{reset();while(say(false));};
+  $('#prev').onclick=()=>{S.def[S.exam]=n-1;render()};
+  $('#got').onclick=()=>{
+    S.seen[ids[n]]=true;
+    if(n<ids.length-1){S.def[S.exam]=n+1;render();$('#lesson').scrollIntoView()}
+    else{S.stage='exam';render();view.scrollIntoView()}
+  };
+}
+
+function norm(s){return String(s).toLowerCase().trim().replace(/[أإآ]/g,'ا').replace(/[ًٌٍَُِّْ]/g,'').replace(/[.,،؛:'"\-]/g,'').replace(/\s+/g,' ').replace(/^(the|a|an) /,'')}
+const isCorrect=(q,v)=>q[0]==='tf'?v===q[2]:q[2].split(';').some(a=>norm(v)===norm(a));
+
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const Q_=k=>{const [ei,i]=k.split('-').map(Number);return{ei,i,q:exams[ei].items[i]}};
+const mark=(k,v)=>{if(isCorrect(Q_(k).q,v))delete S.wrong[k];else S.wrong[k]=true};
+
+function feedback(k,v,retry){
+  const {ei,i,q}=Q_(k), ok=isCorrect(q,v), info=qInfo[ei][i], d=D[info[0]];
+  const right=q[0]==='tf'?(q[2]==='T'?'True (صح)':'False (خطأ)'):q[2].split(';')[0];
+  const yours=!v?'(من غير إجابة)':q[0]==='tf'?(v==='T'?'True':'False'):esc(v);
+  let cmp='';
+  if(!ok){
+    if(q[0]==='text') cmp=`<div class="compare en">${q[1].replace(/<b>(.*?)<\/b>/,(m,w)=>`<del>${w}</del> <ins>${right}</ins>`)}</div><div>إجابتك: <bdi>${yours}</bdi></div>`;
+    else cmp=`<div class="compare">إجابتك: <del><bdi>${yours}</bdi></del><br>الصح: <ins><bdi>${right}</bdi></ins></div>`;
+  }
+  return `<div class="feedback ${ok?'good':'bad'}">
+    <b>${ok?'إجابة صحيحة ✓ برافو عليك!':'مش مظبوطة ✗ ولا يهمك، بص كده:'}</b>${cmp}
+    <div class="explain en" lang="en"><b>Why?</b> ${info[1]}</div>
+    <div class="explain"><b>ليه؟</b> ${q[3]}</div>
+    <div class="row">
+      <button data-story="${ei}|${info[0]}">📖 راجع حكاية <bdi>${d.term}</bdi></button>
+      ${!ok&&retry?`<button class="warm" data-retry="${k}">↻ جرّب تاني</button>`:''}
+    </div></div>`;
+}
+
+function card(k,n,val,locked){
+  const {q}=Q_(k);
+  const title=q[0]==='tf'?'Put (T) or (F)':q[0]==='text'?'Correct the underlined words':'Write the scientific term';
+  const tag=q[0]==='tf'?'صح أم خطأ':q[0]==='text'?'صحح الكلمة':'مصطلح علمي';
+  const field=q[0]==='tf'
+    ?`<div class="row options en">${['T','F'].map(o=>`<label><input type="radio" name="a${k}" value="${o}" ${val===o?'checked':''} ${locked?'disabled':''}> ${o==='T'?'True (صح)':'False (خطأ)'}</label>`).join('')}</div>`
+    :`<input type="text" value="${esc(val)}" aria-label="إجابة السؤال ${n}" placeholder="Write your answer in English" autocomplete="off" ${locked?'disabled':''}>`;
+  return `<div class="qhead"><h3 class="en">${n}. ${title}</h3><span class="tag">${tag}</span></div><div class="prompt en">${q[1]}</div>${field}`;
+}
+
+function wireStories(){
+  view.querySelectorAll('[data-story]').forEach(b=>b.onclick=()=>{
+    const [ei,id]=b.dataset.story.split('|');
+    S.exam=+ei;S.def[S.exam]=examDefs[S.exam].indexOf(id);S.stage='study';render();$('#lesson').scrollIntoView();
+  });
+}
+const redraw=()=>{const y=window.scrollY;render();window.scrollTo(0,y)};
+
+// answer-and-check list, used by the exam and the mistakes review
+function practice(keys,answers,checked,head){
+  view.innerHTML=head+keys.map((k,n)=>{
+    const done=!!checked[k], val=answers[k]||'';
+    return `<article class="question" data-k="${k}">${card(k,n+1,val,done)}
+      <div class="row" style="margin-top:10px"><button class="primary" data-check ${done?'disabled':''}>${done?'تم التصحيح':'تحقق من الإجابة'}</button><span class="warn" role="alert"></span></div>
+      ${done?feedback(k,val,true):''}</article>`;
+  }).join('');
+  view.querySelectorAll('.question').forEach(a=>{
+    const k=a.dataset.k, btn=a.querySelector('[data-check]');
+    a.querySelectorAll('input').forEach(x=>{
+      x.oninput=x.onchange=()=>{answers[k]=x.value;save()};
+      x.onkeydown=ev=>{if(ev.key==='Enter')btn.click()};
+    });
+    btn.onclick=()=>{
+      const v=(answers[k]||'').trim();
+      if(!v){a.querySelector('.warn').textContent='اكتب إجابتك أو اختار صح/خطأ الأول.';return}
+      answers[k]=v;checked[k]=true;mark(k,v);redraw();
+    };
+  });
+  view.querySelectorAll('[data-retry]').forEach(b=>b.onclick=()=>{delete answers[b.dataset.retry];delete checked[b.dataset.retry];redraw()});
+  wireStories();
+}
+
+function exam(){
+  const e=exams[S.exam], keys=e.items.map((q,i)=>S.exam+'-'+i);
+  const done=keys.filter(k=>S.checked[k]).length;
+  const right=keys.filter(k=>S.checked[k]&&isCorrect(Q_(k).q,S.answers[k])).length;
+  practice(keys,S.answers,S.checked,`<section class="panel">
+    <h2>${e.title}</h2>
+    <div class="row between"><div>أجبت ${done} من ${keys.length} — الصح: <b>${right}</b></div><button class="warm" id="reset">إعادة الامتحان</button></div>
+    <div class="progress"><div class="bar" style="width:${done/keys.length*100}%"></div></div>
+    ${done===keys.length?`<p><b>${right===done?'🏆 قفلت الامتحان! عاش جدًا.':right>=done*.7?'👏 شغل حلو. راجع «غلطاتي».':'💪 ارجع للحكايات وبعدين حل تاني، هتفرق معاك.'}</b></p>`:''}
+  </section>`);
+  let armed=false;
+  $('#reset').onclick=()=>{
+    if(!armed){armed=true;$('#reset').textContent='دوس تاني لمسح إجابات الامتحان ده';return}
+    keys.forEach(k=>{delete S.answers[k];delete S.checked[k]});render();
+  };
+}
+
+let review={keys:null,answers:{},checked:{}};
+function mistakes(){
+  const now=Object.keys(S.wrong);
+  // keep the list steady while answering; rebuild once everything in it has been checked and left
+  if(!review.keys||review.keys.every(k=>review.checked[k])&&review.left||now.some(k=>!review.keys.includes(k)))review={keys:now,answers:{},checked:{}};
+  review.left=false;
+  if(!review.keys.length){view.innerHTML='<section class="panel"><h2>🎉 مفيش غلطات متسجلة</h2><p>أي سؤال تغلط فيه في الامتحان أو التحدي هيظهر هنا لحد ما تجاوبه صح.</p></section>';return}
+  practice(review.keys,review.answers,review.checked,`<section class="panel"><h2>🎯 مراجعة غلطاتي</h2><p>فاضل ${now.length} سؤال. السؤال بيتشال من القايمة لما تجاوبه صح.</p></section>`);
+}
+document.querySelector('[data-stage="mistakes"]').addEventListener('click',()=>{if(review.keys&&review.keys.every(k=>review.checked[k])){review.keys=null;render()}});
+
+const MINUTES=10, COUNT=12;
+let C=null, tick=null;
+function challenge(){
+  clearInterval(tick);
+  if(!C){
+    view.innerHTML=`<section class="panel"><h2>⏱️ تحدي بالوقت</h2>
+      <p>${COUNT} سؤال عشوائي من الأربع امتحانات في ${MINUTES} دقايق، من غير تصحيح لحد ما تسلّم. أحسن درجة ليك: <b>${S.best} / ${COUNT}</b></p>
+      <button class="primary" id="startC">ابدأ التحدي</button></section>`;
+    $('#startC').onclick=()=>{
+      const all=exams.flatMap((e,ei)=>e.items.map((q,i)=>ei+'-'+i));
+      C={keys:shuffle(all).slice(0,COUNT),answers:{},end:Date.now()+MINUTES*60000,over:false};render();
+    };
+    return;
+  }
+  if(!C.over&&Date.now()>=C.end)finish();
+  if(C.over){
+    view.innerHTML=`<section class="panel"><h2>نتيجتك: ${C.score} / ${COUNT}</h2>
+      <p>${C.score===COUNT?'🏆 الدرجة النهائية!':C.score>=COUNT*.7?'👏 ممتاز، قربت تقفلها.':'💪 راجع الغلطات وجرب تحدي جديد.'}</p>
+      <button class="primary" id="again">تحدي جديد</button></section>`+
+      C.keys.map((k,n)=>`<article class="question">${card(k,n+1,C.answers[k]||'',true)}${feedback(k,C.answers[k]||'',false)}</article>`).join('');
+    $('#again').onclick=()=>{C=null;render()};
+    wireStories();return;
+  }
+  view.innerHTML=`<section class="panel" style="position:sticky;top:0;z-index:5"><div class="row between"><div class="timer" id="clock"></div><button class="primary" id="submitC">سلّم الإجابات</button></div><span class="warn" id="left" role="alert"></span></section>`+
+    C.keys.map((k,n)=>`<article class="question" data-k="${k}">${card(k,n+1,C.answers[k]||'',false)}</article>`).join('');
+  view.querySelectorAll('.question input').forEach(x=>x.oninput=x.onchange=()=>C.answers[x.closest('[data-k]').dataset.k]=x.value);
+  let armed=false;
+  $('#submitC').onclick=()=>{
+    const missing=C.keys.filter(k=>!(C.answers[k]||'').trim()).length;
+    if(missing&&!armed){armed=true;$('#left').textContent=`فاضل ${missing} سؤال من غير إجابة. دوس تاني لو عايز تسلّم.`;return}
+    finish();render();window.scrollTo(0,0);
+  };
+  const clock=()=>{
+    if(S.stage!=='challenge'){clearInterval(tick);return}
+    const s=Math.max(0,Math.ceil((C.end-Date.now())/1000));
+    $('#clock').textContent=`⏱ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+    $('#clock').classList.toggle('low',s<=60);
+    if(!s){finish();render();window.scrollTo(0,0)}
+  };
+  clock();tick=setInterval(clock,500);
+}
+function finish(){
+  clearInterval(tick);C.over=true;
+  C.score=C.keys.filter(k=>isCorrect(Q_(k).q,(C.answers[k]||'').trim())).length;
+  C.keys.forEach(k=>mark(k,(C.answers[k]||'').trim()));
+  S.best=Math.max(S.best,C.score);save();
+}
+
+function game(){
+  const ids=shuffle(examDefs[S.exam]).slice(0,5), defs=shuffle(ids);
+  let pick=null, found=0, misses=0;
+  view.innerHTML=`<section class="panel"><h2>🧩 وصّل المصطلح بتعريفه</h2>
+    <p>دوس على المصطلح وبعدين على تعريفه.</p>
+    <div class="match"><div>${ids.map(id=>`<button data-t="${id}">${D[id].term}</button>`).join('')}</div>
+    <div>${defs.map(id=>`<button data-d="${id}">${D[id].en}</button>`).join('')}</div></div>
+    <p id="result" role="status" style="font-weight:900"></p>
+    <button class="warm" id="newG">جولة جديدة</button></section>`;
+  view.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
+    view.querySelectorAll('[data-t]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=b;
+  });
+  view.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
+    if(!pick){$('#result').textContent='اختار مصطلح الأول.';return}
+    if(pick.dataset.t===b.dataset.d){
+      [pick,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done');x.disabled=true});
+      pick=null;found++;
+      $('#result').textContent=found===ids.length?`🎉 خلصت! عدد المحاولات الغلط: ${misses}`:'صح ✓';
+    }else{
+      misses++;b.classList.add('no');timers.push(setTimeout(()=>b.classList.remove('no'),600));
+      $('#result').textContent='لأ، جرّب تاني.';
+    }
+  });
+  $('#newG').onclick=render;
+}
+render();
+</script>
+</body>
+</html>
